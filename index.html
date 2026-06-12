@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>101 Okey Skor Takip</title>
+<style>
+:root{
+  --bg:#071b13;
+  --panel:#0d2d20;
+  --panel2:#123b2b;
+  --gold:#d6aa45;
+  --text:#fff;
+  --muted:#b9c8bf;
+  --danger:#d9534f;
+  --ok:#28c76f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:radial-gradient(circle at top,#164b35,#071b13 70%);
+  color:var(--text);
+}
+header{
+  padding:18px;
+  text-align:center;
+  border-bottom:2px solid var(--gold);
+}
+header h1{margin:0;color:var(--gold)}
+.container{max-width:1100px;margin:auto;padding:14px}
+.card{
+  background:rgba(13,45,32,.95);
+  border:1px solid rgba(214,170,69,.35);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+h2,h3{color:var(--gold);margin-top:0}
+.grid{display:grid;gap:10px}
+@media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
+input,select,button{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.18);
+  font-size:16px;
+}
+input,select{
+  background:#071b13;
+  color:white;
+}
+button{
+  background:linear-gradient(135deg,#d6aa45,#9f7621);
+  color:#071b13;
+  font-weight:bold;
+  cursor:pointer;
+  border:none;
+}
+button.secondary{background:#1f5f45;color:white}
+button.danger{background:var(--danger);color:white}
+button.ok{background:var(--ok);color:#06140e}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  margin-bottom:14px;
+}
+.tabs button{min-width:135px}
+.hidden{display:none}
+table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:12px;
+}
+th,td{
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  text-align:center;
+}
+th{color:var(--gold);background:#092319}
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#071b13;
+  border:1px solid var(--gold);
+  margin:4px;
+}
+.video-wrap video{
+  width:100%;
+  border-radius:15px;
+  background:#000;
+}
+.notice{
+  padding:12px;
+  border-radius:12px;
+  background:#092319;
+  color:var(--muted);
+}
+.tile-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.tile{
+  padding:8px 11px;
+  border-radius:10px;
+  background:#fff;
+  color:#111;
+  font-weight:bold;
+}
+.kirmizi{color:#d93636}
+.siyah{color:#111}
+.mavi{color:#2874ff}
+.sari{color:#c79200}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>101 Okey Skor Takip</h1>
+  <p>Kağıt kalem olmadan skor, kural ve 101 açma kontrolü</p>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button onclick="tabAc('oyun')">Oyun</button>
+    <button onclick="tabAc('skor')">Skor</button>
+    <button onclick="tabAc('tara')">Taşları Tara</button>
+    <button onclick="tabAc('kurallar')">Kurallar</button>
+  </div>
+
+  <section id="oyun" class="card">
+    <h2>Oyun Kurulumu</h2>
+
+    <div class="grid grid-2">
+      <label>Oyun modu
+        <select id="mod" onchange="kurulumGuncelle()">
+          <option value="bireysel">Bireysel</option>
+          <option value="esli">Eşli</option>
+        </select>
+      </label>
+
+      <label>Oyuncu sayısı
+        <select id="oyuncuSayisi" onchange="kurulumGuncelle()">
+          <option value="2">2 Oyuncu</option>
+          <option value="3">3 Oyuncu</option>
+          <option value="4" selected>4 Oyuncu</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="oyuncuAlanlari" class="grid"></div>
+
+    <button onclick="oyunuBaslat()">Oyunu Başlat / Güncelle</button>
+    <button class="danger" onclick="yeniOyun()">Yeni Oyun Başlat</button>
+  </section>
+
+  <section id="skor" class="card hidden">
+    <h2>Skor Takibi</h2>
+    <div id="skorGirisleri" class="grid"></div>
+    <button onclick="elEkle()">Eli Kaydet</button>
+
+    <h3>Toplam Skor</h3>
+    <div id="toplamlar"></div>
+
+    <h3>Skor Geçmişi</h3>
+    <div id="gecmis"></div>
+  </section>
+
+  <section id="tara" class="card hidden">
+    <h2>Taşları Tara / 101 Hesapla</h2>
+
+    <div class="notice">
+      Kamera özelliği HTML5 Camera API ile açılır. Gerçek taş tanıma için kod içinde OCR / yapay zeka entegrasyon iskeleti hazırdır.
+      Tarayıcı desteklemezse veya izin verilmezse manuel taş ekleyebilirsin.
+    </div>
+
+    <br>
+
+    <button onclick="kamerayiAc()">Taşları Tara</button>
+    <button class="secondary" onclick="kamerayiKapat()">Kamerayı Kapat</button>
+
+    <div class="video-wrap">
+      <video id="video" autoplay playsinline></video>
+    </div>
+
+    <button class="ok" onclick="kameradanOku()">Kameradan Taşları Algılamayı Dene</button>
+    <p id="kameraMesaj"></p>
+
+    <h3>Manuel Taş Ekle</h3>
+    <div class="grid grid-2">
+      <select id="tasRenk">
+        <option value="kirmizi">Kırmızı</option>
+        <option value="siyah">Siyah</option>
+        <option value="mavi">Mavi</option>
+        <option value="sari">Sarı</option>
+        <option value="joker">Joker</option>
+      </select>
+      <input id="tasSayi" type="number" min="1" max="13" placeholder="Taş sayısı 1-13" />
+    </div>
+
+    <button onclick="tasEkle()">Taş Ekle</button>
+    <button class="danger" onclick="taslariTemizle()">Taşları Temizle</button>
+
+    <h3>Algılanan / Eklenen Taşlar</h3>
+    <div id="tasListesi" class="tile-list"></div>
+
+    <h3>101 Sonucu</h3>
+    <div id="hesapSonucu"></div>
+  </section>
+
+  <section id="kurallar" class="card hidden">
+    <h2>101 Okey Temel Kuralları</h2>
+
+    <h3>101 açma şartı</h3>
+    <p>Oyuncunun masaya ilk açılış yapabilmesi için geçerli seri veya per gruplarının toplamı en az 101 puan olmalıdır.</p>
+
+    <h3>Seri açma</h3>
+    <p>Aynı renkte ardışık en az 3 taştan oluşan gruplar seridir. Örnek: kırmızı 5, kırmızı 6, kırmızı 7.</p>
+
+    <h3>Per açma</h3>
+    <p>Aynı sayıdaki farklı renklerden oluşan en az 3 taş per sayılır. Örnek: siyah 9, mavi 9, kırmızı 9.</p>
+
+    <h3>Çifte gitme</h3>
+    <p>Oyuncu taşlarını aynı sayı ve aynı renkten çiftler halinde toplamaya çalışabilir. Çifte gitme masaya açıklanmışsa oyun ona göre değerlendirilir.</p>
+
+    <h3>Eldeki taşların sayılması</h3>
+    <p>Oyun sonunda elde kalan taşların sayı değerleri ceza olarak yazılır. Kullanılamayan taşlar açma hesabına katılmaz.</p>
+
+    <h3>Bitme durumu</h3>
+    <p>Oyuncu tüm taşlarını geçerli şekilde kullanıp son taşını atarsa biter. Bitene genelde ceza yazılmaz, diğer oyuncuların elde kalan taşları sayılır.</p>
+
+    <h3>Ceza puanları</h3>
+    <p>Açamayan oyuncuya eldeki taşlarının toplamı ceza olarak yazılır. Bazı masalarda elden bitme, jokerle bitme veya yanlış açma için özel cezalar uygulanabilir.</p>
+
+    <h3>Eşli ve bireysel skor mantığı</h3>
+    <p>Bireysel oyunda her oyuncunun puanı ayrı tutulur. Eşli oyunda oyuncular takım olarak değerlendirilir ve takım puanı ortak takip edilir.</p>
+
+    <h3>Kullanılamayan taşlar</h3>
+    <p>Seri veya per oluşturmayan taşlar 101 açma toplamına dahil edilmez. Bu uygulamada da yalnızca geçerli gruplar hesaba katılır.</p>
+  </section>
+
+</div>
+
+<script>
+let oyun = {
+  mod: "bireysel",
+  oyuncular: ["Oyuncu 1","Oyuncu 2","Oyuncu 3","Oyuncu 4"],
+  takimlar: [],
+  eller: []
+};
+
+let taslar = [];
+let stream = null;
+
+function kaydet(){
+  localStorage.setItem("okey101", JSON.stringify(oyun));
+}
+
+function yukle(){
+  const veri = localStorage.getItem("okey101");
+  if(veri){
+    oyun = JSON.parse(veri);
+    document.getElementById("mod").value = oyun.mod;
+    document.getElementById("oyuncuSayisi").value = oyun.oyuncular.length;
+  }
+  kurulumGuncelle();
+  skorEkraniCiz();
+}
+
+function tabAc(id){
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  if(id === "skor") skorEkraniCiz();
+}
+
+function kurulumGuncelle(){
+  const mod = document.getElementById("mod").value;
+  const sayi = Number(document.getElementById("oyuncuSayisi").value);
+
+  if(mod === "esli" && sayi !== 4){
+    document.getElementById("oyuncuSayisi").value = 4;
+  }
+
+  const gercekSayi = mod === "esli" ? 4 : Number(document.getElementById("oyuncuSayisi").value);
+  const alan = document.getElementById("oyuncuAlanlari");
+  alan.innerHTML = "";
+
+  for(let i=0;i<gercekSayi;i++){
+    const input = document.createElement("input");
+    input.id = "oyuncu" + i;
+    input.placeholder = (i+1) + ". oyuncu adı";
+    input.value = oyun.oyuncular[i] || "Oyuncu " + (i+1);
+    alan.appendChild(input);
+  }
+
+  if(mod === "esli"){
+    const bilgi = document.createElement("div");
+    bilgi.className = "notice";
+    bilgi.innerHTML = "Eşli modda Takım 1: Oyuncu 1 + Oyuncu 3, Takım 2: Oyuncu 2 + Oyuncu 4 olarak gruplandırılır.";
+    alan.appendChild(bilgi);
+  }
+}
+
+function oyunuBaslat(){
+  const mod = document.getElementById("mod").value;
+  const sayi = mod === "esli" ? 4 : Number(document.getElementById("oyuncuSayisi").value);
+
+  oyun.mod = mod;
+  oyun.oyuncular = [];
+
+  for(let i=0;i<sayi;i++){
+    oyun.oyuncular.push(document.getElementById("oyuncu"+i).value || "Oyuncu " + (i+1));
+  }
+
+  if(mod === "esli"){
+    oyun.takimlar = [
+      {ad:"Takım 1", uyeler:[oyun.oyuncular[0], oyun.oyuncular[2]]},
+      {ad:"Takım 2", uyeler:[oyun.oyuncular[1], oyun.oyuncular[3]]}
+    ];
+  }else{
+    oyun.takimlar = [];
+  }
+
+  kaydet();
+  skorEkraniCiz();
+  tabAc("skor");
+}
+
+function yeniOyun(){
+  if(!confirm("Tüm skorlar silinsin mi?")) return;
+  oyun.eller = [];
+  kaydet();
+  skorEkraniCiz();
+}
+
+function aktifSkorAdlari(){
+  return oyun.mod === "esli" ? oyun.takimlar.map(t => t.ad) : oyun.oyuncular;
+}
+
+function skorEkraniCiz(){
+  const alan = document.getElementById("skorGirisleri");
+  alan.innerHTML = "";
+
+  aktifSkorAdlari().forEach((ad,i)=>{
+    const input = document.createElement("input");
+    input.type = "number";
+    input.id = "puan" + i;
+    input.placeholder = ad + " puanı";
+    alan.appendChild(input);
+  });
+
+  toplamCiz();
+  gecmisCiz();
+}
+
+function elEkle(){
+  const adlar = aktifSkorAdlari();
+  const puanlar = adlar.map((_,i)=>Number(document.getElementById("puan"+i).value || 0));
+  oyun.eller.push({puanlar});
+  kaydet();
+  skorEkraniCiz();
+}
+
+function toplamCiz(){
+  const adlar = aktifSkorAdlari();
+  let toplamlar = adlar.map(()=>0);
+
+  oyun.eller.forEach(el=>{
+    el.puanlar.forEach((p,i)=>toplamlar[i]+=p);
+  });
+
+  document.getElementById("toplamlar").innerHTML = adlar.map((ad,i)=>
+    `<span class="badge">${ad}: <b>${toplamlar[i]}</b></span>`
+  ).join("");
+}
+
+function gecmisCiz(){
+  const adlar = aktifSkorAdlari();
+  let html = "<table><tr><th>El</th>";
+  adlar.forEach(ad=>html += `<th>${ad}</th>`);
+  html += "<th>İşlem</th></tr>";
+
+  oyun.eller.forEach((el,index)=>{
+    html += `<tr><td>${index+1}</td>`;
+    el.puanlar.forEach((p,i)=>{
+      html += `<td><input type="number" value="${p}" onchange="elDuzenle(${index},${i},this.value)"></td>`;
+    });
+    html += `<td><button class="danger" onclick="elSil(${index})">Sil</button></td></tr>`;
+  });
+
+  html += "</table>";
+  document.getElementById("gecmis").innerHTML = html;
+}
+
+function elDuzenle(elIndex, puanIndex, deger){
+  oyun.eller[elIndex].puanlar[puanIndex] = Number(deger || 0);
+  kaydet();
+  toplamCiz();
+}
+
+function elSil(index){
+  oyun.eller.splice(index,1);
+  kaydet();
+  skorEkraniCiz();
+}
+
+/* Kamera */
+async function kamerayiAc(){
+  const mesaj = document.getElementById("kameraMesaj");
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    mesaj.textContent = "Tarayıcınız kamera desteği sunmuyor. Manuel taş ekleme bölümünü kullanabilirsiniz.";
+    return;
+  }
+
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    document.getElementById("video").srcObject = stream;
+    mesaj.textContent = "Kamera açıldı. Taşları kameraya gösterip algılamayı deneyebilirsin.";
+  }catch(e){
+    mesaj.textContent = "Kamera izni alınamadı. Lütfen tarayıcı izinlerini kontrol edin veya manuel taş ekleyin.";
+  }
+}
+
+function kamerayiKapat(){
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop());
+    stream = null;
+  }
+}
+
+/*
+  Gerçek OCR / AI entegrasyon iskeleti.
+  Buraya ileride:
+  - OCR servisi
+  - TensorFlow.js modeli
+  - OpenCV.js görüntü işleme
+  eklenebilir.
+*/
+async function taslariGoruntudenAlgila(videoElement){
+  console.log("OCR / AI taş tanıma entegrasyonu buraya eklenecek.");
+
+  return [
+    {renk:"kirmizi", sayi:5},
+    {renk:"kirmizi", sayi:6},
+    {renk:"kirmizi", sayi:7},
+    {renk:"mavi", sayi:10},
+    {renk:"siyah", sayi:10},
+    {renk:"sari", sayi:10}
+  ];
+}
+
+async function kameradanOku(){
+  const video = document.getElementById("video");
+  const sonuc = await taslariGoruntudenAlgila(video);
+  taslar = taslar.concat(sonuc);
+  tasCiz();
+}
+
+/* Taş hesaplama */
+function tasEkle(){
+  const renk = document.getElementById("tasRenk").value;
+  const sayi = renk === "joker" ? 0 : Number(document.getElementById("tasSayi").value);
+
+  if(renk !== "joker" && (sayi < 1 || sayi > 13)){
+    alert("Taş sayısı 1 ile 13 arasında olmalı.");
+    return;
+  }
+
+  taslar.push({renk,sayi});
+  tasCiz();
+}
+
+function taslariTemizle(){
+  taslar = [];
+  tasCiz();
+}
+
+function tasCiz(){
+  document.getElementById("tasListesi").innerHTML = taslar.map(t=>
+    `<span class="tile ${t.renk}">${t.renk === "joker" ? "Joker" : t.renk + " " + t.sayi}</span>`
+  ).join("");
+
+  hesapla101();
+}
+
+function hesapla101(){
+  let kalan = [...taslar.filter(t=>t.renk !== "joker")];
+  let jokerler = taslar.filter(t=>t.renk === "joker");
+  let gruplar = [];
+
+  const renkler = ["kirmizi","siyah","mavi","sari"];
+
+  renkler.forEach(renk=>{
+    let ayniRenk = kalan.filter(t=>t.renk === renk).sort((a,b)=>a.sayi-b.sayi);
+    let seri = [];
+
+    ayniRenk.forEach(t=>{
+      if(seri.length === 0 || t.sayi === seri[seri.length-1].sayi + 1){
+        seri.push(t);
+      }else{
+        if(seri.length >= 3) gruplar.push({tip:"Seri", taslar:[...seri]});
+        seri = [t];
+      }
+    });
+
+    if(seri.length >= 3) gruplar.push({tip:"Seri", taslar:[...seri]});
+  });
+
+  gruplar.flatMap(g=>g.taslar).forEach(kullanilan=>{
+    const index = kalan.findIndex(t=>t.renk===kullanilan.renk && t.sayi===kullanilan.sayi);
+    if(index>-1) kalan.splice(index,1);
+  });
+
+  for(let sayi=1;sayi<=13;sayi++){
+    const ayniSayi = kalan.filter(t=>t.sayi === sayi);
+    const farkliRenkler = [];
+    const per = [];
+
+    ayniSayi.forEach(t=>{
+      if(!farkliRenkler.includes(t.renk)){
+        farkliRenkler.push(t.renk);
+        per.push(t);
+      }
+    });
+
+    if(per.length >= 3){
+      gruplar.push({tip:"Per", taslar:per});
+      per.forEach(kullanilan=>{
+        const index = kalan.findIndex(t=>t.renk===kullanilan.renk && t.sayi===kullanilan.sayi);
+        if(index>-1) kalan.splice(index,1);
+      });
+    }
+  }
+
+  let toplam = gruplar.reduce((sum,g)=>sum + g.taslar.reduce((s,t)=>s+t.sayi,0),0);
+
+  let html = "";
+  gruplar.forEach(g=>{
+    html += `<p><b>${g.tip}:</b> ${g.taslar.map(t=>t.renk+" "+t.sayi).join(", ")}</p>`;
+  });
+
+  if(jokerler.length){
+    html += `<p><b>Joker:</b> Temel yapı hazır. Gelişmiş joker yerleştirme algoritması eklenebilir.</p>`;
+  }
+
+  html += `<p><b>Geçerli toplam:</b> ${toplam}</p>`;
+
+  if(kalan.length){
+    html += `<p><b>Hesaba katılmadı:</b> ${kalan.map(t=>t.renk+" "+t.sayi).join(", ")}</p>`;
+  }
+
+  html += toplam >= 101
+    ? `<h2 style="color:#28c76f">Açabilirsin</h2>`
+    : `<h2 style="color:#d9534f">Henüz açamazsın</h2>`;
+
+  document.getElementById("hesapSonucu").innerHTML = html;
+}
+
+yukle();
+</script>
+
+</body>
+</html>
