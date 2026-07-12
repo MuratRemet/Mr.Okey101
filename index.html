@@ -1,570 +1,506 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>101 Okey Skor Takip</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a13">
+<title>101 Arena | Eşli 101 Turnuvası</title>
 <style>
 :root{
-  --bg:#071b13;
-  --panel:#0d2d20;
-  --panel2:#123b2b;
-  --gold:#d6aa45;
-  --text:#fff;
-  --muted:#b9c8bf;
-  --danger:#d9534f;
-  --ok:#28c76f;
+  --bg:#061710; --panel:#0c261b; --panel2:#123525; --gold:#e2b84b;
+  --gold2:#fff0a8; --text:#f8fbf9; --muted:#aabdb2; --danger:#e45d5d;
+  --ok:#39d98a; --line:rgba(255,255,255,.1); --shadow:0 20px 50px rgba(0,0,0,.28)
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:radial-gradient(circle at top,#164b35,#071b13 70%);
-  color:var(--text);
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:
+radial-gradient(circle at 15% -10%,#1c6042 0,transparent 34%),
+radial-gradient(circle at 100% 0,#5a4317 0,transparent 22%),var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1180px,calc(100% - 28px));margin:auto}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(6,23,16,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#173021;box-shadow:0 10px 25px rgba(226,184,75,.25)}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap}
+.navlinks button{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.navlinks button:hover,.navlinks button.active{background:rgba(226,184,75,.13);color:var(--gold2)}
+.hero{padding:62px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.35rem,6vw,5.2rem);line-height:.95;margin:12px 0 18px;letter-spacing:-.055em}
+.lead{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);max-width:720px;line-height:1.7}
+.hero-card,.card{background:linear-gradient(145deg,rgba(18,53,37,.96),rgba(8,31,21,.96));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px}
+.hero-card{padding:22px;position:relative;overflow:hidden}
+.hero-card:before{content:"";position:absolute;inset:-40% auto auto 50%;width:280px;height:280px;background:radial-gradient(circle,rgba(226,184,75,.25),transparent 65%)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.stat{padding:18px;border-radius:18px;background:rgba(0,0,0,.16);border:1px solid var(--line)}
+.stat b{display:block;font-size:1.7rem;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:.9rem}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#173021}
+.btn.secondary{background:#164a34;color:white;border:1px solid var(--line)}
+.btn.danger{background:var(--danger);color:white}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;padding-bottom:70px}
+.sidebar{position:sticky;top:92px;align-self:start}
+.card{padding:20px}
+.side-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:900;margin-bottom:10px}
+.menu{display:grid;gap:7px}
+.menu button{border:0;text-align:left;padding:13px 14px;border-radius:12px;background:transparent;color:var(--muted);font-weight:800;cursor:pointer}
+.menu button.active,.menu button:hover{background:rgba(226,184,75,.13);color:var(--gold2)}
+.view{display:none}.view.active{display:block}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-head h2{margin:0;font-size:clamp(1.6rem,4vw,2.5rem)}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+label{display:grid;gap:8px;color:var(--muted);font-weight:800}
+input,select{width:100%;background:#071b13;color:white;border:1px solid var(--line);padding:13px;border-radius:12px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.notice{padding:15px 16px;background:rgba(226,184,75,.1);border:1px solid rgba(226,184,75,.28);border-radius:14px;color:#ffe8a2;line-height:1.6}
+.score-total{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.team{padding:22px;border-radius:20px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.team .score{font-size:3rem;font-weight:950;color:var(--gold2)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:13px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:#081e15;color:var(--gold2)}
+.rule{padding:18px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border:0}
+.rule h3{margin:0 0 8px;color:var(--gold2)}
+.rule p,.rule li{color:var(--muted);line-height:1.65}
+.rule ul{margin-bottom:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pill{padding:8px 11px;border-radius:999px;background:#071b13;border:1px solid var(--line);color:var(--gold2);font-size:.88rem;font-weight:850}
+.calc-result{font-size:2rem;font-weight:950;color:var(--gold2);padding:20px;text-align:center;background:rgba(0,0,0,.18);border-radius:18px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-align:center}
+.mobile-nav{display:none}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:38px}.layout{grid-template-columns:1fr}.sidebar{display:none}
+ .navlinks{display:none}.mobile-nav{display:grid;position:fixed;bottom:12px;left:14px;right:14px;z-index:50;grid-template-columns:repeat(4,1fr);background:rgba(7,27,19,.94);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:18px;padding:7px;box-shadow:var(--shadow)}
+ .mobile-nav button{border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:12px;font-size:.78rem;font-weight:900}
+ .mobile-nav button.active{background:rgba(226,184,75,.16);color:var(--gold2)}
+ body{padding-bottom:85px}
 }
-header{
-  padding:18px;
-  text-align:center;
-  border-bottom:2px solid var(--gold);
-}
-header h1{margin:0;color:var(--gold)}
-.container{max-width:1100px;margin:auto;padding:14px}
-.card{
-  background:rgba(13,45,32,.95);
-  border:1px solid rgba(214,170,69,.35);
-  border-radius:18px;
-  padding:16px;
-  margin-bottom:14px;
-  box-shadow:0 10px 25px rgba(0,0,0,.25);
-}
-h2,h3{color:var(--gold);margin-top:0}
-.grid{display:grid;gap:10px}
-@media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}}
-input,select,button{
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  border:1px solid rgba(255,255,255,.18);
-  font-size:16px;
-}
-input,select{
-  background:#071b13;
-  color:white;
-}
-button{
-  background:linear-gradient(135deg,#d6aa45,#9f7621);
-  color:#071b13;
-  font-weight:bold;
-  cursor:pointer;
-  border:none;
-}
-button.secondary{background:#1f5f45;color:white}
-button.danger{background:var(--danger);color:white}
-button.ok{background:var(--ok);color:#06140e}
-.tabs{
-  display:flex;
-  gap:8px;
-  overflow:auto;
-  margin-bottom:14px;
-}
-.tabs button{min-width:135px}
-.hidden{display:none}
-table{
-  width:100%;
-  border-collapse:collapse;
-  overflow:hidden;
-  border-radius:12px;
-}
-th,td{
-  padding:10px;
-  border-bottom:1px solid rgba(255,255,255,.12);
-  text-align:center;
-}
-th{color:var(--gold);background:#092319}
-.badge{
-  display:inline-block;
-  padding:6px 10px;
-  border-radius:999px;
-  background:#071b13;
-  border:1px solid var(--gold);
-  margin:4px;
-}
-.video-wrap video{
-  width:100%;
-  border-radius:15px;
-  background:#000;
-}
-.notice{
-  padding:12px;
-  border-radius:12px;
-  background:#092319;
-  color:var(--muted);
-}
-.tile-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-.tile{
-  padding:8px 11px;
-  border-radius:10px;
-  background:#fff;
-  color:#111;
-  font-weight:bold;
-}
-.kirmizi{color:#d93636}
-.siyah{color:#111}
-.mavi{color:#2874ff}
-.sari{color:#c79200}
+@media(max-width:620px){.g2,.g3,.score-total,.statgrid{grid-template-columns:1fr}.card{padding:16px;border-radius:20px}.shell{width:min(100% - 18px,1180px)}}
+
+.camera-stage{position:relative;overflow:hidden;border-radius:20px;background:#020806;aspect-ratio:4/3;border:1px solid var(--line)}
+.camera-stage video,.camera-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camera-stage canvas{z-index:2}
+.camera-score{position:absolute;right:12px;bottom:12px;z-index:4;background:rgba(4,18,12,.88);backdrop-filter:blur(8px);border:1px solid rgba(226,184,75,.5);border-radius:16px;padding:10px 14px;text-align:right}
+.camera-score small{display:block;color:var(--muted);font-weight:800}.camera-score b{font-size:1.8rem;color:var(--gold2)}
+.camera-status{position:absolute;left:12px;top:12px;z-index:4;padding:8px 11px;border-radius:999px;background:rgba(4,18,12,.8);border:1px solid var(--line);font-size:.82rem;font-weight:900}
+.detected-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.detected-tile{background:#f6f0db;color:#111;border-radius:10px;padding:9px 11px;font-weight:950;border:3px solid transparent}
+.detected-tile.red{border-color:#e34e4e}.detected-tile.yellow{border-color:#e1b52e}.detected-tile.black{border-color:#202020}.detected-tile.blue{border-color:#3c7be8}
+.detected-tile.invalid{opacity:.42;text-decoration:line-through}
+.group-card{padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.15);margin-top:10px}
+.group-card b{color:var(--gold2)}
+.scan-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+@media(max-width:760px){.scan-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
-
-<header>
-  <h1>101 Okey Skor Takip</h1>
-  <p>Kağıt kalem olmadan skor, kural ve 101 açma kontrolü</p>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="#"><span class="logo">101</span><span>101 ARENA</span></a>
+    <nav class="navlinks">
+      <button class="active" data-view="skor">Yaz-Boz</button>
+      <button data-view="kurallar">Kurallar</button>
+      <button data-view="ceza">Ceza Hesapla</button>
+      <button data-view="turnuva">Turnuva</button><button data-view="kamera">Kamera</button>
+    </nav>
+  </div>
 </header>
 
-<div class="container">
-
-  <div class="tabs">
-    <button onclick="tabAc('oyun')">Oyun</button>
-    <button onclick="tabAc('skor')">Skor</button>
-    <button onclick="tabAc('tara')">Taşları Tara</button>
-    <button onclick="tabAc('kurallar')">Kurallar</button>
+<main class="shell">
+<section class="hero">
+  <div>
+    <div class="eyebrow">Eşli 101 turnuva yardımcısı</div>
+    <h1>Skoru tut.<br>Kuralları çöz.<br>Oyuna odaklan.</h1>
+    <p class="lead">Eşli 101 turnuvaları için modern yaz-boz, otomatik ceza hesaplama, maç geçmişi ve kapsamlı Türkçe kural rehberi.</p>
+    <div class="quick">
+      <button class="btn" onclick="showView('skor')">Oyunu Başlat</button>
+      <button class="btn secondary" onclick="showView('kurallar')">Kuralları İncele</button>
+    </div>
   </div>
-
-  <section id="oyun" class="card">
-    <h2>Oyun Kurulumu</h2>
-
-    <div class="grid grid-2">
-      <label>Oyun modu
-        <select id="mod" onchange="kurulumGuncelle()">
-          <option value="bireysel">Bireysel</option>
-          <option value="esli">Eşli</option>
-        </select>
-      </label>
-
-      <label>Oyuncu sayısı
-        <select id="oyuncuSayisi" onchange="kurulumGuncelle()">
-          <option value="2">2 Oyuncu</option>
-          <option value="3">3 Oyuncu</option>
-          <option value="4" selected>4 Oyuncu</option>
-        </select>
-      </label>
+  <div class="hero-card">
+    <div class="statgrid">
+      <div class="stat"><b>11</b><span>El / oyun</span></div>
+      <div class="stat"><b>2/3</b><span>Maç kazanma</span></div>
+      <div class="stat"><b>202</b><span>Açmayan cezası</span></div>
+      <div class="stat"><b>5</b><span>Çift açma</span></div>
     </div>
+  </div>
+</section>
 
-    <div id="oyuncuAlanlari" class="grid"></div>
+<div class="layout">
+<aside class="sidebar card">
+  <div class="side-title">Uygulama</div>
+  <div class="menu">
+    <button class="active" data-view="skor">Yaz-Boz Tablosu</button>
+    <button data-view="kurallar">Tüm Kurallar</button>
+    <button data-view="ceza">Ceza Hesaplayıcı</button>
+    <button data-view="turnuva">Turnuva Ayarları</button><button data-view="kamera">Taş Kamerası</button>
+  </div>
+</aside>
 
-    <button onclick="oyunuBaslat()">Oyunu Başlat / Güncelle</button>
-    <button class="danger" onclick="yeniOyun()">Yeni Oyun Başlat</button>
-  </section>
-
-  <section id="skor" class="card hidden">
-    <h2>Skor Takibi</h2>
-    <div id="skorGirisleri" class="grid"></div>
-    <button onclick="elEkle()">Eli Kaydet</button>
-
-    <h3>Toplam Skor</h3>
-    <div id="toplamlar"></div>
-
-    <h3>Skor Geçmişi</h3>
-    <div id="gecmis"></div>
-  </section>
-
-  <section id="tara" class="card hidden">
-    <h2>Taşları Tara / 101 Hesapla</h2>
-
-    <div class="notice">
-      Kamera özelliği HTML5 Camera API ile açılır. Gerçek taş tanıma için kod içinde OCR / yapay zeka entegrasyon iskeleti hazırdır.
-      Tarayıcı desteklemezse veya izin verilmezse manuel taş ekleyebilirsin.
-    </div>
-
-    <br>
-
-    <button onclick="kamerayiAc()">Taşları Tara</button>
-    <button class="secondary" onclick="kamerayiKapat()">Kamerayı Kapat</button>
-
-    <div class="video-wrap">
-      <video id="video" autoplay playsinline></video>
-    </div>
-
-    <button class="ok" onclick="kameradanOku()">Kameradan Taşları Algılamayı Dene</button>
-    <p id="kameraMesaj"></p>
-
-    <h3>Manuel Taş Ekle</h3>
-    <div class="grid grid-2">
-      <select id="tasRenk">
-        <option value="kirmizi">Kırmızı</option>
-        <option value="siyah">Siyah</option>
-        <option value="mavi">Mavi</option>
-        <option value="sari">Sarı</option>
-        <option value="joker">Joker</option>
-      </select>
-      <input id="tasSayi" type="number" min="1" max="13" placeholder="Taş sayısı 1-13" />
-    </div>
-
-    <button onclick="tasEkle()">Taş Ekle</button>
-    <button class="danger" onclick="taslariTemizle()">Taşları Temizle</button>
-
-    <h3>Algılanan / Eklenen Taşlar</h3>
-    <div id="tasListesi" class="tile-list"></div>
-
-    <h3>101 Sonucu</h3>
-    <div id="hesapSonucu"></div>
-  </section>
-
-  <section id="kurallar" class="card hidden">
-    <h2>101 Okey Temel Kuralları</h2>
-
-    <h3>101 açma şartı</h3>
-    <p>Oyuncunun masaya ilk açılış yapabilmesi için geçerli seri veya per gruplarının toplamı en az 101 puan olmalıdır.</p>
-
-    <h3>Seri açma</h3>
-    <p>Aynı renkte ardışık en az 3 taştan oluşan gruplar seridir. Örnek: kırmızı 5, kırmızı 6, kırmızı 7.</p>
-
-    <h3>Per açma</h3>
-    <p>Aynı sayıdaki farklı renklerden oluşan en az 3 taş per sayılır. Örnek: siyah 9, mavi 9, kırmızı 9.</p>
-
-    <h3>Çifte gitme</h3>
-    <p>Oyuncu taşlarını aynı sayı ve aynı renkten çiftler halinde toplamaya çalışabilir. Çifte gitme masaya açıklanmışsa oyun ona göre değerlendirilir.</p>
-
-    <h3>Eldeki taşların sayılması</h3>
-    <p>Oyun sonunda elde kalan taşların sayı değerleri ceza olarak yazılır. Kullanılamayan taşlar açma hesabına katılmaz.</p>
-
-    <h3>Bitme durumu</h3>
-    <p>Oyuncu tüm taşlarını geçerli şekilde kullanıp son taşını atarsa biter. Bitene genelde ceza yazılmaz, diğer oyuncuların elde kalan taşları sayılır.</p>
-
-    <h3>Ceza puanları</h3>
-    <p>Açamayan oyuncuya eldeki taşlarının toplamı ceza olarak yazılır. Bazı masalarda elden bitme, jokerle bitme veya yanlış açma için özel cezalar uygulanabilir.</p>
-
-    <h3>Eşli ve bireysel skor mantığı</h3>
-    <p>Bireysel oyunda her oyuncunun puanı ayrı tutulur. Eşli oyunda oyuncular takım olarak değerlendirilir ve takım puanı ortak takip edilir.</p>
-
-    <h3>Kullanılamayan taşlar</h3>
-    <p>Seri veya per oluşturmayan taşlar 101 açma toplamına dahil edilmez. Bu uygulamada da yalnızca geçerli gruplar hesaba katılır.</p>
-  </section>
-
+<section>
+<div id="skor" class="view active card">
+  <div class="section-head"><div><h2>Yaz-Boz Tablosu</h2><div class="muted">Eşli oyun puanlarını otomatik saklar.</div></div><button class="btn danger" onclick="resetGame()">Sıfırla</button></div>
+  <div class="grid g2">
+    <label>Takım 1 adı<input id="team1" value="Takım 1" oninput="render()"></label>
+    <label>Takım 2 adı<input id="team2" value="Takım 2" oninput="render()"></label>
+  </div>
+  <div class="score-total">
+    <div class="team"><span id="name1">Takım 1</span><div id="total1" class="score">0</div><small class="muted">Toplam ceza</small></div>
+    <div class="team"><span id="name2">Takım 2</span><div id="total2" class="score">0</div><small class="muted">Toplam ceza</small></div>
+  </div>
+  <div class="grid g3">
+    <label>El numarası<input id="roundNo" type="number" min="1" value="1"></label>
+    <label>Takım 1 puanı<input id="score1" type="number" value="0"></label>
+    <label>Takım 2 puanı<input id="score2" type="number" value="0"></label>
+  </div><br>
+  <button class="btn" onclick="addRound()">Eli Kaydet</button>
+  <h3>El Geçmişi</h3>
+  <div class="table-wrap"><table><thead><tr><th>El</th><th id="th1">Takım 1</th><th id="th2">Takım 2</th><th>İşlem</th></tr></thead><tbody id="history"></tbody></table></div>
 </div>
 
+<div id="ceza" class="view card">
+  <div class="section-head"><div><h2>Ceza Hesaplayıcı</h2><div class="muted">Turnuva kurallarına göre otomatik hesaplama.</div></div></div>
+  <div class="grid g2">
+    <label>Oyuncu durumu
+      <select id="state">
+        <option value="opened">Seri açtı</option><option value="pair">Çift açtı</option><option value="closed">Hiç açmadı</option>
+      </select>
+    </label>
+    <label>Eldeki taşların toplamı<input id="handSum" type="number" min="0" value="0"></label>
+    <label>Bitiş türü
+      <select id="finish">
+        <option value="normal">Normal</option><option value="okey">Okey atıldı</option><option value="devam">Devam atıldı</option>
+        <option value="elden">Elden bitme</option><option value="eldenokey">Elden okey</option><option value="eldendevam">Elden devam</option>
+      </select>
+    </label>
+    <label><span>Elde okey kaldı mı?</span><select id="okeyLeft"><option value="no">Hayır</option><option value="yes">Evet (+101)</option></select></label>
+  </div><br>
+  <button class="btn" onclick="calculatePenalty()">Cezayı Hesapla</button><br><br>
+  <div id="calcResult" class="calc-result">0 puan</div>
+  <p class="muted">Not: Eşlerden biri bittiyse diğer eşin cezası silinir. Bu durumda takım arkadaşına 0 yazılır.</p>
+</div>
+
+<div id="turnuva" class="view card">
+  <div class="section-head"><div><h2>Turnuva Özeti</h2><div class="muted">Varsayılan eşli turnuva profili.</div></div></div>
+  <div class="pills"><span class="pill">4 oyuncu</span><span class="pill">2 takım</span><span class="pill">11 el</span><span class="pill">3 maç</span><span class="pill">2 kazanan</span></div>
+  <div class="notice">Takım arkadaşları karşılıklı oturur. Oturma düzeni oyun bitmeden değiştirilemez. Anlaşmazlık halinde turnuva komisyonunun kararı uygulanır.</div>
+  <div class="rule"><h3>Temel profil</h3><ul><li>Her oyuncuya 21, başlayan oyuncuya 22 taş verilir.</li><li>Gösterge puan veya çift olarak kullanılmaz.</li><li>12-13-1 serisi geçersizdir.</li><li>Seri açılışı en az 101, çift açılışı 5 çifttir.</li><li>Açmayan oyuncu sabit 202 ceza alır.</li></ul></div>
+</div>
+
+<div id="kurallar" class="view card">
+  <div class="section-head"><div><h2>Eşli 101 Turnuva Kuralları</h2><div class="muted">Gönderdiğin kurallar düzenlenerek başlıklara ayrıldı.</div></div></div>
+  <div class="rule"><h3>1. Takımların oturma düzeni</h3><p>Oyuncular anlaşamazsa zar atılır. En büyük zarı atan oyuncu istediği yere oturur; diğer oyuncular büyükten küçüğe doğru saat yönünün tersine yerleşir. Oyun tamamlanmadan yer değiştirilemez.</p></div>
+  <div class="rule"><h3>2. Dağıtım ve okey</h3><ul><li>İlk oyunda taşları cetveli tutan oyuncunun sağındaki oyuncu dağıtır; sonraki oyunlarda sıra ilerler.</li><li>Her oyuncuya 21, başlayana 22 taş verilir.</li><li>Gösterge taşının bir büyüğü okeydir. Sahte okey açılırsa altındaki taş üzerinden okey belirlenir.</li><li>Takımlar 11 el üzerinden üç maç oynar; iki maçı kazanan galip olur.</li></ul></div>
+  <div class="rule"><h3>3. Açma kuralları</h3><ul><li>12-13-1 şeklinde seri olmaz.</li><li>Seri açılışında toplam en az 101 olmalıdır.</li><li>Çift açmak için 5 çift gerekir.</li><li>Bir oyuncu aynı elde hem çift hem seri açamaz.</li><li>Yanlış açma veya geçersiz per: taşlar geri alınır ve takıma 101 ceza yazılır.</li></ul></div>
+  <div class="rule"><h3>4. Yandan taş alma</h3><p>Yandan alınan taşla aynı elde açmak ve alınan taşı açılışta kullanmak zorunludur. Açamayacak oyuncu taşı alamaz. Taşı alıp geri bırakmak 101 ceza gerektirir.</p></div>
+  <div class="rule"><h3>5. Çift açan oyuncu</h3><ul><li>Yeni seri açamaz; açılmış serilere taş işleyebilir.</li><li>Bir seferde en fazla iki taş işleyebilir.</li><li>Çift açan oyuncunun elde kalan cezası iki kat hesaplanır.</li><li>Yerde çift açan biri varsa diğer oyuncular çift işleyebilir.</li></ul></div>
+  <div class="rule"><h3>6. Okeyi yerden alma</h3><p>Oyuncu, yerdeki okeye karşılık gelen taşı elinde bulunduruyorsa okeyi alabilir. Bunun için önce kendi elini geçerli biçimde açmış olması gerekir.</p></div>
+  <div class="rule"><h3>7. Bitme şartı</h3><p>Oyunu bitirmek için elde bir bitiş taşı kalmalı ve bu taş gösterge üzerine veya yana kapalı bırakılmalıdır. Son taşların tamamını yere açıp elde taş bırakmamak bitiş sayılmaz.</p></div>
+  <div class="rule"><h3>8. Puanlama</h3><ul><li>Açmayan oyuncu: 202 ceza.</li><li>Açan oyuncu: elde kalan taşların toplamı.</li><li>Elde okey kalması: ayrıca +101.</li><li>Normal bitiş: kazanan takımdan 101 düşülür.</li><li>Okey veya çiftten bitiş: 202 düşülür.</li><li>Devam veya çiftten okey: 404 düşülür.</li><li>Elden devam: 808 düşülür.</li><li>Eşlerden biri biterse diğer eşin o eldeki cezası silinir.</li></ul></div>
+  <div class="rule"><h3>9. Ceza katları</h3><ul><li>Çift açan oyuncu: ×2.</li><li>Okeyle bitiş: ×2.</li><li>Devam: ×4.</li><li>Elden bitme: ×2.</li><li>Elden okey: ×4.</li><li>Elden devam: ×8.</li></ul></div>
+  <div class="rule"><h3>10. İşlek taş cezası</h3><p>Yere açılmış bir seriye eklenebilecek taş atılır ve rakip, taşın renk ve sayısını atan oyuncudan önce doğru biçimde bildirirse atan oyuncu 101 ceza alır. Rakip ortadan taş çektikten sonra ceza talep edilemez.</p></div>
+  <div class="rule"><h3>11. Okey atma hatası</h3><p>Okey her zaman işlek kabul edilir. Yere hiç taş açılmamış olsa dahi okey atan oyuncuya 101 ceza yazılır. Atılan işlek taş diğer oyuncu tarafından alınabilir.</p></div>
+  <div class="rule"><h3>12. Sık sorulanlar</h3><ul><li>Gösterge fonksiyonu yoktur ve çift olarak kullanılamaz.</li><li>Çift açan seri açamaz fakat seriye en fazla iki taş işleyebilir.</li><li>101 tutmasa bile tek açışta, kimseye taş işlemeden bitilebilir.</li><li>Çifte giden oyuncunun attığı taş alınarak el açılabilir.</li><li>Çifte giden oyuncu, açmadan yalnızca “çift” diyerek yandan taş alamaz.</li></ul></div>
+</div>
+
+<div id="kamera" class="view card">
+  <div class="section-head">
+    <div>
+      <h2>Canlı Taş Kamerası</h2>
+      <div class="muted">Taşları canlı görüntüde işaretler ve yalnızca geçerli grupları toplar.</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    En iyi sonuç için taşları düz bir zeminde, aralarında boşluk bırakarak ve kamerayı tam üstten tutarak gösterin.
+    Canlı rakam tanıma tarayıcının <b>TextDetector</b> desteğini kullanır. Destek yoksa manuel doğrulama bölümü aktif kalır.
+  </div><br>
+
+  <div class="grid g2">
+    <label>Hesaplama modu
+      <select id="scanMode" onchange="analyseTiles()">
+        <option value="seriPer">Seri + Per açılışı</option>
+        <option value="cift">Çift açılışı</option>
+      </select>
+    </label>
+    <label>Kamera
+      <select id="cameraFacing">
+        <option value="environment">Arka kamera</option>
+        <option value="user">Ön kamera</option>
+      </select>
+    </label>
+  </div><br>
+
+  <div class="scan-grid">
+    <div>
+      <div class="camera-stage">
+        <video id="scanVideo" autoplay playsinline muted></video>
+        <canvas id="scanOverlay"></canvas>
+        <div id="scanStatus" class="camera-status">Kamera kapalı</div>
+        <div class="camera-score"><small>GEÇERLİ TOPLAM</small><b id="liveTotal">0</b></div>
+      </div>
+      <div class="quick">
+        <button class="btn" onclick="startCamera()">Kamerayı Aç</button>
+        <button class="btn secondary" onclick="stopCamera()">Durdur</button>
+        <button class="btn secondary" onclick="scanCurrentFrame()">Şimdi Tara</button>
+      </div>
+    </div>
+
+    <div>
+      <h3>Manuel doğrulama</h3>
+      <div class="grid g2">
+        <label>Renk
+          <select id="manualColor">
+            <option value="red">Kırmızı</option><option value="yellow">Sarı</option>
+            <option value="black">Siyah</option><option value="blue">Mavi</option>
+          </select>
+        </label>
+        <label>Sayı<input id="manualNumber" type="number" min="1" max="13" value="13"></label>
+      </div><br>
+      <button class="btn" onclick="addManualTile()">Taş Ekle</button>
+      <button class="btn danger" onclick="clearScannedTiles()">Temizle</button>
+
+      <h3>Algılanan taşlar</h3>
+      <div id="detectedTiles" class="detected-list"></div>
+    </div>
+  </div>
+
+  <div id="groupResults"></div>
+</div>
+
+</section>
+</div>
+</main>
+
+<nav class="mobile-nav">
+ <button class="active" data-view="skor">Yaz-Boz</button><button data-view="kurallar">Kurallar</button>
+ <button data-view="ceza">Ceza</button><button data-view="kamera">Kamera</button>
+</nav>
+
+<footer><div class="shell">101 Arena • Eşli turnuva skor ve kural yardımcısı</div></footer>
+
 <script>
-let oyun = {
-  mod: "bireysel",
-  oyuncular: ["Oyuncu 1","Oyuncu 2","Oyuncu 3","Oyuncu 4"],
-  takimlar: [],
-  eller: []
-};
+const KEY="arena101_v1";
+let rounds=JSON.parse(localStorage.getItem(KEY)||"[]");
 
-let taslar = [];
-let stream = null;
-
-function kaydet(){
-  localStorage.setItem("okey101", JSON.stringify(oyun));
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function showView(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ window.scrollTo({top:document.querySelector(".layout").offsetTop-82,behavior:"smooth"});
 }
-
-function yukle(){
-  const veri = localStorage.getItem("okey101");
-  if(veri){
-    oyun = JSON.parse(veri);
-    document.getElementById("mod").value = oyun.mod;
-    document.getElementById("oyuncuSayisi").value = oyun.oyuncular.length;
-  }
-  kurulumGuncelle();
-  skorEkraniCiz();
+function addRound(){
+ const r={no:+roundNo.value||rounds.length+1,a:+score1.value||0,b:+score2.value||0};
+ rounds.push(r); localStorage.setItem(KEY,JSON.stringify(rounds)); roundNo.value=rounds.length+1;score1.value=0;score2.value=0;render();
 }
-
-function tabAc(id){
-  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-  if(id === "skor") skorEkraniCiz();
+function delRound(i){rounds.splice(i,1);localStorage.setItem(KEY,JSON.stringify(rounds));render()}
+function resetGame(){if(confirm("Tüm skorlar silinsin mi?")){rounds=[];localStorage.removeItem(KEY);render()}}
+function render(){
+ const n1=team1.value||"Takım 1",n2=team2.value||"Takım 2";
+ name1.textContent=th1.textContent=n1;name2.textContent=th2.textContent=n2;
+ total1.textContent=rounds.reduce((s,r)=>s+r.a,0);total2.textContent=rounds.reduce((s,r)=>s+r.b,0);
+ history.innerHTML=rounds.map((r,i)=>`<tr><td>${r.no}</td><td>${r.a}</td><td>${r.b}</td><td><button class="btn danger" onclick="delRound(${i})">Sil</button></td></tr>`).join("")||'<tr><td colspan="4" class="muted">Henüz el kaydedilmedi.</td></tr>';
 }
-
-function kurulumGuncelle(){
-  const mod = document.getElementById("mod").value;
-  const sayi = Number(document.getElementById("oyuncuSayisi").value);
-
-  if(mod === "esli" && sayi !== 4){
-    document.getElementById("oyuncuSayisi").value = 4;
-  }
-
-  const gercekSayi = mod === "esli" ? 4 : Number(document.getElementById("oyuncuSayisi").value);
-  const alan = document.getElementById("oyuncuAlanlari");
-  alan.innerHTML = "";
-
-  for(let i=0;i<gercekSayi;i++){
-    const input = document.createElement("input");
-    input.id = "oyuncu" + i;
-    input.placeholder = (i+1) + ". oyuncu adı";
-    input.value = oyun.oyuncular[i] || "Oyuncu " + (i+1);
-    alan.appendChild(input);
-  }
-
-  if(mod === "esli"){
-    const bilgi = document.createElement("div");
-    bilgi.className = "notice";
-    bilgi.innerHTML = "Eşli modda Takım 1: Oyuncu 1 + Oyuncu 3, Takım 2: Oyuncu 2 + Oyuncu 4 olarak gruplandırılır.";
-    alan.appendChild(bilgi);
-  }
+function calculatePenalty(){
+ let base=state.value==="closed"?202:(+handSum.value||0);
+ if(okeyLeft.value==="yes")base+=101;
+ if(state.value==="pair")base*=2;
+ const mult={normal:1,okey:2,devam:4,elden:2,eldenokey:4,eldendevam:8}[finish.value];
+ calcResult.textContent=(base*mult)+" puan";
 }
+render();
 
-function oyunuBaslat(){
-  const mod = document.getElementById("mod").value;
-  const sayi = mod === "esli" ? 4 : Number(document.getElementById("oyuncuSayisi").value);
+let cameraStream=null, scanLoop=null, scannedTiles=[];
+const colorNames={red:"Kırmızı",yellow:"Sarı",black:"Siyah",blue:"Mavi"};
+const colorHex={red:"#e34e4e",yellow:"#e1b52e",black:"#111111",blue:"#3c7be8"};
 
-  oyun.mod = mod;
-  oyun.oyuncular = [];
-
-  for(let i=0;i<sayi;i++){
-    oyun.oyuncular.push(document.getElementById("oyuncu"+i).value || "Oyuncu " + (i+1));
-  }
-
-  if(mod === "esli"){
-    oyun.takimlar = [
-      {ad:"Takım 1", uyeler:[oyun.oyuncular[0], oyun.oyuncular[2]]},
-      {ad:"Takım 2", uyeler:[oyun.oyuncular[1], oyun.oyuncular[3]]}
-    ];
-  }else{
-    oyun.takimlar = [];
-  }
-
-  kaydet();
-  skorEkraniCiz();
-  tabAc("skor");
-}
-
-function yeniOyun(){
-  if(!confirm("Tüm skorlar silinsin mi?")) return;
-  oyun.eller = [];
-  kaydet();
-  skorEkraniCiz();
-}
-
-function aktifSkorAdlari(){
-  return oyun.mod === "esli" ? oyun.takimlar.map(t => t.ad) : oyun.oyuncular;
-}
-
-function skorEkraniCiz(){
-  const alan = document.getElementById("skorGirisleri");
-  alan.innerHTML = "";
-
-  aktifSkorAdlari().forEach((ad,i)=>{
-    const input = document.createElement("input");
-    input.type = "number";
-    input.id = "puan" + i;
-    input.placeholder = ad + " puanı";
-    alan.appendChild(input);
-  });
-
-  toplamCiz();
-  gecmisCiz();
-}
-
-function elEkle(){
-  const adlar = aktifSkorAdlari();
-  const puanlar = adlar.map((_,i)=>Number(document.getElementById("puan"+i).value || 0));
-  oyun.eller.push({puanlar});
-  kaydet();
-  skorEkraniCiz();
-}
-
-function toplamCiz(){
-  const adlar = aktifSkorAdlari();
-  let toplamlar = adlar.map(()=>0);
-
-  oyun.eller.forEach(el=>{
-    el.puanlar.forEach((p,i)=>toplamlar[i]+=p);
-  });
-
-  document.getElementById("toplamlar").innerHTML = adlar.map((ad,i)=>
-    `<span class="badge">${ad}: <b>${toplamlar[i]}</b></span>`
-  ).join("");
-}
-
-function gecmisCiz(){
-  const adlar = aktifSkorAdlari();
-  let html = "<table><tr><th>El</th>";
-  adlar.forEach(ad=>html += `<th>${ad}</th>`);
-  html += "<th>İşlem</th></tr>";
-
-  oyun.eller.forEach((el,index)=>{
-    html += `<tr><td>${index+1}</td>`;
-    el.puanlar.forEach((p,i)=>{
-      html += `<td><input type="number" value="${p}" onchange="elDuzenle(${index},${i},this.value)"></td>`;
-    });
-    html += `<td><button class="danger" onclick="elSil(${index})">Sil</button></td></tr>`;
-  });
-
-  html += "</table>";
-  document.getElementById("gecmis").innerHTML = html;
-}
-
-function elDuzenle(elIndex, puanIndex, deger){
-  oyun.eller[elIndex].puanlar[puanIndex] = Number(deger || 0);
-  kaydet();
-  toplamCiz();
-}
-
-function elSil(index){
-  oyun.eller.splice(index,1);
-  kaydet();
-  skorEkraniCiz();
-}
-
-/* Kamera */
-async function kamerayiAc(){
-  const mesaj = document.getElementById("kameraMesaj");
-
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    mesaj.textContent = "Tarayıcınız kamera desteği sunmuyor. Manuel taş ekleme bölümünü kullanabilirsiniz.";
-    return;
-  }
-
+async function startCamera(){
+  stopCamera();
+  const status=document.getElementById("scanStatus");
   try{
-    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
-    document.getElementById("video").srcObject = stream;
-    mesaj.textContent = "Kamera açıldı. Taşları kameraya gösterip algılamayı deneyebilirsin.";
-  }catch(e){
-    mesaj.textContent = "Kamera izni alınamadı. Lütfen tarayıcı izinlerini kontrol edin veya manuel taş ekleyin.";
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:document.getElementById("cameraFacing").value,width:{ideal:1280},height:{ideal:720}},
+      audio:false
+    });
+    scanVideo.srcObject=cameraStream;
+    await scanVideo.play();
+    resizeOverlay();
+    status.textContent="Canlı tarama açık";
+    scanLoop=setInterval(scanCurrentFrame,900);
+  }catch(err){
+    status.textContent="Kamera izni alınamadı";
+    alert("Kamera açılamadı. HTTPS kullandığınızdan ve kamera izni verdiğinizden emin olun. Manuel taş ekleme kullanılabilir.");
   }
 }
+function stopCamera(){
+  if(scanLoop){clearInterval(scanLoop);scanLoop=null}
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+  if(document.getElementById("scanStatus"))scanStatus.textContent="Kamera kapalı";
+}
+function resizeOverlay(){
+  scanOverlay.width=scanVideo.videoWidth||1280;
+  scanOverlay.height=scanVideo.videoHeight||720;
+}
+async function scanCurrentFrame(){
+  if(!cameraStream || scanVideo.readyState<2)return;
+  resizeOverlay();
+  const ctx=scanOverlay.getContext("2d");
+  ctx.clearRect(0,0,scanOverlay.width,scanOverlay.height);
 
-function kamerayiKapat(){
-  if(stream){
-    stream.getTracks().forEach(t=>t.stop());
-    stream = null;
+  // Tarayıcı destekliyorsa deneysel yerleşik metin tanıma kullanılır.
+  if("TextDetector" in window){
+    try{
+      const detector=new TextDetector();
+      const results=await detector.detect(scanVideo);
+      const found=[];
+      for(const item of results){
+        const raw=(item.rawValue||"").trim();
+        const n=parseInt(raw,10);
+        if(n>=1 && n<=13){
+          const box=item.boundingBox;
+          const color=sampleTileColor(box);
+          found.push({number:n,color,x:box.x,y:box.y,w:box.width,h:box.height,source:"camera"});
+        }
+      }
+      if(found.length){
+        scannedTiles=mergeDetections(scannedTiles.filter(t=>t.source!=="camera"),found);
+      }
+    }catch(e){ console.warn("TextDetector hatası",e); }
   }
+  drawDetections();
+  analyseTiles();
 }
-
-/*
-  Gerçek OCR / AI entegrasyon iskeleti.
-  Buraya ileride:
-  - OCR servisi
-  - TensorFlow.js modeli
-  - OpenCV.js görüntü işleme
-  eklenebilir.
-*/
-async function taslariGoruntudenAlgila(videoElement){
-  console.log("OCR / AI taş tanıma entegrasyonu buraya eklenecek.");
-
-  return [
-    {renk:"kirmizi", sayi:5},
-    {renk:"kirmizi", sayi:6},
-    {renk:"kirmizi", sayi:7},
-    {renk:"mavi", sayi:10},
-    {renk:"siyah", sayi:10},
-    {renk:"sari", sayi:10}
-  ];
+function sampleTileColor(box){
+  const c=document.createElement("canvas"),x=c.getContext("2d");
+  c.width=scanVideo.videoWidth;c.height=scanVideo.videoHeight;
+  x.drawImage(scanVideo,0,0,c.width,c.height);
+  const sx=Math.max(0,Math.floor(box.x)),sy=Math.max(0,Math.floor(box.y));
+  const sw=Math.max(1,Math.min(c.width-sx,Math.floor(box.width)));
+  const sh=Math.max(1,Math.min(c.height-sy,Math.floor(box.height)));
+  const d=x.getImageData(sx,sy,sw,sh).data;
+  let r=0,g=0,b=0,count=0;
+  for(let i=0;i<d.length;i+=40){r+=d[i];g+=d[i+1];b+=d[i+2];count++}
+  r/=count||1;g/=count||1;b/=count||1;
+  if(r>145 && g<120 && b<120)return"red";
+  if(r>145 && g>115 && b<100)return"yellow";
+  if(b>120 && b>r*1.15)return"blue";
+  return"black";
 }
-
-async function kameradanOku(){
-  const video = document.getElementById("video");
-  const sonuc = await taslariGoruntudenAlgila(video);
-  taslar = taslar.concat(sonuc);
-  tasCiz();
+function mergeDetections(manual,found){
+  // Aynı karede birbirine çok yakın OCR sonuçlarını tek taş kabul eder.
+  const unique=[];
+  found.forEach(t=>{
+    if(!unique.some(u=>Math.hypot(u.x-t.x,u.y-t.y)<25 && u.number===t.number))unique.push(t);
+  });
+  return manual.concat(unique);
 }
-
-/* Taş hesaplama */
-function tasEkle(){
-  const renk = document.getElementById("tasRenk").value;
-  const sayi = renk === "joker" ? 0 : Number(document.getElementById("tasSayi").value);
-
-  if(renk !== "joker" && (sayi < 1 || sayi > 13)){
-    alert("Taş sayısı 1 ile 13 arasında olmalı.");
-    return;
-  }
-
-  taslar.push({renk,sayi});
-  tasCiz();
+function addManualTile(){
+  const n=+manualNumber.value;
+  if(n<1||n>13)return alert("Sayı 1 ile 13 arasında olmalıdır.");
+  scannedTiles.push({number:n,color:manualColor.value,source:"manual"});
+  analyseTiles();drawDetections();
 }
-
-function taslariTemizle(){
-  taslar = [];
-  tasCiz();
+function clearScannedTiles(){scannedTiles=[];analyseTiles();drawDetections()}
+function drawDetections(){
+  const ctx=scanOverlay.getContext("2d");
+  ctx.clearRect(0,0,scanOverlay.width,scanOverlay.height);
+  scannedTiles.filter(t=>t.source==="camera").forEach(t=>{
+    ctx.lineWidth=5;ctx.strokeStyle=colorHex[t.color];ctx.fillStyle="rgba(4,18,12,.82)";
+    ctx.strokeRect(t.x,t.y,t.w,t.h);ctx.fillRect(t.x,t.y-34,Math.max(92,t.w),34);
+    ctx.fillStyle="#fff";ctx.font="bold 24px system-ui";ctx.fillText(`${colorNames[t.color]} ${t.number}`,t.x+6,t.y-9);
+  });
 }
-
-function tasCiz(){
-  document.getElementById("tasListesi").innerHTML = taslar.map(t=>
-    `<span class="tile ${t.renk}">${t.renk === "joker" ? "Joker" : t.renk + " " + t.sayi}</span>`
-  ).join("");
-
-  hesapla101();
+function combinations(arr,k){
+  const out=[];function rec(start,p){if(p.length===k){out.push([...p]);return}
+    for(let i=start;i<=arr.length-(k-p.length);i++){p.push(arr[i]);rec(i+1,p);p.pop()}}
+  rec(0,[]);return out;
 }
-
-function hesapla101(){
-  let kalan = [...taslar.filter(t=>t.renk !== "joker")];
-  let jokerler = taslar.filter(t=>t.renk === "joker");
-  let gruplar = [];
-
-  const renkler = ["kirmizi","siyah","mavi","sari"];
-
-  renkler.forEach(renk=>{
-    let ayniRenk = kalan.filter(t=>t.renk === renk).sort((a,b)=>a.sayi-b.sayi);
-    let seri = [];
-
-    ayniRenk.forEach(t=>{
-      if(seri.length === 0 || t.sayi === seri[seri.length-1].sayi + 1){
-        seri.push(t);
-      }else{
-        if(seri.length >= 3) gruplar.push({tip:"Seri", taslar:[...seri]});
-        seri = [t];
+function buildCandidates(tiles,mode){
+  const candidates=[];
+  if(mode==="cift"){
+    const map={};
+    tiles.forEach((t,i)=>(map[t.color+"-"+t.number]??=[]).push(i));
+    Object.values(map).forEach(ids=>{
+      for(let p=0;p+1<ids.length;p+=2){
+        const pair=[ids[p],ids[p+1]];
+        candidates.push({type:"Çift",ids:pair,points:tiles[pair[0]].number*2});
       }
     });
-
-    if(seri.length >= 3) gruplar.push({tip:"Seri", taslar:[...seri]});
-  });
-
-  gruplar.flatMap(g=>g.taslar).forEach(kullanilan=>{
-    const index = kalan.findIndex(t=>t.renk===kullanilan.renk && t.sayi===kullanilan.sayi);
-    if(index>-1) kalan.splice(index,1);
-  });
-
-  for(let sayi=1;sayi<=13;sayi++){
-    const ayniSayi = kalan.filter(t=>t.sayi === sayi);
-    const farkliRenkler = [];
-    const per = [];
-
-    ayniSayi.forEach(t=>{
-      if(!farkliRenkler.includes(t.renk)){
-        farkliRenkler.push(t.renk);
-        per.push(t);
-      }
+    return candidates;
+  }
+  // PER: aynı sayı, farklı renk, en az 3.
+  for(let n=1;n<=13;n++){
+    const byColor={};
+    tiles.forEach((t,i)=>{if(t.number===n)(byColor[t.color]??=[]).push(i)});
+    const colors=Object.keys(byColor);
+    for(const k of [4,3]) combinations(colors,k).forEach(cs=>{
+      // Her renkten ilk uygun taşı kullan.
+      const ids=cs.map(c=>byColor[c][0]);
+      candidates.push({type:"Per",ids,points:n*k});
     });
-
-    if(per.length >= 3){
-      gruplar.push({tip:"Per", taslar:per});
-      per.forEach(kullanilan=>{
-        const index = kalan.findIndex(t=>t.renk===kullanilan.renk && t.sayi===kullanilan.sayi);
-        if(index>-1) kalan.splice(index,1);
-      });
+  }
+  // SERİ: aynı renk, ardışık en az 3; 12-13-1 yasaktır.
+  Object.keys(colorNames).forEach(color=>{
+    const byNum={};
+    tiles.forEach((t,i)=>{if(t.color===color)(byNum[t.number]??=[]).push(i)});
+    const nums=Object.keys(byNum).map(Number).sort((a,b)=>a-b);
+    for(let s=0;s<nums.length;s++){
+      for(let e=s+2;e<nums.length;e++){
+        const seq=nums.slice(s,e+1);
+        if(seq.every((v,j)=>j===0||v===seq[j-1]+1)){
+          const ids=seq.map(n=>byNum[n][0]);
+          candidates.push({type:"Seri",ids,points:seq.reduce((a,b)=>a+b,0)});
+        }else break;
+      }
+    }
+  });
+  return candidates;
+}
+function bestGroups(tiles,mode){
+  const cand=buildCandidates(tiles,mode);
+  let best={points:0,groups:[]};
+  function dfs(pos,used,points,groups){
+    if(points>best.points)best={points,groups:[...groups]};
+    for(let i=pos;i<cand.length;i++){
+      const c=cand[i];
+      if(c.ids.every(id=>!used.has(id))){
+        c.ids.forEach(id=>used.add(id));groups.push(c);
+        dfs(i+1,used,points+c.points,groups);
+        groups.pop();c.ids.forEach(id=>used.delete(id));
+      }
     }
   }
-
-  let toplam = gruplar.reduce((sum,g)=>sum + g.taslar.reduce((s,t)=>s+t.sayi,0),0);
-
-  let html = "";
-  gruplar.forEach(g=>{
-    html += `<p><b>${g.tip}:</b> ${g.taslar.map(t=>t.renk+" "+t.sayi).join(", ")}</p>`;
-  });
-
-  if(jokerler.length){
-    html += `<p><b>Joker:</b> Temel yapı hazır. Gelişmiş joker yerleştirme algoritması eklenebilir.</p>`;
-  }
-
-  html += `<p><b>Geçerli toplam:</b> ${toplam}</p>`;
-
-  if(kalan.length){
-    html += `<p><b>Hesaba katılmadı:</b> ${kalan.map(t=>t.renk+" "+t.sayi).join(", ")}</p>`;
-  }
-
-  html += toplam >= 101
-    ? `<h2 style="color:#28c76f">Açabilirsin</h2>`
-    : `<h2 style="color:#d9534f">Henüz açamazsın</h2>`;
-
-  document.getElementById("hesapSonucu").innerHTML = html;
+  dfs(0,new Set(),0,[]);
+  return best;
 }
+function analyseTiles(){
+  const mode=scanMode.value,result=bestGroups(scannedTiles,mode);
+  const valid=new Set(result.groups.flatMap(g=>g.ids));
+  liveTotal.textContent=result.points;
+  detectedTiles.innerHTML=scannedTiles.map((t,i)=>
+    `<span class="detected-tile ${t.color} ${valid.has(i)?"":"invalid"}" title="${valid.has(i)?"Hesaba katıldı":"Hesaba katılmadı"}">${colorNames[t.color]} ${t.number}</span>`
+  ).join("")||'<span class="muted">Henüz taş algılanmadı.</span>';
 
-yukle();
+  let status;
+  if(mode==="cift"){
+    status=result.groups.length>=5?`Açabilirsin: ${result.groups.length} çift`:`Henüz açamazsın: ${result.groups.length}/5 çift`;
+  }else status=result.points>=101?"Açabilirsin":"Henüz açamazsın";
+
+  groupResults.innerHTML=`<div class="group-card"><b>${status}</b><div class="muted">Yalnızca geçerli gruplar toplama dahil edildi.</div></div>`+
+    result.groups.map(g=>`<div class="group-card"><b>${g.type} • ${g.points} puan</b><div class="muted">${
+      g.ids.map(id=>colorNames[scannedTiles[id].color]+" "+scannedTiles[id].number).join(" — ")
+    }</div></div>`).join("");
+}
+window.addEventListener("resize",()=>cameraStream&&resizeOverlay());
+
 </script>
-
 </body>
 </html>
