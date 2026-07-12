@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a13">
 <title>101 Arena | Eşli 101 Turnuvası</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 :root{
   --bg:#061710; --panel:#0c261b; --panel2:#123525; --gold:#e2b84b;
@@ -250,8 +251,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-a
       <div class="quick">
         <button class="btn" onclick="startCamera()">Kamerayı Aç</button>
         <button class="btn secondary" onclick="stopCamera()">Durdur</button>
-        <button class="btn secondary" onclick="scanCurrentFrame()">Şimdi Tara</button>
+        <button class="btn secondary" onclick="scanCurrentFrame(true)">Şimdi Tara</button>
       </div>
+<div id="scanDebug" class="notice" style="margin-top:12px">Kamera açıldıktan sonra “Şimdi Tara” düğmesine basın. Algılanan taş sayısı burada gösterilir.</div>
     </div>
 
     <div>
@@ -334,7 +336,7 @@ async function startCamera(){
     await scanVideo.play();
     resizeOverlay();
     status.textContent="Canlı tarama açık";
-    scanLoop=setInterval(scanCurrentFrame,900);
+    scanLoop=setInterval(()=>scanCurrentFrame(false),1800);
   }catch(err){
     status.textContent="Kamera izni alınamadı";
     alert("Kamera açılamadı. HTTPS kullandığınızdan ve kamera izni verdiğinizden emin olun. Manuel taş ekleme kullanılabilir.");
@@ -349,50 +351,123 @@ function resizeOverlay(){
   scanOverlay.width=scanVideo.videoWidth||1280;
   scanOverlay.height=scanVideo.videoHeight||720;
 }
-async function scanCurrentFrame(){
+let scanBusy=false;
+async function scanCurrentFrame(forceOCR=false){
   if(!cameraStream || scanVideo.readyState<2)return;
+  if(scanBusy)return;
+  scanBusy=true;
   resizeOverlay();
   const ctx=scanOverlay.getContext("2d");
   ctx.clearRect(0,0,scanOverlay.width,scanOverlay.height);
+  let found=[];
 
-  // Tarayıcı destekliyorsa deneysel yerleşik metin tanıma kullanılır.
+  // 1) Hızlı yol: tarayıcının yerleşik TextDetector desteği.
   if("TextDetector" in window){
     try{
       const detector=new TextDetector();
       const results=await detector.detect(scanVideo);
-      const found=[];
       for(const item of results){
-        const raw=(item.rawValue||"").trim();
+        const raw=(item.rawValue||"").replace(/\D/g,"");
         const n=parseInt(raw,10);
         if(n>=1 && n<=13){
           const box=item.boundingBox;
-          const color=sampleTileColor(box);
-          found.push({number:n,color,x:box.x,y:box.y,w:box.width,h:box.height,source:"camera"});
+          found.push({number:n,color:sampleTileColor(box),x:box.x,y:box.y,w:box.width,h:box.height,source:"camera"});
         }
-      }
-      if(found.length){
-        scannedTiles=mergeDetections(scannedTiles.filter(t=>t.source!=="camera"),found);
       }
     }catch(e){ console.warn("TextDetector hatası",e); }
   }
+
+  // 2) Geri dönüş: Tesseract OCR. Özellikle “Şimdi Tara” düğmesinde çalışır.
+  if((!found.length || forceOCR) && window.Tesseract){
+    scanStatus.textContent="OCR taşları okuyor…";
+    try{
+      found=await ocrFrameWithTesseract();
+    }catch(e){
+      console.warn("OCR hatası",e);
+      scanDebug.textContent="OCR çalışmadı. İnternet bağlantısını ve tarayıcı konsolunu kontrol edin.";
+    }
+  }
+
+  if(found.length){
+    scannedTiles=mergeDetections(scannedTiles.filter(t=>t.source!=="camera"),found);
+    scanDebug.textContent=`${found.length} taş algılandı. Geçerli Seri/Per/Çift grupları aşağıda hesaplandı.`;
+  }else{
+    scanDebug.textContent="Hiç taş algılanmadı. Kamerayı taşların tam üstünde tutun, parlama olmasın ve taşları aralıklı yerleştirin.";
+  }
+
   drawDetections();
   analyseTiles();
+  scanStatus.textContent="Canlı tarama açık";
+  scanBusy=false;
+}
+
+async function ocrFrameWithTesseract(){
+  const frame=document.createElement("canvas");
+  frame.width=scanVideo.videoWidth;
+  frame.height=scanVideo.videoHeight;
+  const fctx=frame.getContext("2d",{willReadFrequently:true});
+  fctx.drawImage(scanVideo,0,0,frame.width,frame.height);
+
+  // Kontrastı artırılmış ikinci görüntü OCR başarısını yükseltir.
+  const img=fctx.getImageData(0,0,frame.width,frame.height);
+  const d=img.data;
+  for(let i=0;i<d.length;i+=4){
+    const max=Math.max(d[i],d[i+1],d[i+2]);
+    const min=Math.min(d[i],d[i+1],d[i+2]);
+    const sat=max-min;
+    if(max>185 && sat<55){ d[i]=d[i+1]=d[i+2]=255; }
+    else if(max<150 || sat>45){ d[i]=d[i+1]=d[i+2]=0; }
+    else { d[i]=d[i+1]=d[i+2]=210; }
+  }
+  fctx.putImageData(img,0,0);
+
+  const result=await Tesseract.recognize(frame,"eng",{
+    logger:m=>{
+      if(m.status==="recognizing text"){
+        scanDebug.textContent=`OCR okunuyor: %${Math.round((m.progress||0)*100)}`;
+      }
+    }
+  });
+
+  const words=(result.data.words||[]);
+  const out=[];
+  for(const w of words){
+    const raw=(w.text||"").replace(/[^0-9]/g,"");
+    const n=parseInt(raw,10);
+    if(n>=1 && n<=13 && w.confidence>=25){
+      const b=w.bbox;
+      const box={x:b.x0,y:b.y0,width:b.x1-b.x0,height:b.y1-b.y0};
+      // Rengi orijinal video karesinden belirle.
+      out.push({
+        number:n,
+        color:sampleTileColor(box),
+        x:box.x,y:box.y,w:box.width,h:box.height,
+        source:"camera"
+      });
+    }
+  }
+  return out;
 }
 function sampleTileColor(box){
-  const c=document.createElement("canvas"),x=c.getContext("2d");
+  const c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});
   c.width=scanVideo.videoWidth;c.height=scanVideo.videoHeight;
   x.drawImage(scanVideo,0,0,c.width,c.height);
-  const sx=Math.max(0,Math.floor(box.x)),sy=Math.max(0,Math.floor(box.y));
-  const sw=Math.max(1,Math.min(c.width-sx,Math.floor(box.width)));
-  const sh=Math.max(1,Math.min(c.height-sy,Math.floor(box.height)));
-  const d=x.getImageData(sx,sy,sw,sh).data;
-  let r=0,g=0,b=0,count=0;
-  for(let i=0;i<d.length;i+=40){r+=d[i];g+=d[i+1];b+=d[i+2];count++}
-  r/=count||1;g/=count||1;b/=count||1;
-  if(r>145 && g<120 && b<120)return"red";
-  if(r>145 && g>115 && b<100)return"yellow";
-  if(b>120 && b>r*1.15)return"blue";
-  return"black";
+  const pad=8;
+  const sx=Math.max(0,Math.floor(box.x-pad)),sy=Math.max(0,Math.floor(box.y-pad));
+  const sw=Math.max(1,Math.min(c.width-sx,Math.floor(box.width+pad*2)));
+  const sh=Math.max(1,Math.min(c.height-sy,Math.floor(box.height+pad*2)));
+  const data=x.getImageData(sx,sy,sw,sh).data;
+  let red=0,yellow=0,blue=0,black=0;
+  for(let i=0;i<data.length;i+=4){
+    const r=data[i],g=data[i+1],b=data[i+2];
+    const max=Math.max(r,g,b),min=Math.min(r,g,b);
+    if(max<80){black++;continue}
+    if(r>130 && r>g*1.25 && r>b*1.25){red++;continue}
+    if(r>125 && g>95 && b<95 && Math.abs(r-g)<95){yellow++;continue}
+    if(b>100 && b>r*1.15 && b>g*1.05){blue++;continue}
+  }
+  const scores={red,yellow,blue,black};
+  return Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0]||"black";
 }
 function mergeDetections(manual,found){
   // Aynı karede birbirine çok yakın OCR sonuçlarını tek taş kabul eder.
