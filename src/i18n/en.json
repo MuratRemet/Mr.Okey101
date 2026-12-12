@@ -206,9 +206,13 @@
       "pairsFinisherMultipliesPenalties": "Going out with pairs also doubles the others' penalties",
       "clearFinisherPartner": "Partner of the player going out gets 0",
       "multiplyExtraPenalties": "Also multiply extra penalties by the finish type",
-      "clearExtraPenaltiesOfPartner": "Also clear the partner's extra penalties"
+      "clearExtraPenaltiesOfPartner": "Also clear the partner's extra penalties",
+      "allowTieExtraHand": "On a draw an extra hand may be played",
+      "allowVoidHand": "Pile empty and nobody opened: hand may be left uncounted"
     },
-    "error": "Cannot calculate: {msg}"
+    "error": "Cannot calculate: {msg}",
+    "voidHand": "Don't count this hand (pile empty, nobody opened)",
+    "voided": "not counted"
   },
   "auth": {
     "account": "Account",
@@ -377,7 +381,11 @@
     "hostEnters": "{name} enters the scores. You follow everything live.",
     "hostAway": "{name} has not been active for a while.",
     "claimHost": "I'll take over entering scores",
-    "youEnter": "You enter the scores."
+    "youEnter": "You enter the scores.",
+    "matchDraw": "Draw in match {n}.",
+    "drawChoice": "You can play an extra hand. Or start the next match with 'Enter hand'.",
+    "extraHand": "Play an extra hand",
+    "extraCount": "+ {n} extra"
   },
   "homeBusiness": {
     "title": "For cafés, tea houses and clubs",

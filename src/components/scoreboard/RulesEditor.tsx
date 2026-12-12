@@ -21,7 +21,9 @@ type BoolKey =
   | "pairsFinisherMultipliesPenalties"
   | "clearFinisherPartner"
   | "multiplyExtraPenalties"
-  | "clearExtraPenaltiesOfPartner";
+  | "clearExtraPenaltiesOfPartner"
+  | "allowTieExtraHand"
+  | "allowVoidHand";
 
 const NUMBER_KEYS: { key: NumberKey; min: number }[] = [
   { key: "unopenedPenalty", min: 0 },
@@ -38,6 +40,8 @@ const BOOL_KEYS: BoolKey[] = [
   "clearFinisherPartner",
   "multiplyExtraPenalties",
   "clearExtraPenaltiesOfPartner",
+  "allowTieExtraHand",
+  "allowVoidHand",
 ];
 
 /** Zet invoer om naar een geheel getal ≥ min; lege invoer wordt min. */

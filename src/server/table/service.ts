@@ -269,6 +269,9 @@ async function buildGameState(
     matchTotals: last?.teamTotals ?? Object.fromEntries(teamIds.map((t) => [t, 0])),
     matchComplete: last?.complete ?? false,
     matchWinner: last?.winnerTeamId ?? null,
+    matchDraw: last?.draw ?? false,
+    canPlayExtraHand: (last?.canPlayExtraHand ?? false) && !series.complete,
+    extraHands: last?.extraHands ?? 0,
     seriesWins: series.matchWins,
     seriesComplete: series.complete,
     seriesWinner: series.winnerTeamId,
@@ -458,6 +461,7 @@ export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
     finisherId: sub.finisherId,
     finishType: sub.finisherId ? sub.finishType : "normal",
     extraPenalties: (sub.extraPenalties ?? []).slice(0, 20).filter((e) => ids.has(e.playerId)),
+    ...(sub.voided ? { voided: true } : {}),
   };
   let result;
   try {
@@ -469,29 +473,41 @@ export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
   await db.transaction(async (tx) => {
     // Vergrendel het spel: twee spelers die tegelijk een hand opslaan krijgen nooit hetzelfde handnummer.
     await tx.select({ id: gameSessions.id }).from(gameSessions).where(eq(gameSessions.id, game.id)).for("update");
+    const all = await tx.select({ id: gameHands.id, matchNo: gameHands.matchNo, input: gameHands.input, confirmedBy: gameHands.confirmedBy }).from(gameHands).where(eq(gameHands.gameSessionId, game.id)).orderBy(asc(gameHands.matchNo), asc(gameHands.handNo));
+    const inputsOf = (m: number) => all.filter((h) => h.matchNo === m).map((h) => h.input as HandInput);
+    /** De hele wedstrijd moet na de wijziging nog kloppen (bijv. extra hand alleen bij gelijke stand). */
+    const assertMatch = (inputs: HandInput[]) => {
+      try {
+        scoreMatch(rules, inputs);
+      } catch {
+        throw new TableError("invalidHand");
+      }
+    };
     if (sub.handId) {
       const [hand] = await tx.select().from(gameHands).where(and(eq(gameHands.id, sub.handId), eq(gameHands.gameSessionId, game.id))).limit(1);
       if (!hand) throw new TableError("invalidHand");
       if (sub.revision != null && sub.revision !== hand.revision) throw new TableError("conflict");
+      assertMatch(all.filter((h) => h.matchNo === hand.matchNo).map((h) => (h.id === hand.id ? input : (h.input as HandInput))));
       await tx.insert(handRevisions).values({ id: randomUUID(), gameHandId: hand.id, revision: hand.revision, input: hand.input as HandInput, changedBy: me.id });
       await tx
         .update(gameHands)
         .set({ input, result, revision: hand.revision + 1, enteredBy: me.id, confirmedBy: null, confirmedAt: null })
         .where(eq(gameHands.id, hand.id));
     } else {
-      const hands = await tx.select({ matchNo: gameHands.matchNo, handNo: gameHands.handNo, confirmedBy: gameHands.confirmedBy }).from(gameHands).where(eq(gameHands.gameSessionId, game.id));
-      if (t.business.settings?.scoreConfirmationRequired && hands.some((h) => !h.confirmedBy)) throw new TableError("confirmFirst");
-      const lastMatch = hands.reduce((m, h) => Math.max(m, h.matchNo), 1);
-      const inLast = hands.filter((h) => h.matchNo === lastMatch).length;
-      if (inLast >= rules.handsPerMatch) {
-        // Vorige wedstrijd is vol: is de serie al beslist? Dan geen nieuwe handen meer.
-        const all = await tx.select({ matchNo: gameHands.matchNo, input: gameHands.input }).from(gameHands).where(eq(gameHands.gameSessionId, game.id));
+      if (t.business.settings?.scoreConfirmationRequired && all.some((h) => !h.confirmedBy)) throw new TableError("confirmFirst");
+      const lastMatch = all.reduce((m, h) => Math.max(m, h.matchNo), 1);
+      const lastResult = scoreMatch(rules, inputsOf(lastMatch));
+      let matchNo = lastMatch;
+      if (lastResult.complete) {
+        // Is de serie al beslist? Dan geen nieuwe handen meer.
         const nos = [...new Set(all.map((h) => h.matchNo))];
-        const series = scoreSeries(rules, nos.map((m) => scoreMatch(rules, all.filter((h) => h.matchNo === m).map((h) => h.input as HandInput))), [...new Set(players.map((p) => p.teamId))]);
+        const series = scoreSeries(rules, nos.map((m) => scoreMatch(rules, inputsOf(m))), [...new Set(players.map((p) => p.teamId))]);
         if (series.complete) throw new TableError("seriesComplete");
+        // Gelijkspel: de spelers kiezen zelf voor een extra hand; anders begint de volgende wedstrijd.
+        if (!(sub.extraHand && lastResult.canPlayExtraHand)) matchNo = lastMatch + 1;
       }
-      const matchNo = inLast >= rules.handsPerMatch ? lastMatch + 1 : lastMatch;
-      const handNo = matchNo === lastMatch ? inLast + 1 : 1;
+      assertMatch([...inputsOf(matchNo), input]);
+      const handNo = inputsOf(matchNo).length + 1;
       await tx.insert(gameHands).values({ id: randomUUID(), gameSessionId: game.id, matchNo, handNo, input, result, enteredBy: me.id });
     }
   });

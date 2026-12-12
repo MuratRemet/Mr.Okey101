@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-012). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-013). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -46,7 +46,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.11.0** (op `main`): alleen-host score-invoer (`game.scoreEntry`, `claimHost`) en rekenhulp (`game-engine/tiles.ts`, `src/components/calc/Calculator.tsx`, `/[lang]/calculator`); D-012. Camera = Fase 5.
+- **Versie 0.12.0** (op `main`): spelregels 101 bevestigd (D-013): paren-uitgang ×2 voor iedereen, extra hand bij gelijkspel (`allowTieExtraHand`), hand niet meetellen (`allowVoidHand`, `HandInput.voided`).
+- **Versie 0.11.x**: alleen-host score-invoer (`game.scoreEntry`, `claimHost`) en rekenhulp (`game-engine/tiles.ts`, `src/components/calc/Calculator.tsx`, `/[lang]/calculator`); D-012. Camera = Fase 5.
 - **Versie 0.10.0**: 101 met 3 of 4 spelers, solo of teams (D-011; `game-engine/players.ts`; `game.mode`/`game.teamIds` in de tafelstate). Versie 0.9.0: Super Admin-basis (`/[lang]/admin`, `src/server/admin/service.ts`, `src/server/auth/admin.ts`; beheerders via env `PLATFORM_ADMIN_EMAILS`, alleen met bevestigd e-mailadres). Versie 0.8.0: instellingen per zaak (`/[lang]/business/[id]/settings`, `getBusinessSettings`/`updateBusinessSettings`, `rulesForBusiness`, `sanitizeRuleSet101`; D-010). 101 Arena-prototype verwijderd. Versie 0.7.0: spelen aan tafel in `src/server/table/` (service, identity met gast-cookie `oqtime_guest`, types), state-API `/api/t/[code]` (polling 4 s), acties `src/app/[lang]/t/[code]/actions.ts`, app `src/components/table/TableApp.tsx`; dashboard toont live status en 'Tafel vrijgeven'. Gasten zonder account mogen spelen (D-009). Tijden in de database zijn UTC: gebruik `UTC_TIMESTAMP()` in handmatige SQL. Versie 0.6.0: zaken/vestigingen/tafels/QR in `src/server/business/` (service + permissions + labels), schermen `src/app/[lang]/business/` en tafelpagina `src/app/[lang]/t/[code]/`. Pagina's met een onbekende id (zoals `[id]`, `[code]`) staan helemaal binnen `<Suspense>`, anders faalt de build. Versie 0.5.0: Accounts (B1): `src/server/auth/` (scrypt, sessiecookie `oqtime_session`, tokens, rate limit), mail in `src/server/mail/` (SMTP, Gmail oqtime.app@gmail.com; testknop op `/[lang]/admin`), schermen in `src/app/[lang]/account/`. Let op bij Cache Components: lees eerst `cookies()` vóór andere checks, anders wordt een pagina vooraf vastgelegd. Versie 0.4.1: Database: MySQL bij Hostinger via Drizzle (`src/server/db/`, migraties in `drizzle/`, automatisch bij serverstart via `src/instrumentation.ts` (Hostinger start met `next start`), controle via `/api/health`; zie `docs/DATABASE_SCHEMA.md`, D-006/D-007). **Niet Prisma**: de schema-engine-download werkt hier niet. Versie 0.3.0: Scorebord-demo op `/[lang]/score` (`src/components/scoreboard/`, opslag in localStorage, regels aanpasbaar in de app). Versie 0.2.0: Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
   Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
   service worker `public/sw.js`, voorlopige iconen.
@@ -59,7 +60,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Open beslissingen van Murat (blokkeren Fase 1)
 
-1. Welke Okey- en 101 Okey-regels de standaard worden. Het 101 Arena-prototype bevat al uitgebreide 101-regels voor teams: gebruik die als startpunt en laat Murat bevestigen.
+1. ~~101-regels~~: bevestigd (D-013). Klassiek Okey: regels volgen nog.
 2. Wie scores invoert. Voorstel: iedereen voert in, een andere speler bevestigt.
 3. ~~Gasten~~: besloten (D-009): ja, spelen en scores; extra's alleen met account. Score-bevestiging: optioneel.
 4. Welke pilotzaak, met hoeveel tafels.
@@ -68,6 +69,6 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 ## Volgende stappen
 
 1. Controleren dat Hostinger vanaf `main` deployt (`/api/health` toont de versie).
-2. Antwoorden van Murat op de open vragen in `docs/SPELREGELS_101.md` verwerken in `rulesets/okey101-teams-arena.ts` (+ tests).
+2. Regels klassiek Okey van Murat ontvangen en als tweede regelset bouwen.
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
 4. MVP-backlog: nog open C4 (medewerkers uitnodigen), E6 (spelgeschiedenis/statistieken), 2FA voor beheerders (rest van F3). Daarna Fase 2 (menu, bestellen, rekeningen). Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

@@ -87,8 +87,28 @@ describe("scoreHand – basis", () => {
     const okey = scoreHand(rules, { players, finisherId: "murat", finishType: "okey" });
     expect(points(normal, "murat")).toBe(-202);
     expect(points(okey, "murat")).toBe(-404);
-    // Standaard (open vraag 2): de straf van de tegenstanders wordt niet extra verdubbeld.
-    expect(points(normal, "mehmet")).toBe(10);
+    // Bevestigd door Murat: ook de straf van de tegenstanders wordt verdubbeld.
+    expect(points(normal, "mehmet")).toBe(20);
+  });
+
+  it("voorbeeld Murat: uit met paren → −202; niet geopend 404; geopend met 33 → 66", () => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A", "pairs"), player("ahmet", "A"), player("mehmet", "B", "closed"), player("hasan", "B", "opened", 33)],
+      finisherId: "murat",
+      finishType: "normal",
+    });
+    expect(points(r, "murat")).toBe(-202);
+    expect(points(r, "mehmet")).toBe(404);
+    expect(points(r, "hasan")).toBe(66);
+  });
+
+  it("met de oude instelling (alleen de bonus) blijft de straf van de anderen ×1", () => {
+    const r = scoreHand({ ...rules, pairsFinisherMultipliesPenalties: false }, {
+      players: [player("murat", "A", "pairs"), player("ahmet", "A"), player("mehmet", "B", "opened", 10), player("hasan", "B", "opened", 10)],
+      finisherId: "murat",
+      finishType: "normal",
+    });
+    expect(points(r, "mehmet")).toBe(10);
   });
 
   it("geen uitgaande speler: iedereen gewone strafpunten, geen bonus, niets gewist", () => {
@@ -278,5 +298,52 @@ describe("spelen met 3 of 4 spelers", () => {
       finishType: "normal",
     });
     expect(h.teamTotals).toEqual({ P1: -101, P2: 10, P3: 10, P4: 10 });
+  });
+});
+
+
+describe("hand niet meetellen en extra hand bij gelijkspel", () => {
+  const allClosed = (): HandInput => ({ players: [player("a", "A", "closed"), player("b", "A", "closed"), player("c", "B", "closed"), player("d", "B", "closed")], finisherId: null, finishType: "normal" });
+  const aWins = (): HandInput => ({ players: [player("a", "A"), player("b", "A"), player("c", "B", "opened", 10), player("d", "B", "opened", 10)], finisherId: "a", finishType: "normal" });
+  const cWins = (): HandInput => ({ players: [player("a", "A", "opened", 10), player("b", "A", "opened", 10), player("c", "B"), player("d", "B")], finisherId: "c", finishType: "normal" });
+  const short = { ...rules, handsPerMatch: 2 };
+
+  it("stapel op, niemand geopend: hand mag niet meetellen (0 punten, telt niet als hand)", () => {
+    const r = scoreHand(rules, { ...allClosed(), voided: true });
+    expect(r.teamTotals).toEqual({ A: 0, B: 0 });
+    const m = scoreMatch(short, [aWins(), { ...allClosed(), voided: true }]);
+    expect(m.handsPlayed).toBe(1);
+    expect(m.complete).toBe(false);
+  });
+
+  it("stapel op zonder 'niet meetellen': iedereen 202 (geopend telt stenen)", () => {
+    const r = scoreHand(rules, allClosed());
+    expect(r.teamTotals).toEqual({ A: 404, B: 404 });
+  });
+
+  it("niet meetellen kan niet als iemand geopend heeft of uitging, of als het uit staat", () => {
+    expect(() => scoreHand(rules, { ...aWins(), voided: true })).toThrow(GameInputError);
+    const one = allClosed();
+    one.players[0] = player("a", "A", "opened", 5);
+    expect(() => scoreHand(rules, { ...one, voided: true })).toThrow(GameInputError);
+    expect(() => scoreHand({ ...rules, allowVoidHand: false }, { ...allClosed(), voided: true })).toThrow(GameInputError);
+  });
+
+  it("gelijkspel na alle handen: extra hand mag en beslist de wedstrijd", () => {
+    const tied = scoreMatch(short, [aWins(), cWins()]);
+    expect(tied.draw).toBe(true);
+    expect(tied.canPlayExtraHand).toBe(true);
+    const decided = scoreMatch(short, [aWins(), cWins(), aWins()]);
+    expect(decided.draw).toBe(false);
+    expect(decided.winnerTeamId).toBe("A");
+    expect(decided.extraHands).toBe(1);
+    expect(decided.handsPlayed).toBe(2);
+  });
+
+  it("geen extra hand zonder gelijke stand of als het uit staat", () => {
+    expect(() => scoreMatch(short, [aWins(), aWins(), cWins()])).toThrow(GameInputError);
+    const off = { ...short, allowTieExtraHand: false };
+    expect(scoreMatch(off, [aWins(), cWins()]).canPlayExtraHand).toBe(false);
+    expect(() => scoreMatch(off, [aWins(), cWins(), aWins()])).toThrow(GameInputError);
   });
 });

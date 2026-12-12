@@ -67,18 +67,13 @@ Elk **101 strafpunten**:
 - Een "işlek"-steen weggooien (een steen die op tafel aangelegd kan worden) als de tegenstander dat op tijd meldt
 - De okey weggooien (die geldt altijd als işlek)
 
-## Open vragen voor Murat
+## Beantwoorde vragen (Murat, 12-12-2026)
 
-Deze punten zijn niet eenduidig in de regels. In de code staat de gekozen standaard als instelling, dus aanpassen is één regel werk.
+Alles hieronder blijft aanpasbaar per zaak (Instellingen → regels) en in de scorebord-demo.
 
-1. **Vermenigvuldiger bij niet openen.** Krijgt een speler die niet heeft geopend altijd precies 202, of ook ×2/×4/×8 als iemand bijvoorbeeld met de okey uitgaat?
-   *Standaard nu:* wel vermenigvuldigd, zoals de strafcalculator in het prototype doet (okey-uitgang → 404).
-2. **Uitgaan met paren.** Verdubbelt "çiftten bitiş" alleen de bonus, of ook de strafpunten van de tegenstanders?
-   *Standaard nu:* alleen de bonus.
-3. **Extra straffen (101).** Worden die ook vermenigvuldigd, en vervallen ze als de teamgenoot uitgaat?
-   *Standaard nu:* niet vermenigvuldigd en niet gewist.
-4. **Gelijkspel na 11 handen.** Wat gebeurt er bij een gelijke totaalscore?
-   *Standaard nu:* gelijkspel; geen winnaar voor die wedstrijd.
-5. **Hand zonder winnaar** (de stapel is op en niemand gaat uit). Hoe wordt er dan geteld?
-   *Standaard nu:* iedereen krijgt zijn gewone strafpunten (×1), niemand krijgt een bonus en niets wordt gewist.
-6. **Klassiek Okey** (niet 101). Heb je daar ook vaste regels voor? Die komen als tweede regelset.
+1. **Vermenigvuldiger bij niet openen**: ja. Gaat iemand bijvoorbeeld met de okey uit (×2), dan krijgt wie niet geopend heeft 404 in plaats van 202. (`multiplyUnopenedPenalty: true`)
+2. **Uitgaan met paren (çiftten bitiş)**: de uitgaande speler krijgt −202 in plaats van −101, én de punten van de anderen gaan ×2: niet geopend → 404, geopend met 33 → 66. (`pairsFinisherMultipliesPenalties: true`)
+3. **Extra straffen**: niet vermenigvuldigd en ze vervallen niet als de teamgenoot uitgaat.
+4. **Gelijkspel na alle handen**: gelijkspel mag, maar de spelers kunnen ook kiezen voor een extra hand (knop 'Extra hand spelen'). De extra hand beslist; staat het weer gelijk, dan kan er nog een. (`allowTieExtraHand: true`)
+5. **Stapel op, niemand uitgegaan**: wie geopend heeft telt zijn stenen, wie niet geopend heeft krijgt 202. Heeft **niemand** geopend, dan mag je de hand niet meetellen (vinkje 'Hand niet meetellen'); die hand telt dan ook niet als een van de 11 handen. (`allowVoidHand: true`)
+6. **Klassiek Okey**: komt later als tweede regelset; Murat stuurt de regels nog.

@@ -41,6 +41,8 @@ export function sanitizeRuleSet101(raw: unknown, base: RuleSet101 = okey101Teams
     extraPenalties: Object.fromEntries(EXTRA.map((k) => [k, int(ep[k], base.extraPenalties[k], 0, 10000)])) as Record<ExtraPenaltyKind, number>,
     multiplyExtraPenalties: bool(r.multiplyExtraPenalties, base.multiplyExtraPenalties),
     clearExtraPenaltiesOfPartner: bool(r.clearExtraPenaltiesOfPartner, base.clearExtraPenaltiesOfPartner),
+    allowTieExtraHand: bool(r.allowTieExtraHand, base.allowTieExtraHand),
+    allowVoidHand: bool(r.allowVoidHand, base.allowVoidHand),
     handsPerMatch: int(r.handsPerMatch, base.handsPerMatch, 1, 50),
     matchesToWinSeries: int(r.matchesToWinSeries, base.matchesToWinSeries, 1, 10),
   };

@@ -64,6 +64,10 @@ export interface RuleSet101 {
   multiplyExtraPenalties: boolean;
   /** Extra straffen wissen als de teamgenoot uitgaat. Open vraag 3. */
   clearExtraPenaltiesOfPartner: boolean;
+  /** Bij gelijke stand na alle handen: mogen de spelers een extra hand spelen? (anders blijft het gelijkspel) */
+  allowTieExtraHand: boolean;
+  /** Stapel op en niemand heeft geopend: mag de hand dan niet meetellen? */
+  allowVoidHand: boolean;
   /** Handen per wedstrijd en wedstrijden nodig om de serie te winnen (best of 2n-1). */
   handsPerMatch: number;
   matchesToWinSeries: number;
@@ -90,6 +94,8 @@ export interface HandInput {
   finisherId: PlayerId | null;
   finishType: FinishType;
   extraPenalties?: ExtraPenaltyInput[];
+  /** Hand telt niet mee (alleen als de stapel op is en niemand heeft geopend). */
+  voided?: boolean;
 }
 
 export interface PlayerHandResult {
@@ -109,7 +115,12 @@ export interface HandResult {
 export interface MatchResult {
   hands: HandResult[];
   teamTotals: Record<TeamId, number>;
+  /** Handen die meetellen (zonder handen die niet meetellen). */
   handsPlayed: number;
+  /** Gespeelde extra handen na een gelijke stand. */
+  extraHands: number;
+  /** Gelijkspel na alle handen en de regels staan een extra hand toe. */
+  canPlayExtraHand: boolean;
   complete: boolean;
   /** Team met de laagste score na alle handen; null bij gelijkspel of als de wedstrijd nog loopt. */
   winnerTeamId: TeamId | null;

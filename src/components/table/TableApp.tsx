@@ -399,7 +399,7 @@ function LiveScoreboard({
 }) {
   const canEdit = game.scoreEntry === "everyone" || isHost;
   const [calcOpen, setCalcOpen] = useState(false);
-  const [editing, setEditing] = useState<{ handId: string | null; revision: number | null; input: HandInput | null; label: string } | null>(null);
+  const [editing, setEditing] = useState<{ handId: string | null; revision: number | null; input: HandInput | null; label: string; extraHand?: boolean } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const nameOf = (id: string) => game.players.find((p) => p.id === id)?.name ?? "?";
   const solo = game.mode === "solo";
@@ -436,7 +436,7 @@ function LiveScoreboard({
         initial={editing.input}
         onCancel={() => setEditing(null)}
         onSave={async (sub) => {
-          const ok = await act(() => actions.saveHandAction(code, { ...sub, handId: editing.handId, revision: editing.revision }));
+          const ok = await act(() => actions.saveHandAction(code, { ...sub, handId: editing.handId, revision: editing.revision, extraHand: !!editing.extraHand }));
           if (ok) setEditing(null);
         }}
       />
@@ -456,12 +456,29 @@ function LiveScoreboard({
         ))}
       </div>
       <p className="text-sm text-muted">
-        {fill(t.match, { n: game.currentMatch })} · {fill(t.handOf, { n: game.handsInCurrentMatch, total: game.rules.handsPerMatch })} · {t.lowestWins}
+        {fill(t.match, { n: game.currentMatch })} · {fill(t.handOf, { n: game.handsInCurrentMatch, total: game.rules.handsPerMatch })}
+        {game.extraHands > 0 && <> {fill(t.extraCount, { n: game.extraHands })}</>} · {t.lowestWins}
       </p>
       {game.seriesComplete && game.seriesWinner ? (
         <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.seriesWon, { team: shortName(game.seriesWinner) })}</p>
       ) : game.matchComplete && game.matchWinner ? (
         <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.matchWon, { team: shortName(game.matchWinner), n: game.currentMatch })}</p>
+      ) : game.matchComplete && game.matchDraw ? (
+        <div className="rounded-2xl bg-orange/10 px-4 py-3">
+          <p className="font-bold">{fill(t.matchDraw, { n: game.currentMatch })}</p>
+          {game.canPlayExtraHand && canEdit && (
+            <>
+              <p className="mt-1 text-sm">{t.drawChoice}</p>
+              <button
+                className="mt-2 min-h-12 rounded-2xl bg-orange px-5 font-bold text-white"
+                disabled={busy || waitingForConfirm}
+                onClick={() => setEditing({ handId: null, revision: null, input: null, label: t.extraHand, extraHand: true })}
+              >
+                {t.extraHand}
+              </button>
+            </>
+          )}
+        </div>
       ) : null}
       {solo && <p className="text-xs text-muted">{t.soloHint}</p>}
 
@@ -476,6 +493,7 @@ function LiveScoreboard({
                   <button className="font-semibold text-muted underline decoration-dotted underline-offset-4" aria-expanded={open === h.id} onClick={() => setOpen(open === h.id ? null : h.id)}>
                     #{h.handNo}
                   </button>
+                  {h.input.voided && <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs font-semibold text-muted">{s.voided}</span>}
                   {game.teamIds.map((team) => (
                     <span key={team} className="text-lg font-bold tabular-nums" title={shortName(team)}>
                       {h.result.teamTotals[team] ?? 0}
@@ -584,6 +602,10 @@ function HandEditor({
   const [finisher, setFinisher] = useState<string>(initial ? (initial.finisherId ?? "none") : "none");
   const [finishType, setFinishType] = useState<FinishType>(initial?.finishType ?? "normal");
   const [extras, setExtras] = useState<{ playerId: string; kind: ExtraPenaltyKind }[]>(initial?.extraPenalties?.map((e) => ({ ...e })) ?? []);
+  const [voidWanted, setVoidWanted] = useState(!!initial?.voided);
+  // Niet meetellen kan alleen als niemand uitging en niemand heeft geopend (en de regels het toestaan).
+  const canVoid = game.rules.allowVoidHand && finisher === "none" && game.players.every((p) => players[p.id].state === "closed");
+  const voided = canVoid && voidWanted;
 
   const submission = useMemo(
     () => ({
@@ -591,8 +613,9 @@ function HandEditor({
       finishType: finisher === "none" ? ("normal" as FinishType) : finishType,
       players: game.players.map((p) => ({ playerId: p.id, state: players[p.id].state, handSum: Math.max(0, Math.floor(Number(players[p.id].handSum) || 0)), okeyLeft: players[p.id].okeyLeft })),
       extraPenalties: extras,
+      voided,
     }),
-    [finisher, finishType, players, extras, game.players],
+    [finisher, finishType, players, extras, game.players, voided],
   );
   const preview = useMemo(() => {
     try {
@@ -601,6 +624,7 @@ function HandEditor({
         finisherId: submission.finisherId,
         finishType: submission.finishType,
         extraPenalties: submission.extraPenalties,
+        voided: submission.voided,
       });
     } catch {
       return null;
@@ -638,6 +662,12 @@ function HandEditor({
             ))}
           </div>
         </fieldset>
+        {canVoid && (
+          <label className="mt-4 flex min-h-12 items-center gap-3 rounded-2xl bg-orange/10 px-3 text-sm font-semibold">
+            <input type="checkbox" checked={voidWanted} onChange={(e) => setVoidWanted(e.target.checked)} className="h-5 w-5" />
+            {s.voidHand}
+          </label>
+        )}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">

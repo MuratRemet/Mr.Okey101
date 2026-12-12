@@ -28,8 +28,8 @@ export const okey101TeamsArena: RuleSet101 = {
   },
   finishBonusBase: 101,
   pairsFinisherBonusMultiplier: 2,
-  pairsFinisherMultipliesPenalties: false, // Open vraag 2
-  multiplyUnopenedPenalty: true, // Open vraag 1 (zoals de strafcalculator in het prototype)
+  pairsFinisherMultipliesPenalties: true, // Bevestigd door Murat (12-12-2026): uit met paren → bonus ×2 én straf anderen ×2
+  multiplyUnopenedPenalty: true, // Bevestigd door Murat: niet geopend wordt ook vermenigvuldigd (okey-uitgang → 404)
   clearFinisherPartner: true,
   extraPenalties: {
     invalidOpening: 101,
@@ -37,8 +37,10 @@ export const okey101TeamsArena: RuleSet101 = {
     playableTileDiscarded: 101,
     okeyDiscarded: 101,
   },
-  multiplyExtraPenalties: false, // Open vraag 3
-  clearExtraPenaltiesOfPartner: false, // Open vraag 3
+  multiplyExtraPenalties: false, // Bevestigd door Murat
+  clearExtraPenaltiesOfPartner: false, // Bevestigd door Murat
+  allowTieExtraHand: true, // Murat: gelijkspel mag, maar spelers kunnen ook een extra hand spelen
+  allowVoidHand: true, // Murat: stapel op en niemand geopend → je mag de hand niet meetellen
   handsPerMatch: 11,
   matchesToWinSeries: 2,
 };

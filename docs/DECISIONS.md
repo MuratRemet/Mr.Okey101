@@ -81,3 +81,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Rekenhulp rekent alleen in de browser met de eigen stenen van de speler; niets wordt opgeslagen op de server (wel lokaal op het toestel).
 - Camera-herkenning van stenen: uitgesteld naar Fase 5 (AI Vision). De rekenhulp krijgt dan dezelfde stenenlijst van de camera.
 - Later: instelling per zaak om de rekenhulp uit te zetten (bijv. bij toernooien).
+
+## D-013 – Spelregels 101 bevestigd (12-12-2026)
+
+- Murat heeft de open vragen 1–5 beantwoord (zie `docs/SPELREGELS_101.md`). Nieuwe standaard: uit met paren verdubbelt ook de straf van de anderen.
+- Gelijkspel blijft mogelijk; spelers kiezen zelf voor een extra hand. Een hand waarin niemand opende mag niet meetellen.
+- Lopende spellen houden de regels waarmee ze gestart zijn; nieuwe spellen krijgen de nieuwe standaard.

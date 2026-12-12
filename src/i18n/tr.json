@@ -206,9 +206,13 @@
       "pairsFinisherMultipliesPenalties": "Çiftten bitiş diğerlerinin cezasını da katlasın",
       "clearFinisherPartner": "Bitenin eşinin cezası silinsin",
       "multiplyExtraPenalties": "Ek cezalar da bitiş türüyle çarpılsın",
-      "clearExtraPenaltiesOfPartner": "Eşin ek cezaları da silinsin"
+      "clearExtraPenaltiesOfPartner": "Eşin ek cezaları da silinsin",
+      "allowTieExtraHand": "Beraberlikte ek el oynanabilir",
+      "allowVoidHand": "Taş bitti ve kimse açmadı: el sayılmayabilir"
     },
-    "error": "Hesaplanamadı: {msg}"
+    "error": "Hesaplanamadı: {msg}",
+    "voidHand": "Bu eli sayma (taş bitti, kimse açmadı)",
+    "voided": "sayılmadı"
   },
   "auth": {
     "account": "Hesap",
@@ -377,7 +381,11 @@
     "hostEnters": "Skorları {name} giriyor. Her şeyi canlı takip edersin.",
     "hostAway": "{name} bir süredir aktif değil.",
     "claimHost": "Skor girişini ben devralıyorum",
-    "youEnter": "Skorları sen giriyorsun."
+    "youEnter": "Skorları sen giriyorsun.",
+    "matchDraw": "{n}. maçta beraberlik.",
+    "drawChoice": "Ek bir el oynayabilirsiniz. Ya da 'El gir' ile sonraki maça başlayın.",
+    "extraHand": "Ek el oyna",
+    "extraCount": "+ {n} ek"
   },
   "homeBusiness": {
     "title": "Kahvehaneler, çay evleri ve dernekler için",

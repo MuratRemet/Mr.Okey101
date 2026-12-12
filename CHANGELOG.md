@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.12.0] – 2026-12-12
+
+### Gewijzigd
+- Spelregels 101 bevestigd door Murat (zie `docs/SPELREGELS_101.md`). **Uitgaan met paren** verdubbelt nu ook de strafpunten van de anderen (−202 voor de uitgaande speler; niet geopend 404; geopend 33 → 66).
+
+### Toegevoegd
+- **Extra hand bij gelijkspel**: na alle handen gelijk → melding 'Gelijkspel' met knop 'Extra hand spelen' (of gewoon de volgende wedstrijd beginnen). Regel `allowTieExtraHand`.
+- **Hand niet meetellen**: stapel op en niemand heeft geopend → vinkje in het invoerscherm; de hand telt niet als een van de handen. Regel `allowVoidHand`.
+- Beide regels zijn aan/uit te zetten in de instellingen van de zaak.
+
 ## [0.11.2] – 2026-12-12
 
 ### Gewijzigd

@@ -41,6 +41,12 @@ export interface TableState {
     matchTotals: Record<string, number>;
     matchComplete: boolean;
     matchWinner: string | null;
+    /** Gelijke stand na alle handen. */
+    matchDraw: boolean;
+    /** Bij gelijkspel mag nog een extra hand (regels staan het toe en de serie is niet beslist). */
+    canPlayExtraHand: boolean;
+    /** Gespeelde extra handen in de huidige wedstrijd. */
+    extraHands: number;
     seriesWins: Record<string, number>;
     seriesComplete: boolean;
     seriesWinner: string | null;
@@ -64,4 +70,8 @@ export interface HandSubmission {
   finishType: FinishType;
   players: { playerId: string; state: "opened" | "pairs" | "closed"; handSum: number; okeyLeft: boolean }[];
   extraPenalties: { playerId: string; kind: "invalidOpening" | "sideTileReturned" | "playableTileDiscarded" | "okeyDiscarded" }[];
+  /** Hand niet meetellen (stapel op, niemand geopend). */
+  voided?: boolean;
+  /** Bij gelijkspel: deze hand is een extra hand in dezelfde wedstrijd (anders begint een nieuwe wedstrijd). */
+  extraHand?: boolean;
 }

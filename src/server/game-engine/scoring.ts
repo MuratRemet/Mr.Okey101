@@ -36,6 +36,13 @@ function assertValidHand(rules: RuleSet101, hand: HandInput): void {
     }
   }
 
+  if (hand.voided) {
+    if (!rules.allowVoidHand) throw new GameInputError("Handen niet meetellen staat uit in deze regels.");
+    if (hand.finisherId !== null || hand.players.some((p) => p.state !== "closed")) {
+      throw new GameInputError("Een hand mag alleen niet meetellen als niemand uitging en niemand heeft geopend.");
+    }
+  }
+
   if (hand.finisherId === null) {
     if (hand.finishType !== "normal") {
       throw new GameInputError("Zonder uitgaande speler kan de bitsoort alleen 'normal' zijn.");
@@ -56,6 +63,13 @@ function assertValidHand(rules: RuleSet101, hand: HandInput): void {
 /** Berekent de punten van één hand voor elke speler en elk team. */
 export function scoreHand(rules: RuleSet101, hand: HandInput): HandResult {
   assertValidHand(rules, hand);
+
+  if (hand.voided) {
+    const players = hand.players.map((p) => ({ playerId: p.playerId, teamId: p.teamId, points: 0, breakdown: ["Hand telt niet mee: stapel op en niemand heeft geopend"] }));
+    const teamTotals: Record<TeamId, number> = {};
+    for (const p of players) teamTotals[p.teamId] = 0;
+    return { players, teamTotals };
+  }
 
   const finisher = hand.finisherId ? hand.players.find((p) => p.playerId === hand.finisherId)! : null;
   const finishMultiplier = finisher ? rules.finishMultipliers[hand.finishType] : 1;
@@ -122,24 +136,49 @@ export function scoreHand(rules: RuleSet101, hand: HandInput): HandResult {
 }
 
 /** Telt de handen van één wedstrijd op en bepaalt de winnaar (laagste score) na alle handen. */
+const isTied = (totals: Record<TeamId, number>) => {
+  const sorted = Object.values(totals).sort((a, b) => a - b);
+  return sorted.length > 1 && sorted[0] === sorted[1];
+};
+
+/**
+ * Telt de handen van één wedstrijd op en bepaalt de winnaar (laagste score) na alle handen.
+ * Handen die niet meetellen (voided) tellen niet mee voor het aantal handen.
+ * Staat het gelijk na alle handen, dan mag (als de regels het toestaan) een extra hand volgen.
+ */
 export function scoreMatch(rules: RuleSet101, hands: HandInput[]): MatchResult {
-  if (hands.length > rules.handsPerMatch) {
-    throw new GameInputError(`Een wedstrijd heeft maximaal ${rules.handsPerMatch} handen.`);
-  }
-  const results = hands.map((h) => scoreHand(rules, h));
+  const results: HandResult[] = [];
   const teamTotals: Record<TeamId, number> = {};
-  for (const r of results) {
+  let counted = 0;
+  for (const h of hands) {
+    if (!h.voided && counted >= rules.handsPerMatch) {
+      // Na alle handen mag er alleen nog een hand bij als het gelijk staat en extra handen zijn toegestaan.
+      if (!rules.allowTieExtraHand || !isTied(teamTotals)) {
+        throw new GameInputError(`Een wedstrijd heeft ${rules.handsPerMatch} handen; een extra hand mag alleen bij een gelijke stand.`);
+      }
+    }
+    const r = scoreHand(rules, h);
+    results.push(r);
     for (const [team, pts] of Object.entries(r.teamTotals)) teamTotals[team] = (teamTotals[team] ?? 0) + pts;
+    if (!h.voided) counted++;
   }
-  const complete = hands.length === rules.handsPerMatch;
+  const complete = counted >= rules.handsPerMatch;
   let winnerTeamId: TeamId | null = null;
   let draw = false;
   if (complete) {
-    const sorted = Object.entries(teamTotals).sort((a, b) => a[1] - b[1]);
-    if (sorted.length > 1 && sorted[0][1] === sorted[1][1]) draw = true;
-    else winnerTeamId = sorted[0][0];
+    if (isTied(teamTotals)) draw = true;
+    else winnerTeamId = Object.entries(teamTotals).sort((a, b) => a[1] - b[1])[0][0];
   }
-  return { hands: results, teamTotals, handsPlayed: hands.length, complete, winnerTeamId, draw };
+  return {
+    hands: results,
+    teamTotals,
+    handsPlayed: Math.min(counted, rules.handsPerMatch),
+    extraHands: Math.max(0, counted - rules.handsPerMatch),
+    complete,
+    winnerTeamId,
+    draw,
+    canPlayExtraHand: draw && rules.allowTieExtraHand,
+  };
 }
 
 /** Bepaalt de stand van een serie wedstrijden (standaard: wie er 2 van 3 wint). */

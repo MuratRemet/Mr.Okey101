@@ -206,9 +206,13 @@
       "pairsFinisherMultipliesPenalties": "Uitgaan met paren verdubbelt ook de straf van de anderen",
       "clearFinisherPartner": "Teamgenoot van wie uitgaat krijgt 0",
       "multiplyExtraPenalties": "Extra straffen ook vermenigvuldigen met de bitsoort",
-      "clearExtraPenaltiesOfPartner": "Extra straffen van de teamgenoot ook wissen"
+      "clearExtraPenaltiesOfPartner": "Extra straffen van de teamgenoot ook wissen",
+      "allowTieExtraHand": "Bij gelijkspel mag een extra hand gespeeld worden",
+      "allowVoidHand": "Stapel op en niemand geopend: hand mag niet meetellen"
     },
-    "error": "Kan niet berekenen: {msg}"
+    "error": "Kan niet berekenen: {msg}",
+    "voidHand": "Hand niet meetellen (stapel op, niemand heeft geopend)",
+    "voided": "telt niet mee"
   },
   "auth": {
     "account": "Account",
@@ -377,7 +381,11 @@
     "hostEnters": "{name} voert de scores in. Je ziet alles live mee.",
     "hostAway": "{name} is al even niet actief.",
     "claimHost": "Ik neem het invoeren over",
-    "youEnter": "Jij voert de scores in."
+    "youEnter": "Jij voert de scores in.",
+    "matchDraw": "Gelijkspel in wedstrijd {n}.",
+    "drawChoice": "Jullie kunnen een extra hand spelen. Of begin met 'Hand invoeren' de volgende wedstrijd.",
+    "extraHand": "Extra hand spelen",
+    "extraCount": "+ {n} extra"
   },
   "homeBusiness": {
     "title": "Voor cafés, theehuizen en verenigingen",
