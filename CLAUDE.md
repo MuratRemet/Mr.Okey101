@@ -17,6 +17,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | --- | --- |
 | `docs/MASTER_PROJECT_SPEC.md` | **Master Prompt V1.0**: de volledige specificatie en werkafspraken van de eigenaar. Leidend. |
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
+| `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-004). |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -41,7 +42,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Branch `oqtime-start`**: versie 0.1.0. Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
+- **Branch `oqtime-start`**: versie 0.2.0. Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
   Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
   service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
   `npm run build` en `npm run lint` slagen.
@@ -62,6 +63,6 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 ## Volgende stappen
 
 1. Controleren dat de app installeerbaar is op Android; met akkoord van Murat `oqtime-start` samenvoegen met `main`.
-2. Met Murat de 101-regels uit `index.html` vastleggen als eerste regelset (`src/server/game-engine/`).
+2. Antwoorden van Murat op de open vragen in `docs/SPELREGELS_101.md` verwerken in `rulesets/okey101-teams-arena.ts` (+ tests).
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
 4. MVP-backlog volgen vanaf A4: PostgreSQL + Prisma, daarna B1 (accounts) enzovoort. Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

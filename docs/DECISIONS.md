@@ -27,3 +27,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Wat:** vertalingen staan in JSON-bestanden per taal en de URL bevat de taal (`/nl`, `/tr`, `/en`), volgens de officiële Next.js-handleiding.
 - **Waarom:** het is eenvoudig, het bevat geen extra afhankelijkheden en Duits is later met één bestand toe te voegen.
 - **Alternatief:** next-intl, als we meervoudsvormen, datums en valuta nodig hebben.
+
+## D-005 · Game Engine als losse rekenmodule met configureerbare regelsets (voorlopig)
+
+- **Wat:** spelregels staan als instellingen (`RuleSet101`) in `src/server/game-engine/rulesets/`. De engine rekent alleen en slaat niets op.
+- **Waarom:** de Master Prompt vraagt configureerbare regels en geen vaste variant; lokale varianten verschillen per zaak. Een losse module is ook goed te testen.
+- **Alternatieven:** regels direct in de schermen (zoals in het prototype); regels in de database (komt later, als zaken eigen varianten mogen instellen).
+- **Gevolgen:** scorebord, dashboard en toernooien gebruiken straks dezelfde berekening. Opgeslagen spellen krijgen de `id` en `version` van de regelset, zodat oude uitslagen kloppen als de regels later wijzigen.

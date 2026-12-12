@@ -11,7 +11,9 @@
 
 ## Volgende bouwstappen (Fase 0 → 1)
 
-- [ ] Spelregels uit het 101 Arena-prototype vastleggen als eerste regelset voor de Game Engine
+- [x] Spelregels uit het 101 Arena-prototype vastleggen als eerste regelset voor de Game Engine
+- [ ] Murat: open vragen 1 t/m 6 in `docs/SPELREGELS_101.md` beantwoorden
+- [ ] Regelset voor klassiek Okey
 - [ ] Wireframes van de 6 kernschermen
 - [ ] Database (PostgreSQL + Prisma) en het MVP-schema
 - [ ] Inloggen en registreren

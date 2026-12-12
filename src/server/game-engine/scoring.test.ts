@@ -1,0 +1,218 @@
+import { describe, expect, it } from "vitest";
+import {
+  GameInputError,
+  okey101TeamsArena as rules,
+  scoreHand,
+  scoreMatch,
+  scoreSeries,
+  type FinishType,
+  type HandInput,
+  type OpeningState,
+  type PlayerHandInput,
+} from "./index";
+
+// Tafel: team A = Murat + Ahmet, team B = Mehmet + Hasan.
+function player(id: string, teamId: "A" | "B", state: OpeningState = "opened", handSum = 0, okeyLeft = false): PlayerHandInput {
+  return { playerId: id, teamId, state, handSum, okeyLeft };
+}
+function points(result: ReturnType<typeof scoreHand>, id: string) {
+  return result.players.find((p) => p.playerId === id)!.points;
+}
+
+/** Exacte kopie van calculatePenalty() uit het 101 Arena-prototype (index.html), ter controle. */
+function prototypePenalty(state: "opened" | "pair" | "closed", handSum: number, finish: string, okeyLeft: boolean) {
+  let base = state === "closed" ? 202 : handSum || 0;
+  if (okeyLeft) base += 101;
+  if (state === "pair") base *= 2;
+  const mult = ({ normal: 1, okey: 2, devam: 4, elden: 2, eldenokey: 4, eldendevam: 8 } as Record<string, number>)[finish];
+  return base * mult;
+}
+
+describe("scoreHand – basis", () => {
+  it("normale uitgang: uitgaande speler −101, teamgenoot gewist, tegenstanders tellen hun stenen", () => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A"), player("ahmet", "A", "opened", 35), player("mehmet", "B", "opened", 40), player("hasan", "B", "opened", 12)],
+      finisherId: "murat",
+      finishType: "normal",
+    });
+    expect(points(r, "murat")).toBe(-101);
+    expect(points(r, "ahmet")).toBe(0);
+    expect(points(r, "mehmet")).toBe(40);
+    expect(points(r, "hasan")).toBe(12);
+    expect(r.teamTotals).toEqual({ A: -101, B: 52 });
+  });
+
+  it("niet geopend = 202, okey in de hand = +101, met paren geopend = ×2", () => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A"), player("ahmet", "A"), player("mehmet", "B", "closed", 80), player("hasan", "B", "pairs", 20, true)],
+      finisherId: "murat",
+      finishType: "normal",
+    });
+    expect(points(r, "mehmet")).toBe(202); // handSum wordt genegeerd
+    expect(points(r, "hasan")).toBe((20 + 101) * 2);
+  });
+
+  it.each<[FinishType, number]>([
+    ["normal", 1],
+    ["okey", 2],
+    ["devam", 4],
+    ["elden", 2],
+    ["eldenOkey", 4],
+    ["eldenDevam", 8],
+  ])("bitsoort %s vermenigvuldigt straf en bonus met %i", (finishType, m) => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A"), player("ahmet", "A", "opened", 50), player("mehmet", "B", "opened", 30), player("hasan", "B", "closed")],
+      finisherId: "murat",
+      finishType,
+    });
+    expect(points(r, "murat")).toBe(-101 * m);
+    expect(points(r, "mehmet")).toBe(30 * m);
+    expect(points(r, "hasan")).toBe(202 * m);
+    expect(points(r, "ahmet")).toBe(0);
+  });
+
+  it("bonussen uit de regels: okey −202, devam −404, elden devam −808", () => {
+    const base: Omit<HandInput, "finishType"> = {
+      players: [player("murat", "A"), player("ahmet", "A"), player("mehmet", "B"), player("hasan", "B")],
+      finisherId: "murat",
+    };
+    expect(points(scoreHand(rules, { ...base, finishType: "okey" }), "murat")).toBe(-202);
+    expect(points(scoreHand(rules, { ...base, finishType: "devam" }), "murat")).toBe(-404);
+    expect(points(scoreHand(rules, { ...base, finishType: "eldenDevam" }), "murat")).toBe(-808);
+  });
+
+  it("uitgaan met paren (çiftten bitiş) verdubbelt de bonus: −202, met okey −404", () => {
+    const players = [player("murat", "A", "pairs"), player("ahmet", "A"), player("mehmet", "B", "opened", 10), player("hasan", "B", "opened", 10)];
+    const normal = scoreHand(rules, { players, finisherId: "murat", finishType: "normal" });
+    const okey = scoreHand(rules, { players, finisherId: "murat", finishType: "okey" });
+    expect(points(normal, "murat")).toBe(-202);
+    expect(points(okey, "murat")).toBe(-404);
+    // Standaard (open vraag 2): de straf van de tegenstanders wordt niet extra verdubbeld.
+    expect(points(normal, "mehmet")).toBe(10);
+  });
+
+  it("geen uitgaande speler: iedereen gewone strafpunten, geen bonus, niets gewist", () => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A", "opened", 5), player("ahmet", "A", "closed"), player("mehmet", "B", "opened", 9), player("hasan", "B", "pairs", 4)],
+      finisherId: null,
+      finishType: "normal",
+    });
+    expect(r.teamTotals).toEqual({ A: 5 + 202, B: 9 + 8 });
+  });
+});
+
+describe("scoreHand – extra straffen", () => {
+  it("101 per overtreding, niet vermenigvuldigd en niet gewist (standaard)", () => {
+    const r = scoreHand(rules, {
+      players: [player("murat", "A"), player("ahmet", "A", "opened", 20), player("mehmet", "B", "opened", 10), player("hasan", "B", "opened", 0)],
+      finisherId: "murat",
+      finishType: "okey",
+      extraPenalties: [
+        { playerId: "ahmet", kind: "okeyDiscarded" },
+        { playerId: "mehmet", kind: "playableTileDiscarded" },
+        { playerId: "mehmet", kind: "invalidOpening" },
+      ],
+    });
+    expect(points(r, "ahmet")).toBe(101); // stenen gewist, extra straf blijft
+    expect(points(r, "mehmet")).toBe(10 * 2 + 202);
+  });
+
+  it("instellingen voor open vraag 3 werken", () => {
+    const strict = { ...rules, multiplyExtraPenalties: true, clearExtraPenaltiesOfPartner: true };
+    const r = scoreHand(strict, {
+      players: [player("murat", "A"), player("ahmet", "A"), player("mehmet", "B"), player("hasan", "B")],
+      finisherId: "murat",
+      finishType: "devam",
+      extraPenalties: [
+        { playerId: "ahmet", kind: "okeyDiscarded" },
+        { playerId: "mehmet", kind: "sideTileReturned" },
+      ],
+    });
+    expect(points(r, "ahmet")).toBe(0);
+    expect(points(r, "mehmet")).toBe(404);
+  });
+});
+
+describe("scoreHand – zelfde uitkomst als de strafcalculator van het prototype", () => {
+  const states: [OpeningState, "opened" | "pair" | "closed"][] = [
+    ["opened", "opened"],
+    ["pairs", "pair"],
+    ["closed", "closed"],
+  ];
+  const finishes: [FinishType, string][] = [
+    ["normal", "normal"],
+    ["okey", "okey"],
+    ["devam", "devam"],
+    ["elden", "elden"],
+    ["eldenOkey", "eldenokey"],
+    ["eldenDevam", "eldendevam"],
+  ];
+  for (const [state, protoState] of states)
+    for (const [finishType, protoFinish] of finishes)
+      for (const okeyLeft of [false, true])
+        for (const handSum of [0, 37, 120])
+          it(`${state} / ${finishType} / okey=${okeyLeft} / som=${handSum}`, () => {
+            const r = scoreHand(rules, {
+              players: [player("murat", "A"), player("ahmet", "A"), player("x", "B", state, handSum, okeyLeft), player("hasan", "B")],
+              finisherId: "murat",
+              finishType,
+            });
+            expect(points(r, "x")).toBe(prototypePenalty(protoState, handSum, protoFinish, okeyLeft));
+          });
+});
+
+describe("scoreHand – ongeldige invoer", () => {
+  const ok = [player("murat", "A"), player("ahmet", "A"), player("mehmet", "B"), player("hasan", "B")];
+  it.each<[string, HandInput]>([
+    ["te weinig spelers", { players: ok.slice(0, 3), finisherId: "murat", finishType: "normal" }],
+    ["onbekende uitgaande speler", { players: ok, finisherId: "ali", finishType: "normal" }],
+    ["uitgaande speler niet geopend", { players: [player("murat", "A", "closed"), ...ok.slice(1)], finisherId: "murat", finishType: "normal" }],
+    ["negatieve som", { players: [player("murat", "A", "opened", -5), ...ok.slice(1)], finisherId: "ahmet", finishType: "normal" }],
+    ["teams ongelijk", { players: [player("a", "A"), player("b", "A"), player("c", "A"), player("d", "B")], finisherId: "a", finishType: "normal" }],
+    ["bitsoort zonder uitgaande speler", { players: ok, finisherId: null, finishType: "okey" }],
+  ])("%s → fout", (_, hand) => {
+    expect(() => scoreHand(rules, hand)).toThrow(GameInputError);
+  });
+});
+
+describe("scoreMatch en scoreSeries", () => {
+  const winA: HandInput = {
+    players: [player("murat", "A"), player("ahmet", "A"), player("mehmet", "B", "opened", 20), player("hasan", "B", "opened", 30)],
+    finisherId: "murat",
+    finishType: "normal",
+  };
+  const winB: HandInput = {
+    players: [player("murat", "A", "opened", 20), player("ahmet", "A", "opened", 30), player("mehmet", "B"), player("hasan", "B")],
+    finisherId: "mehmet",
+    finishType: "normal",
+  };
+
+  it("wedstrijd is pas klaar na 11 handen; laagste score wint", () => {
+    const running = scoreMatch(rules, Array(10).fill(winA));
+    expect(running.complete).toBe(false);
+    expect(running.winnerTeamId).toBeNull();
+
+    const done = scoreMatch(rules, Array(11).fill(winA));
+    expect(done.complete).toBe(true);
+    expect(done.teamTotals).toEqual({ A: -101 * 11, B: 50 * 11 });
+    expect(done.winnerTeamId).toBe("A");
+  });
+
+  it("gelijkspel na 11 handen geeft geen winnaar", () => {
+    const tie: HandInput = { ...winA, players: [player("murat", "A", "opened", 10), player("ahmet", "A"), player("mehmet", "B", "opened", 10), player("hasan", "B")], finisherId: null };
+    const m = scoreMatch(rules, Array(11).fill(tie));
+    expect(m.draw).toBe(true);
+    expect(m.winnerTeamId).toBeNull();
+  });
+
+  it("meer dan 11 handen → fout", () => {
+    expect(() => scoreMatch(rules, Array(12).fill(winA))).toThrow(GameInputError);
+  });
+
+  it("serie: wie 2 wedstrijden wint, wint", () => {
+    const a = scoreMatch(rules, Array(11).fill(winA));
+    const b = scoreMatch(rules, Array(11).fill(winB));
+    expect(scoreSeries(rules, [a, b], ["A", "B"])).toEqual({ matchWins: { A: 1, B: 1 }, complete: false, winnerTeamId: null });
+    expect(scoreSeries(rules, [a, b, a], ["A", "B"])).toEqual({ matchWins: { A: 2, B: 1 }, complete: true, winnerTeamId: "A" });
+  });
+});
