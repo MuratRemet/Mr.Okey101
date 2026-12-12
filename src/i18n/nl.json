@@ -437,6 +437,15 @@
       "yellow": "Geel",
       "blue": "Blauw",
       "black": "Zwart"
-    }
+    },
+    "indicatorTitle": "Opengedraaide steen",
+    "indicatorPick": "Tik op de steen die bij het uitdelen is opengedraaid",
+    "indicatorHint": "De steen erboven in dezelfde kleur is de okey (na 13 komt 1).",
+    "okeyIs": "Okey is {tile}",
+    "change": "Wijzigen",
+    "skip": "Zonder okey",
+    "fake": "Sahte okey",
+    "fakeHint": "Echte okey: tik op {tile} in het raster (★, overal te gebruiken). Sahte okey (met ster/logo): tik op de knop, telt als {tile}.",
+    "newRound": "Nieuwe ronde"
   }
 }

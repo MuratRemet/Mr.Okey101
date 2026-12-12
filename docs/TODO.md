@@ -44,4 +44,4 @@
 ## Na 0.11.0
 - [ ] Instelling per zaak: rekenhulp aan/uit (toernooien).
 - [ ] Camera-herkenning van stenen (Fase 5, AI Vision): trainingsfoto's verzamelen, toestemming/privacy, koppeling met rekenhulp.
-- [ ] Rekenhulp: optie 'okey-steen van deze ronde' zodat de sahte okey automatisch goed telt.
+- [x] Rekenhulp: opengedraaide steen → okey en sahte okey (0.11.1).

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.11.1] – 2026-12-12
+
+### Toegevoegd
+- Rekenhulp: eerst de **opengedraaide steen** kiezen. De okey is de steen erboven in dezelfde kleur (na 13 komt 1). Tik op de okey-steen in het raster = echte okey (joker, overal te gebruiken); knop 'Sahte okey' = telt als de okey-steen. De opengedraaide steen kan maar 1× in je hand. Knoppen 'Nieuwe ronde' en 'Zonder okey'.
+
 ## [0.11.0] – 2026-12-12
 
 ### Toegevoegd

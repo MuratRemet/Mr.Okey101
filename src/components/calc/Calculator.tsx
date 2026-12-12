@@ -5,7 +5,7 @@ import { analyzeHand, COLORS, type Tile, type TileColor } from "@/server/game-en
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type T = Dictionary["calc"];
-const STORE = "oqtime_calc_hand_v1";
+const STORE = "oqtime_calc_hand_v2";
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
 export const TILE_TEXT: Record<TileColor, string> = {
@@ -36,57 +36,137 @@ export function TileChip({ color, number, joker, onClick, label, small }: { colo
 }
 
 const keyOf = (t: Tile) => `${t.color}-${t.number}`;
+const same = (a: Tile | null, b: Tile) => !!a && a.color === b.color && a.number === b.number;
+/** De okey is de steen boven de opengedraaide steen, zelfde kleur; na 13 komt 1. */
+export const okeyFor = (indicator: Tile): Tile => ({ color: indicator.color, number: indicator.number === 13 ? 1 : indicator.number + 1 });
+
+type Saved = { tiles: Tile[]; jokers: number; fakes: number; indicator: Tile | null; noOkey: boolean };
 
 export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T; openingMinimum?: number; pairsToOpen?: number }) {
   const [tiles, setTiles] = useState<Tile[]>([]);
-  const [jokers, setJokers] = useState(0);
+  const [jokers, setJokers] = useState(0); // echte okeys
+  const [fakes, setFakes] = useState(0); // sahte okeys
+  const [indicator, setIndicator] = useState<Tile | null>(null);
+  const [noOkey, setNoOkey] = useState(false); // spelen zonder opengedraaide steen
+  const [picking, setPicking] = useState(true);
 
   // Hand onthouden op dit toestel (niet op de server).
   useEffect(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem(STORE) ?? "null");
+      const raw = JSON.parse(localStorage.getItem(STORE) ?? "null") as Saved | null;
       if (raw && Array.isArray(raw.tiles)) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- eenmalig laden uit localStorage
+        /* eslint-disable react-hooks/set-state-in-effect -- eenmalig laden uit localStorage */
         setTiles(raw.tiles);
         setJokers(Number(raw.jokers) || 0);
+        setFakes(Number(raw.fakes) || 0);
+        setIndicator(raw.indicator ?? null);
+        setNoOkey(!!raw.noOkey);
+        setPicking(!raw.indicator && !raw.noOkey);
+        /* eslint-enable react-hooks/set-state-in-effect */
       }
     } catch {}
   }, []);
   useEffect(() => {
     try {
-      localStorage.setItem(STORE, JSON.stringify({ tiles, jokers }));
+      localStorage.setItem(STORE, JSON.stringify({ tiles, jokers, fakes, indicator, noOkey } satisfies Saved));
     } catch {}
-  }, [tiles, jokers]);
+  }, [tiles, jokers, fakes, indicator, noOkey]);
+
+  const okey = indicator ? okeyFor(indicator) : null;
+  const okeyName = okey ? `${t.colors[okey.color]} ${okey.number}` : "";
 
   const counts = useMemo(() => {
     const m = new Map<string, number>();
     for (const x of tiles) m.set(keyOf(x), (m.get(keyOf(x)) ?? 0) + 1);
     return m;
   }, [tiles]);
-  const full = tiles.length + jokers >= 22;
+  const total = tiles.length + jokers + fakes;
+  const full = total >= 22;
 
-  // Bij elke wijziging opnieuw rekenen (gaat in milliseconden).
+  // Sahte okeys tellen als de okey-steen zelf; echte okeys zijn jokers.
   const result = useMemo(() => {
     try {
-      return analyzeHand(tiles, jokers, { openingMinimum, pairsToOpen });
+      const all = okey ? [...tiles, ...Array.from({ length: fakes }, () => okey)] : tiles;
+      return analyzeHand(all, jokers, { openingMinimum, pairsToOpen });
     } catch {
       return null;
     }
-  }, [tiles, jokers, openingMinimum, pairsToOpen]);
+  }, [tiles, jokers, fakes, okey, openingMinimum, pairsToOpen]);
 
-  const add = (tile: Tile) => {
-    if (full || (counts.get(keyOf(tile)) ?? 0) >= 2) return;
+  /** Hoe vaak mag deze steen nog in de hand? */
+  const maxOf = (tile: Tile) => (same(indicator, tile) ? 1 : 2); // één exemplaar ligt open op tafel
+  const tapGrid = (tile: Tile) => {
+    if (picking) {
+      setIndicator(tile);
+      setNoOkey(false);
+      setPicking(false);
+      setTiles([]);
+      setJokers(0);
+      setFakes(0);
+      return;
+    }
+    if (full) return;
+    if (same(okey, tile)) {
+      if (jokers < 2) setJokers(jokers + 1);
+      return;
+    }
+    if ((counts.get(keyOf(tile)) ?? 0) >= maxOf(tile)) return;
     setTiles([...tiles, tile]);
   };
   const removeAt = (i: number) => setTiles(tiles.filter((_, j) => j !== i));
+  const clearHand = () => {
+    setTiles([]);
+    setJokers(0);
+    setFakes(0);
+  };
   const sorted = tiles.map((x, i) => ({ x, i })).sort((a, b) => COLORS.indexOf(a.x.color) - COLORS.indexOf(b.x.color) || a.x.number - b.x.number);
   const pct = result ? Math.min(100, Math.round((result.points / Math.max(1, openingMinimum)) * 100)) : 0;
+  const okeyBtn = "inline-flex h-12 w-10 items-center justify-center rounded-lg bg-[#fdf8ec] text-xl font-extrabold text-purple shadow-sm ring-1 ring-black/15";
 
   return (
     <div className="space-y-4">
       <p className="text-muted">{t.lead}</p>
 
-      {result && (
+      {/* Stap 1: opengedraaide steen → okey */}
+      <section className="rounded-3xl bg-white p-4 ring-1 ring-black/5" aria-labelledby="ind-h">
+        <h3 id="ind-h" className="font-extrabold">{t.indicatorTitle}</h3>
+        {picking ? (
+          <>
+            <p className="mt-1 text-sm font-semibold text-purple">{t.indicatorPick}</p>
+            <p className="text-sm text-muted">{t.indicatorHint}</p>
+            <button
+              type="button"
+              className="mt-2 min-h-10 rounded-xl px-3 text-sm font-semibold ring-1 ring-black/10"
+              onClick={() => {
+                setNoOkey(true);
+                setIndicator(null);
+                setPicking(false);
+                clearHand();
+              }}
+            >
+              {t.skip}
+            </button>
+          </>
+        ) : (
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            {indicator && okey ? (
+              <>
+                <TileChip color={indicator.color} number={indicator.number} label={`${t.colors[indicator.color]} ${indicator.number}`} />
+                <span aria-hidden="true">→</span>
+                <TileChip color={okey.color} number={okey.number} joker label={okeyName} />
+                <span className="font-bold">{fill(t.okeyIs, { tile: okeyName })}</span>
+              </>
+            ) : (
+              <span className="font-semibold text-muted">{t.skip}</span>
+            )}
+            <button type="button" className="ml-auto min-h-10 rounded-xl px-3 text-sm font-semibold ring-1 ring-black/10" onClick={() => setPicking(true)}>
+              {t.change}
+            </button>
+          </div>
+        )}
+      </section>
+
+      {!picking && result && (
         <section className="grid gap-3 sm:grid-cols-2" aria-live="polite">
           <div className={`rounded-3xl p-4 ${result.canOpen ? "bg-green-50 ring-1 ring-green-200" : "bg-white ring-1 ring-black/5"}`}>
             <p className="text-sm font-semibold text-muted">{t.points}</p>
@@ -112,7 +192,7 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T;
         </section>
       )}
 
-      {result && result.melds.length > 0 && (
+      {!picking && result && result.melds.length > 0 && (
         <section className="rounded-3xl bg-white p-4 ring-1 ring-black/5" aria-labelledby="best-h">
           <h3 id="best-h" className="mb-2 font-extrabold">{t.best}</h3>
           <ul className="space-y-2">
@@ -140,56 +220,91 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T;
         </section>
       )}
 
-      <section className="rounded-3xl bg-white p-4 ring-1 ring-black/5" aria-labelledby="hand-h">
-        <div className="mb-2 flex items-center justify-between">
-          <h3 id="hand-h" className="font-extrabold">{fill(t.yourTiles, { n: tiles.length + jokers })}</h3>
-          <button type="button" className="min-h-10 rounded-xl px-3 text-sm font-semibold ring-1 ring-black/10" onClick={() => { setTiles([]); setJokers(0); }}>
-            {t.clear}
-          </button>
-        </div>
-        {tiles.length + jokers === 0 ? (
-          <p className="text-sm text-muted">{t.empty}</p>
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            {sorted.map(({ x, i }) => (
-              <TileChip key={i} color={x.color} number={x.number} onClick={() => removeAt(i)} label={`${t.colors[x.color]} ${x.number} – ${t.remove}`} />
-            ))}
-            {Array.from({ length: jokers }, (_, j) => (
-              <button key={`j${j}`} type="button" onClick={() => setJokers(jokers - 1)} aria-label={`${t.okey} – ${t.remove}`} className="inline-flex h-12 w-10 items-center justify-center rounded-lg bg-[#fdf8ec] text-xl font-extrabold text-purple shadow-sm ring-1 ring-black/15">
-                ★
+      {!picking && (
+        <section className="rounded-3xl bg-white p-4 ring-1 ring-black/5" aria-labelledby="hand-h">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h3 id="hand-h" className="font-extrabold">{fill(t.yourTiles, { n: total })}</h3>
+            <div className="flex gap-2">
+              <button type="button" className="min-h-10 rounded-xl px-3 text-sm font-semibold ring-1 ring-black/10" onClick={clearHand}>
+                {t.clear}
               </button>
-            ))}
+              <button
+                type="button"
+                className="min-h-10 rounded-xl px-3 text-sm font-semibold ring-1 ring-black/10"
+                onClick={() => {
+                  clearHand();
+                  setIndicator(null);
+                  setNoOkey(false);
+                  setPicking(true);
+                }}
+              >
+                {t.newRound}
+              </button>
+            </div>
           </div>
-        )}
-      </section>
+          {total === 0 ? (
+            <p className="text-sm text-muted">{t.empty}</p>
+          ) : (
+            <div className="flex flex-wrap gap-1">
+              {sorted.map(({ x, i }) => (
+                <TileChip key={i} color={x.color} number={x.number} onClick={() => removeAt(i)} label={`${t.colors[x.color]} ${x.number} – ${t.remove}`} />
+              ))}
+              {okey &&
+                Array.from({ length: fakes }, (_, j) => (
+                  <button key={`f${j}`} type="button" onClick={() => setFakes(fakes - 1)} aria-label={`${t.fake} (${okeyName}) – ${t.remove}`} className={`relative ${okeyBtn} ${TILE_TEXT[okey.color]}`}>
+                    {okey.number}
+                    <span className="absolute bottom-0.5 text-[9px] text-purple">✦</span>
+                  </button>
+                ))}
+              {Array.from({ length: jokers }, (_, j) => (
+                <button key={`j${j}`} type="button" onClick={() => setJokers(jokers - 1)} aria-label={`${t.okey} – ${t.remove}`} className={okeyBtn}>
+                  ★
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
-      <section className="space-y-2 rounded-3xl bg-white p-3 ring-1 ring-black/5">
+      <section className={`space-y-2 rounded-3xl bg-white p-3 ring-1 ${picking ? "ring-2 ring-purple" : "ring-black/5"}`}>
         {COLORS.map((c) => (
-          <div key={c} role="group" aria-label={t.colors[c]} className="grid grid-cols-13 gap-1" style={{ gridTemplateColumns: "repeat(13, minmax(0, 1fr))" }}>
+          <div key={c} role="group" aria-label={t.colors[c]} className="grid gap-1" style={{ gridTemplateColumns: "repeat(13, minmax(0, 1fr))" }}>
             {Array.from({ length: 13 }, (_, i) => i + 1).map((n) => {
-              const cnt = counts.get(`${c}-${n}`) ?? 0;
+              const tile = { color: c, number: n };
+              const isOkey = !picking && same(okey, tile);
+              const cnt = isOkey ? jokers : (counts.get(`${c}-${n}`) ?? 0);
+              const disabled = !picking && (full || (isOkey ? jokers >= 2 : cnt >= maxOf(tile)));
               return (
                 <button
                   key={n}
                   type="button"
-                  disabled={full || cnt >= 2}
-                  onClick={() => add({ color: c, number: n })}
-                  aria-label={`${t.colors[c]} ${n}`}
-                  className={`relative min-h-11 rounded-md bg-[#fdf8ec] text-sm font-extrabold ring-1 ring-black/15 disabled:opacity-35 ${TILE_TEXT[c]}`}
+                  disabled={disabled}
+                  onClick={() => tapGrid(tile)}
+                  aria-label={isOkey ? `${t.colors[c]} ${n} (${t.okey})` : `${t.colors[c]} ${n}`}
+                  className={`relative min-h-11 rounded-md bg-[#fdf8ec] text-sm font-extrabold ring-1 disabled:opacity-35 ${isOkey ? "ring-2 ring-purple" : "ring-black/15"} ${TILE_TEXT[c]}`}
                 >
                   {n}
+                  {isOkey && <span className="absolute bottom-0 left-0 right-0 text-[9px] leading-none text-purple">★</span>}
                   {cnt > 0 && <span className="absolute -right-1 -top-1 rounded-full bg-navy px-1 text-[10px] text-white">{cnt}</span>}
                 </button>
               );
             })}
           </div>
         ))}
-        <div className="flex items-center gap-3 pt-1">
-          <button type="button" disabled={full || jokers >= 2} onClick={() => setJokers(jokers + 1)} className="min-h-12 rounded-xl bg-purple px-4 font-bold text-white disabled:opacity-40">
-            ★ {t.okey}
-          </button>
-          <p className="text-xs text-muted">{t.okeyHint}</p>
-        </div>
+        {!picking && (
+          <div className="flex items-center gap-3 pt-1">
+            {okey ? (
+              <button type="button" disabled={full || fakes >= 2} onClick={() => setFakes(fakes + 1)} className="min-h-12 shrink-0 rounded-xl bg-purple px-4 font-bold text-white disabled:opacity-40">
+                ✦ {t.fake}
+              </button>
+            ) : (
+              <button type="button" disabled={full || jokers >= 2} onClick={() => setJokers(jokers + 1)} className="min-h-12 shrink-0 rounded-xl bg-purple px-4 font-bold text-white disabled:opacity-40">
+                ★ {t.okey}
+              </button>
+            )}
+            <p className="text-xs text-muted">{okey ? fill(t.fakeHint, { tile: okeyName }) : t.okeyHint}</p>
+          </div>
+        )}
       </section>
       <p className="text-xs text-muted">{t.fair}</p>
     </div>

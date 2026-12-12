@@ -437,6 +437,15 @@
       "yellow": "Yellow",
       "blue": "Blue",
       "black": "Black"
-    }
+    },
+    "indicatorTitle": "Indicator tile",
+    "indicatorPick": "Tap the tile that was turned face up when dealing",
+    "indicatorHint": "The next tile in the same colour is the okey (after 13 comes 1).",
+    "okeyIs": "Okey is {tile}",
+    "change": "Change",
+    "skip": "Without okey",
+    "fake": "False okey",
+    "fakeHint": "Real okey: tap {tile} in the grid (★, use it anywhere). False okey (star/logo): tap the button, counts as {tile}.",
+    "newRound": "New round"
   }
 }

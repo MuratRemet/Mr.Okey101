@@ -437,6 +437,15 @@
       "yellow": "Sarı",
       "blue": "Mavi",
       "black": "Siyah"
-    }
+    },
+    "indicatorTitle": "Gösterge",
+    "indicatorPick": "Dağıtımda açılan taşa (gösterge) dokun",
+    "indicatorHint": "Aynı renkte bir üstü okeydir (13'ten sonra 1).",
+    "okeyIs": "Okey: {tile}",
+    "change": "Değiştir",
+    "skip": "Okeysiz",
+    "fake": "Sahte okey",
+    "fakeHint": "Gerçek okey: tablodaki {tile} taşına dokun (★, her yerde kullanılır). Sahte okey (yıldızlı/logolu): butona dokun, {tile} sayılır.",
+    "newRound": "Yeni el"
   }
 }
