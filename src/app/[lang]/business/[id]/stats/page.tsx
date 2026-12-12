@@ -8,6 +8,9 @@ import { Bars, GameList } from "@/components/history/GameList";
 import { getCurrentUser } from "@/server/auth/session";
 import { AccessDenied, getBusinessOverview } from "@/server/business/service";
 import { STAT_PERIODS, getBusinessStats } from "@/server/history/service";
+import { can } from "@/server/business/permissions";
+import { getBusinessAnalytics } from "@/server/analytics/service";
+import { AnalyticsSection } from "@/components/history/AnalyticsSection";
 
 export default function StatsPage({ params, searchParams }: PageProps<"/[lang]/business/[id]/stats">) {
   return (
@@ -39,10 +42,11 @@ async function Stats({ params, searchParams, dict }: { params: Promise<{ lang: s
   const sp = await searchParams;
   const asked = Number(sp.days);
   const days = (STAT_PERIODS as readonly number[]).includes(asked) ? asked : 30;
-  let b, data;
+  let b, data, analytics;
   try {
     b = await getBusinessOverview(user.id, id);
     data = await getBusinessStats(user.id, id, days);
+    analytics = can(b.role, "analytics.view") ? await getBusinessAnalytics(user.id, id, days) : null;
   } catch (e) {
     if (e instanceof AccessDenied) notFound();
     throw e;
@@ -70,6 +74,8 @@ async function Stats({ params, searchParams, dict }: { params: Promise<{ lang: s
           </Link>
         ))}
       </nav>
+      {analytics && <AnalyticsSection a={analytics} t={dict.stats2} lang={lang} weekdays={dict.res.settings.days} csvHref={`/api/business/${id}/analytics?days=${days}`} />}
+      {analytics && <h3 className="pt-2 text-xl font-extrabold">🎲 {dict.stats2.gamesTitle}</h3>}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tile(t.biz.sessions, s.sessions)}
         {tile(t.biz.games, s.games)}

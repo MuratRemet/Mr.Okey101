@@ -1333,5 +1333,47 @@
     "showMenu": "Fiyatlı menüyü herkese göster",
     "save": "Kaydet",
     "saved": "Kaydedildi."
+  },
+  "stats2": {
+    "title": "Ciro ve işletme",
+    "csv": "Dışa aktar (CSV/Excel)",
+    "revenue": "Ciro (ödenen)",
+    "bills": "Hesaplar",
+    "avgBill": "ortalama",
+    "orders": "Siparişler",
+    "cancelled": "iptal",
+    "reservations": "Rezervasyonlar",
+    "guests": "misafir",
+    "revenuePer": {
+      "day": "Günlük ciro",
+      "week": "Haftalık ciro",
+      "month": "Aylık ciro"
+    },
+    "gamesPer": {
+      "day": "Günlük oyun",
+      "week": "Haftalık oyun",
+      "month": "Aylık oyun"
+    },
+    "revenueByHour": "Saate göre ciro",
+    "revenueByWeekday": "Güne göre ciro",
+    "topItems": "En popüler ürünler",
+    "noOrders": "Bu dönemde sipariş yok.",
+    "reservationsTitle": "Rezervasyonlar",
+    "noReservations": "Bu dönemde rezervasyon yok.",
+    "noShowRate": "Gelmeyen",
+    "onlineShare": "Online",
+    "status": {
+      "confirmed": "Onaylandı",
+      "seated": "Masada",
+      "no_show": "Gelmedi",
+      "cancelled": "İptal",
+      "declined": "Reddedildi",
+      "requested": "Talep"
+    },
+    "loyaltyTitle": "Puanlar",
+    "members": "Aktif üyeler",
+    "issued": "Verilen puan",
+    "redeemed": "Kullanılan",
+    "gamesTitle": "Masada oyun"
   }
 }

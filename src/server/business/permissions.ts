@@ -17,12 +17,13 @@ export const permissions = [
   "reservations.manage", // reserveringen zien, aanmaken, bevestigen, annuleren
   "tournaments.manage", // toernooien aanmaken, deelnemers, schema en uitslagen
   "loyalty.redeem", // klant opzoeken, beloning inwisselen, punten corrigeren
+  "analytics.view", // omzet en bedrijfscijfers bekijken en exporteren
 ] as const;
 export type Permission = (typeof permissions)[number];
 
 export const rolePermissions: Record<MemberRole, readonly Permission[]> = {
   owner: permissions,
-  manager: ["business.view", "locations.manage", "tables.manage", "tables.block", "qr.manage", "menu.manage", "orders.handle", "bills.settle", "reservations.manage", "tournaments.manage", "loyalty.redeem"],
+  manager: ["business.view", "locations.manage", "tables.manage", "tables.block", "qr.manage", "menu.manage", "orders.handle", "bills.settle", "reservations.manage", "tournaments.manage", "loyalty.redeem", "analytics.view"],
   service: ["business.view", "tables.block", "orders.handle", "bills.settle", "reservations.manage", "loyalty.redeem"],
   kitchen: ["business.view", "orders.handle"],
   cashier: ["business.view", "orders.handle", "bills.settle", "loyalty.redeem"],

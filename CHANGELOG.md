@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.31.0 – 12-12-2026
+
+Bedrijfscijfers voor de zaak (Analytics, D-029).
+
+- Dashboard → **📊 Statistieken** heeft nu bovenaan **💶 Omzet en zaak** (alleen eigenaar en manager): omzet (afgerekend), aantal rekeningen en gemiddelde, bestellingen (en geannuleerd), reserveringen en gasten.
+- Grafieken: omzet en spellen per dag/week/maand (afhankelijk van de periode 7/30/90/365 dagen), omzet per uur van de dag en per weekdag (in de tijdzone van de zaak).
+- **Populairste producten** (top 10 op aantal, met omzet), **reserveringen** per status met no-show-percentage en aandeel online geboekt, **sparen** (actieve spaarders, gegeven en ingewisselde punten).
+- **Exporteren (CSV/Excel)** per periode: `/api/business/<zaak>/analytics?days=30`.
+- Recht `analytics.view` (eigenaar en manager); bediening/kassa/keuken zien de omzet niet.
+- Nieuw: `src/server/analytics/` (aggregate.ts + tests, service.ts), `components/history/AnalyticsSection.tsx`. Geen databasewijziging.
+- Getest: Vitest (periodes, lokale uren, producten samenvoegen, geannuleerd niet meetellen, no-show, sparen, CSV); Playwright: tegels, top-producten, reserveringen, CSV-download, 365 dagen per maand, vreemde krijgt 403.
+
 ## 0.30.0 – 12-12-2026
 
 Zaken vinden: openbare gids en profielpagina per zaak (D-028).

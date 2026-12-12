@@ -179,3 +179,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Live tafels in de gids = aantallen (vrij/bezet/totaal); vrij = niet geblokkeerd, geen actieve tafelsessie en niet vastgehouden voor een reservering. Nooit namen.
 - Zoeken zonder kaart of locatie van de bezoeker (privacy, geen externe kaartdienst); 'Route' opent Google Maps alleen als de bezoeker erop klikt. Kaartweergave en 'in de buurt' (met toestemming voor locatie) kunnen later.
 
+## D-029 – Bedrijfscijfers alleen voor eigenaar en manager (12-12-2026)
+
+- Omzet is gevoelig: nieuw recht `analytics.view` (eigenaar, manager). De bestaande spelstatistieken blijven zichtbaar voor alle medewerkers.
+- Omzet = afgerekende rekeningen (`bills`), niet open bestellingen. Alles in de tijdzone van de zaak; periodes per dag (≤31 dagen), week (≤120) of maand.
+- Geen externe analysedienst of cookies: alles uit de eigen database.
+

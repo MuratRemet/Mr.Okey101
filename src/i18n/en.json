@@ -1333,5 +1333,47 @@
     "showMenu": "Show menu with prices publicly",
     "save": "Save",
     "saved": "Saved."
+  },
+  "stats2": {
+    "title": "Revenue and venue",
+    "csv": "Export (CSV/Excel)",
+    "revenue": "Revenue (settled)",
+    "bills": "Bills",
+    "avgBill": "average",
+    "orders": "Orders",
+    "cancelled": "cancelled",
+    "reservations": "Reservations",
+    "guests": "guests",
+    "revenuePer": {
+      "day": "Revenue per day",
+      "week": "Revenue per week",
+      "month": "Revenue per month"
+    },
+    "gamesPer": {
+      "day": "Games per day",
+      "week": "Games per week",
+      "month": "Games per month"
+    },
+    "revenueByHour": "Revenue by hour of day",
+    "revenueByWeekday": "Revenue by weekday",
+    "topItems": "Most popular items",
+    "noOrders": "No orders in this period.",
+    "reservationsTitle": "Reservations",
+    "noReservations": "No reservations in this period.",
+    "noShowRate": "No-show",
+    "onlineShare": "Booked online",
+    "status": {
+      "confirmed": "Confirmed",
+      "seated": "Seated",
+      "no_show": "No-show",
+      "cancelled": "Cancelled",
+      "declined": "Declined",
+      "requested": "Requested"
+    },
+    "loyaltyTitle": "Loyalty",
+    "members": "Active members",
+    "issued": "Points given",
+    "redeemed": "Redeemed",
+    "gamesTitle": "Playing at tables"
   }
 }

@@ -1333,5 +1333,47 @@
     "showMenu": "Menukaart met prijzen openbaar tonen",
     "save": "Opslaan",
     "saved": "Opgeslagen."
+  },
+  "stats2": {
+    "title": "Omzet en zaak",
+    "csv": "Exporteren (CSV/Excel)",
+    "revenue": "Omzet (afgerekend)",
+    "bills": "Rekeningen",
+    "avgBill": "gemiddeld",
+    "orders": "Bestellingen",
+    "cancelled": "geannuleerd",
+    "reservations": "Reserveringen",
+    "guests": "gasten",
+    "revenuePer": {
+      "day": "Omzet per dag",
+      "week": "Omzet per week",
+      "month": "Omzet per maand"
+    },
+    "gamesPer": {
+      "day": "Spellen per dag",
+      "week": "Spellen per week",
+      "month": "Spellen per maand"
+    },
+    "revenueByHour": "Omzet per uur van de dag",
+    "revenueByWeekday": "Omzet per weekdag",
+    "topItems": "Populairste producten",
+    "noOrders": "Nog geen bestellingen in deze periode.",
+    "reservationsTitle": "Reserveringen",
+    "noReservations": "Geen reserveringen in deze periode.",
+    "noShowRate": "Niet gekomen",
+    "onlineShare": "Online geboekt",
+    "status": {
+      "confirmed": "Bevestigd",
+      "seated": "Aan tafel",
+      "no_show": "Niet gekomen",
+      "cancelled": "Geannuleerd",
+      "declined": "Afgewezen",
+      "requested": "Aangevraagd"
+    },
+    "loyaltyTitle": "Sparen",
+    "members": "Actieve spaarders",
+    "issued": "Punten gegeven",
+    "redeemed": "Ingewisseld",
+    "gamesTitle": "Spelen aan tafel"
   }
 }
