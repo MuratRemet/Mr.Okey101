@@ -4,7 +4,14 @@
     "description": "Play Okey and 101 Okey at a real table. OQTime keeps score, manages your table and will soon handle ordering and payment too."
   },
   "nav": {
-    "language": "Language"
+    "language": "Language",
+    "bar": {
+      "home": "Home",
+      "score": "Scoreboard",
+      "calc": "Calculator",
+      "games": "Games",
+      "account": "Account"
+    }
   },
   "badge": "In development",
   "hero": {
@@ -302,7 +309,8 @@
     },
     "myBusinesses": "My venues",
     "adminLink": "Admin (platform)",
-    "myGamesLink": "My games"
+    "myGamesLink": "My games",
+    "rulesLink": "Rules"
   },
   "table": {
     "title": "Table {label}",
@@ -794,5 +802,26 @@
     "shortcuts": "Calculator shortcuts",
     "shortcutsHint": "Separate with spaces. Examples: +10 +101 -101 ×2 ×4 (×2 multiplies the whole sum).",
     "save": "Save"
+  },
+  "rules": {
+    "title": "Rules",
+    "heading": "101 Okey rules",
+    "lead": "These are OQTime's standard rules. A venue can change them in Settings; at the table the venue's rules always apply.",
+    "link": "View the rules",
+    "basics": "Basics",
+    "opening": "Opening with runs/sets: at least {n} points.",
+    "pairs": "Opening with pairs: at least {n} pairs.",
+    "tiles": "Each player gets {n} tiles, the starter {s}.",
+    "hands": "A match has {n} hands; whoever wins {m} matches wins the series. Lowest score wins.",
+    "penalties": "Penalty points",
+    "finish": "Going out and multipliers",
+    "finishCol": "Way of going out",
+    "multCol": "×",
+    "extra": "Extra penalties",
+    "options": "Agreements",
+    "yes": "yes",
+    "no": "no",
+    "okeyExplain": "The okey is the tile above the indicator in the same colour (after 13 comes 1). The false okey (star or logo) counts as that tile.",
+    "adjustable": "Other or local rules? A venue changes them in Settings → rules. The free scoreboard works with any rules."
   }
 }

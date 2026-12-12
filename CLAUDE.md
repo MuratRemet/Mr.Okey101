@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.20.0** (op `main`): vrij scorebord met rekenmachine/sneltoetsen/export (MP2, D-021): `components/scoreboard/FreeScoreboard.tsx`, `ScoreModes.tsx`, `src/lib/calc-expr.ts`.
+- **Versie 0.21.0** (op `main`): navigatiebalk `components/BottomNav.tsx` (in `app/[lang]/layout.tsx`, binnen Suspense) en spelregelpagina `/[lang]/rules`.
+- **Versie 0.20.0**: vrij scorebord met rekenmachine/sneltoetsen/export (MP2, D-021): `components/scoreboard/FreeScoreboard.tsx`, `ScoreModes.tsx`, `src/lib/calc-expr.ts`.
 - **Versie 0.19.0**: Fase 2 – menukaart, bestellen aan tafel, bestelscherm en afrekenen (D-020): `src/server/orders/service.ts`, `app/[lang]/business/order-actions.ts`, `app/[lang]/t/[code]/order-actions.ts`, `/api/t/[code]/orders`, `components/orders/OrderPanel.tsx`, pagina's `/business/[id]/menu` en `/business/[id]/orders`.
 - **Versie 0.18.0**: spelers delen camerabeelden om te leren, wachtrij 'Te controleren' in de leer-tool (D-019), `/api/vision/contribute`, `components/calc/share.ts`.
 - **Versie 0.17.0**: live camera in de rekenhulp (D-018): `components/calc/LiveCamera.tsx`, `useVisionModel.ts`.

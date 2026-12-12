@@ -43,6 +43,9 @@ async function AccountPanel({ lang, t }: { lang: string; t: Dictionary["auth"] }
       <a href={`/${lang}/account/games`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
         🎲 {t.myGamesLink} <span aria-hidden="true">→</span>
       </a>
+      <a href={`/${lang}/rules`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+        📖 {t.rulesLink} <span aria-hidden="true">→</span>
+      </a>
       <a href={`/${lang}/business`} className="flex min-h-14 items-center justify-between rounded-3xl bg-navy px-5 font-bold text-white">
         {t.myBusinesses} <span aria-hidden="true">→</span>
       </a>

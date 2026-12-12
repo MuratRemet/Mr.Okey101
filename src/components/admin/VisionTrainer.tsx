@@ -365,7 +365,7 @@ export function VisionTrainer({ t }: { t: T }) {
             <p className="rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-900">{t.allDone}</p>
           )}
 
-          <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur">
+          <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 flex gap-2 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur">
             <button type="button" disabled={!!busy || done === 0} onClick={() => void save()} className={`${btn} flex-1 bg-purple text-white disabled:opacity-50`}>
               {busy === "save" ? t.saving : fill(t.save, { n: done, total: items.length })}
             </button>

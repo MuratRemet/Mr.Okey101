@@ -4,7 +4,14 @@
     "description": "Speel Okey en 101 Okey aan een echte tafel. OQTime houdt de scores bij, regelt je tafel en straks ook bestellen en afrekenen."
   },
   "nav": {
-    "language": "Taal"
+    "language": "Taal",
+    "bar": {
+      "home": "Home",
+      "score": "Scorebord",
+      "calc": "Rekenhulp",
+      "games": "Spellen",
+      "account": "Account"
+    }
   },
   "badge": "In ontwikkeling",
   "hero": {
@@ -302,7 +309,8 @@
     },
     "myBusinesses": "Mijn zaken",
     "adminLink": "Beheer (platform)",
-    "myGamesLink": "Mijn spellen"
+    "myGamesLink": "Mijn spellen",
+    "rulesLink": "Spelregels"
   },
   "table": {
     "title": "Tafel {label}",
@@ -794,5 +802,26 @@
     "shortcuts": "Sneltoetsen rekenmachine",
     "shortcutsHint": "Scheid met spaties. Voorbeelden: +10 +101 -101 ×2 ×4 (×2 vermenigvuldigt de hele som).",
     "save": "Opslaan"
+  },
+  "rules": {
+    "title": "Spelregels",
+    "heading": "Spelregels 101 Okey",
+    "lead": "Dit zijn de standaardregels van OQTime. Een zaak kan ze aanpassen bij Instellingen; aan tafel gelden altijd de regels van die zaak.",
+    "link": "Spelregels bekijken",
+    "basics": "Basis",
+    "opening": "Openen met series/sets: minstens {n} punten.",
+    "pairs": "Openen met paren: minstens {n} paren.",
+    "tiles": "Iedere speler krijgt {n} stenen, de starter {s}.",
+    "hands": "Een wedstrijd heeft {n} handen; wie {m} wedstrijden wint, wint de serie. Laagste score wint.",
+    "penalties": "Strafpunten",
+    "finish": "Uitgaan en vermenigvuldigers",
+    "finishCol": "Manier van uitgaan",
+    "multCol": "×",
+    "extra": "Extra straffen",
+    "options": "Afspraken",
+    "yes": "ja",
+    "no": "nee",
+    "okeyExplain": "De okey is de steen boven de opengedraaide steen in dezelfde kleur (na 13 komt 1). De sahte okey (met ster of logo) telt als die steen.",
+    "adjustable": "Andere of lokale regels? Een zaak past ze aan bij Instellingen → regels. Het vrije scorebord werkt met elke regel."
   }
 }

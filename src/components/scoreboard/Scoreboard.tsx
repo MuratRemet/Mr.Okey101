@@ -429,7 +429,7 @@ export function Scoreboard({ t, lang }: { t: T; lang: string }) {
                 })}
               </div>
 
-              <div className="sticky bottom-0 -mx-4 mt-4 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur">
+              <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-4 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur">
                 {preview?.error ? (
                   <p role="alert" className="mb-2 text-sm text-red-700">{fill(t.error, { msg: preview.error })}</p>
                 ) : (

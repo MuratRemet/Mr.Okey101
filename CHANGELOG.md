@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.21.0] – 2026-12-12
+
+### Toegevoegd (MP2 §10/§12)
+- **Vaste navigatiebalk onderin** (`components/BottomNav.tsx`): Home, Scorebord, Rekenhulp, Spellen, Account – op alle schermen behalve de tafelapp na de QR-scan. Vaste knoppen onderin schuiven mee omhoog.
+- **Spelregelpagina** (`/[lang]/rules`, link op de accountpagina): wordt rechtstreeks uit de centrale regelset gemaakt, dus altijd gelijk aan wat de app rekent.
+
 ## [0.20.0] – 2026-12-12
 
 ### Toegevoegd (Master Prompt 2 – 'Okey Score', als verbetering van het bestaande systeem)

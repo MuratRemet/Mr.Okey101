@@ -4,7 +4,14 @@
     "description": "Gerçek masada Okey ve 101 Okey oyna. OQTime skorları tutar, masanı yönetir; yakında sipariş ve ödeme de gelecek."
   },
   "nav": {
-    "language": "Dil"
+    "language": "Dil",
+    "bar": {
+      "home": "Ana sayfa",
+      "score": "Skor",
+      "calc": "Hesap",
+      "games": "Oyunlar",
+      "account": "Hesap"
+    }
   },
   "badge": "Geliştirme aşamasında",
   "hero": {
@@ -302,7 +309,8 @@
     },
     "myBusinesses": "İşletmelerim",
     "adminLink": "Yönetim (platform)",
-    "myGamesLink": "Oyunlarım"
+    "myGamesLink": "Oyunlarım",
+    "rulesLink": "Kurallar"
   },
   "table": {
     "title": "Masa {label}",
@@ -794,5 +802,26 @@
     "shortcuts": "Hesap makinesi kısayolları",
     "shortcutsHint": "Boşlukla ayır. Örnekler: +10 +101 -101 ×2 ×4 (×2 tüm toplamı çarpar).",
     "save": "Kaydet"
+  },
+  "rules": {
+    "title": "Kurallar",
+    "heading": "101 Okey kuralları",
+    "lead": "OQTime'ın standart kuralları. Bir işletme bunları Ayarlar'dan değiştirebilir; masada her zaman o işletmenin kuralları geçerlidir.",
+    "link": "Kuralları gör",
+    "basics": "Temel",
+    "opening": "Seri/grup ile açma: en az {n} puan.",
+    "pairs": "Çift ile açma: en az {n} çift.",
+    "tiles": "Her oyuncu {n} taş alır, başlayan {s}.",
+    "hands": "Bir maç {n} elden oluşur; {m} maç kazanan seriyi kazanır. En düşük skor kazanır.",
+    "penalties": "Ceza puanları",
+    "finish": "Bitiş ve katlar",
+    "finishCol": "Bitiş şekli",
+    "multCol": "×",
+    "extra": "Ek cezalar",
+    "options": "Kararlar",
+    "yes": "evet",
+    "no": "hayır",
+    "okeyExplain": "Okey, açılan taşın (gösterge) aynı renkte bir üstüdür (13'ten sonra 1). Sahte okey (yıldız veya logolu) o taş yerine geçer.",
+    "adjustable": "Farklı veya yerel kurallar mı? İşletme Ayarlar → kurallar'dan değiştirir. Serbest skor tablosu her kuralla çalışır."
   }
 }
