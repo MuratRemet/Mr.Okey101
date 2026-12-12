@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
@@ -45,6 +46,10 @@ async function Admin({ lang, dict }: { lang: string; dict: Dictionary }) {
           </li>
         ))}
       </ul>
+
+      <Link href={`/${lang}/admin/vision`} className="flex min-h-14 items-center justify-between rounded-3xl bg-purple px-5 font-bold text-white">
+        {t.vision.link} <span aria-hidden="true">→</span>
+      </Link>
 
       <section className={card} aria-labelledby="mail-h">
         <h2 id="mail-h" className="text-xl font-extrabold">{t.mail.title}</h2>

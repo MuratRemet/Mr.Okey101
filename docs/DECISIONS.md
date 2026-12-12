@@ -106,3 +106,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Alles achter één functie `recognizeTiles()`. Later kan een eigen model (getraind op openbare Okey-fotosets van Roboflow + eigen foto's) die vervangen zonder het scherm te veranderen. Licenties van fotosets eerst controleren.
 - Het antwoord van de AI wordt nooit blind vertrouwd: alleen geldige stenen (4 kleuren, 1–13, max 2 per steen, max 22). De speler controleert altijd zelf.
 - Privacy: toestemming vooraf, foto niet bewaard of gelogd. Zaken kunnen camera en rekenhulp uitzetten (eerlijk spel bij toernooien).
+
+## D-017 – Gratis herkenning die Murat zelf leert (12-12-2026)
+
+- Murat wil geen kosten maken zolang niet zeker is dat het systeem aanslaat. Daarom: herkenning op de telefoon zelf, zonder AI-dienst.
+- Getallen vinden en kleur bepalen gaat met beeldbewerking; het getal lezen met een algemene cijferlezer (Tesseract) gaf ±60% op zijn foto's. Murat stelde voor de app zelf te leren: met de leer-tool geeft hij per steen kleur en getal aan, en de app herkent nieuwe stenen door te vergelijken met die voorbeelden.
+- Foto's van de leer-tool staan in de database (alleen beheer). Het model voor de telefoons bevat alleen kenmerken (24×24 vormpje, inktkleur), geen foto's.
+- De AI-optie (D-016) blijft als reserve en kost niets zolang er geen sleutel is.

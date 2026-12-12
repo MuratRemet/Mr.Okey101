@@ -468,6 +468,44 @@
         "other": "Sending failed. See the message below.",
         "accessDenied": "No access."
       }
+    },
+    "vision": {
+      "title": "Teach the camera",
+      "link": "📷 Teach the camera (mark tiles)",
+      "lead": "Upload a photo of tiles. The app draws boxes around the numbers it finds. Choose the colour of each tile and tap the number; the app moves on by itself. The more photos, the better the free recognition gets.",
+      "progress": "Examples per number",
+      "stats": "{photos} photos · {tiles} tiles learned. Goal: at least 10 per number and colour.",
+      "choose": "Choose or take a photo",
+      "loading": "Processing photo…",
+      "loadFailed": "This photo could not be read.",
+      "tapHint": "Missed a tile? Tap the middle of the number in the photo. Tap a box to select that tile.",
+      "current": "Current tile",
+      "tileOf": "Tile {n} of {total}",
+      "prev": "Previous",
+      "next": "Next",
+      "guess": "App's guess",
+      "color": "Colour",
+      "number": "Number",
+      "colors": {
+        "red": "Red",
+        "yellow": "Orange",
+        "blue": "Blue",
+        "black": "Black"
+      },
+      "correct": "Correct",
+      "fake": "False okey",
+      "none": "Not a tile",
+      "allDone": "All boxes are marked. Save, or tap the photo to add a missed tile.",
+      "save": "Save ({n} of {total})",
+      "saving": "Saving…",
+      "saved": "Saved: {n} tiles. Thank you! Choose the next photo.",
+      "saveFailed": "Saving failed. Please try again.",
+      "cancel": "Cancel",
+      "photos": "Saved photos",
+      "export": "Download all",
+      "tilesN": "{n} tiles",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this photo and its labels?"
     }
   },
   "calc": {
@@ -524,7 +562,8 @@
         "tooLarge": "The photo is too large.",
         "timeout": "Recognition took too long. Try again.",
         "failed": "Recognition failed. Try again or tap in your tiles yourself."
-      }
+      },
+      "localNote": "Free recognition on your phone; the photo is not sent anywhere."
     }
   },
   "invite": {

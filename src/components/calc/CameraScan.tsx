@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TileColor } from "@/server/game-engine/tiles";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { fromB64, modelReady, recognizeLearned, type Example } from "@/lib/vision-local";
 
 type T = Dictionary["calc"];
 export type ScannedTile = { color: TileColor; number: number } | { fake: true };
@@ -22,12 +23,32 @@ async function shrink(file: File): Promise<Blob> {
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("blob"))), "image/jpeg", 0.85));
 }
 
+/** Foto inlezen als pixels (max 3000 px) voor de herkenning op het toestel. */
+async function pixels(file: File) {
+  const bmp = await createImageBitmap(file);
+  const s = Math.min(1, 3000 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * s);
+  c.height = Math.round(bmp.height * s);
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close();
+  const d = ctx.getImageData(0, 0, c.width, c.height);
+  return { data: d.data, width: d.width, height: d.height };
+}
+
+type Mode = "off" | "local" | "ai";
+
 /**
- * Knop "Foto van mijn stenen". Alleen zichtbaar als de herkenning op de server aan staat.
- * enabled: true/false vanuit de tafel (instelling van de zaak); undefined = zelf navragen bij de server.
+ * Knop "Foto van mijn stenen".
+ * - "local": gratis herkenning op het toestel met wat Murat de app heeft geleerd (foto verlaat de telefoon niet);
+ * - "ai": herkenning via de AI-dienst (alleen als daar een sleutel voor is ingesteld);
+ * - verborgen als geen van beide kan, of als de zaak de camera heeft uitgezet (enabled = false).
  */
 export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; onTiles: (tiles: ScannedTile[]) => void }) {
-  const [available, setAvailable] = useState<boolean>(enabled ?? false);
+  const [mode, setMode] = useState<Mode>("off");
+  const [examples, setExamples] = useState<Example[]>([]);
+  const available = mode !== "off";
   const [consent, setConsent] = useState(false);
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -39,15 +60,22 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
       // eslint-disable-next-line react-hooks/set-state-in-effect -- toestemming eenmalig uit localStorage lezen
       setConsent(localStorage.getItem(CONSENT) === "1");
     } catch {}
-    if (enabled !== undefined) {
-      setAvailable(enabled);
+    if (enabled === false) {
+      setMode("off");
       return;
     }
     let alive = true;
-    fetch("/api/vision/tiles", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d: { enabled?: boolean }) => alive && setAvailable(!!d.enabled))
-      .catch(() => {});
+    (async () => {
+      const [ai, model] = await Promise.all([
+        fetch("/api/vision/tiles", { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
+        fetch("/api/vision/model").then((r) => r.json()).catch(() => ({ examples: [] })),
+      ]);
+      if (!alive) return;
+      const ex: Example[] = (model.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number] }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb }));
+      setExamples(ex);
+      // gratis eerst; de AI alleen als er nog niet genoeg geleerd is
+      setMode(modelReady(ex) ? "local" : ai.enabled ? "ai" : "off");
+    })();
     return () => {
       alive = false;
     };
@@ -57,13 +85,30 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
 
   const start = () => {
     setMsg(null);
-    if (!consent) setAsking(true);
+    if (!consent && mode === "ai") setAsking(true);
     else input.current?.click();
   };
 
   const send = async (file: File) => {
     setBusy(true);
     setMsg(null);
+    if (mode === "local") {
+      try {
+        await new Promise((r) => setTimeout(r, 30)); // scherm eerst bijwerken ("Stenen herkennen…")
+        const found = recognizeLearned(await pixels(file), examples);
+        if (!found.length) setMsg({ ok: false, text: t.camera.nothing });
+        else {
+          onTiles(found.map((f) => ("fake" in f ? { fake: true as const } : { color: f.color, number: f.number })));
+          setMsg({ ok: true, text: fill(t.camera.found, { n: found.length }) });
+        }
+      } catch {
+        setMsg({ ok: false, text: t.camera.errors.failed });
+      } finally {
+        setBusy(false);
+        if (input.current) input.current.value = "";
+      }
+      return;
+    }
     try {
       const body = new FormData();
       body.append("photo", await shrink(file), "rack.jpg");
@@ -128,7 +173,9 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
           <button type="button" disabled={busy} onClick={start} className="min-h-12 rounded-2xl bg-navy px-5 font-bold text-white disabled:opacity-60">
             {busy ? t.camera.busy : `📷 ${t.camera.button}`}
           </button>
-          <p className="w-full text-xs text-muted sm:w-auto sm:flex-1">{t.camera.hint}</p>
+          <p className="w-full text-xs text-muted sm:w-auto sm:flex-1">
+            {t.camera.hint} {mode === "local" && t.camera.localNote}
+          </p>
         </div>
       )}
       {msg && (

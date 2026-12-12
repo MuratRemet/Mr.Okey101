@@ -3,7 +3,6 @@ import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import type { BusinessSettings } from "@/server/db/schema";
-import { isVisionConfigured } from "@/server/vision";
 import { MAX_PLAYERS, MIN_PLAYERS, allowedModes, rulesForPlayers, scoreHand, scoreMatch, scoreSeries, teamIdsForSeats, type GameMode, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
 import { requirePermission, rulesForBusiness } from "@/server/business/service";
 import { cleanText } from "@/server/business/labels";
@@ -223,7 +222,8 @@ export async function getTableState(code: string, v: Viewer): Promise<TableState
         ...(await buildGameState(db, game, parts, me.id)),
         confirmationRequired: !!t.business.settings?.scoreConfirmationRequired,
         calculator: t.business.settings?.calculatorEnabled !== false,
-        camera: t.business.settings?.calculatorEnabled !== false && t.business.settings?.cameraEnabled !== false && isVisionConfigured(),
+        // toegestaan door de zaak; of het werkt (AI-sleutel of geleerde voorbeelden) bepaalt de telefoon zelf
+        camera: t.business.settings?.calculatorEnabled !== false && t.business.settings?.cameraEnabled !== false,
         scoreEntry: game.scoreEntry,
         hostName: host?.displayName ?? null,
         hostAway: !host || !host.lastSeenAt || Date.now() - host.lastSeenAt.getTime() > HOST_AWAY_MS,

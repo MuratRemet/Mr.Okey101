@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.16.0] – 2026-12-12
+
+### Toegevoegd
+- **Camera leren** (`/[lang]/admin/vision`, alleen platformbeheer): foto uploaden, de app zet kaders om de gevonden getallen, Murat tikt per steen kleur en getal aan (of sahte okey / geen steen); gemiste stenen toevoegen door op de foto te tikken. Na elke foto doet de app betere gokken. Leervoortgang per getal, lijst met foto's, wissen en alles downloaden (`/api/vision/samples/export`).
+- **Gratis herkenning op de telefoon** (`src/lib/vision-local/`): getallen vinden op witte en gele stenen (black-hat), kleur uit de inkt, getal via de geleerde voorbeelden (dichtstbijzijnde buren, alle 4 draairichtingen). Geen AI, geen kosten, de foto verlaat de telefoon niet.
+- Rekenhulp: de cameraknop gebruikt de gratis herkenning zodra elk getal 1–13 minstens 3 keer geleerd is; de AI-dienst alleen als reserve als daar een sleutel voor is.
+- Tabel `vision_samples` (migratie `0005_vision_samples`), openbaar model `/api/vision/model` (alleen vormkenmerken, geen foto's).
+
+### Gewijzigd
+- Instelling 'camera' van de zaak betekent nu 'toegestaan'; of de camera werkt, bepaalt de telefoon (geleerd model of AI-sleutel).
+
 ## [0.15.1] – 2026-12-12
 
 ### Gewijzigd

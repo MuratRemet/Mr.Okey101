@@ -468,6 +468,44 @@
         "other": "Versturen mislukt. Zie de melding hieronder.",
         "accessDenied": "Geen toegang."
       }
+    },
+    "vision": {
+      "title": "Camera leren",
+      "link": "📷 Camera leren (stenen aanwijzen)",
+      "lead": "Upload een foto van stenen. De app zet kaders om de getallen die hij vindt. Kies per steen de kleur en tik het getal; de app gaat dan vanzelf naar de volgende. Hoe meer foto's, hoe beter de gratis herkenning wordt.",
+      "progress": "Aantal voorbeelden per getal",
+      "stats": "{photos} foto's · {tiles} stenen geleerd. Doel: minstens 10 per getal en kleur.",
+      "choose": "Foto kiezen of maken",
+      "loading": "Foto verwerken…",
+      "loadFailed": "Deze foto kon niet worden gelezen.",
+      "tapHint": "Mist er een steen? Tik midden op het getal in de foto. Tik op een kader om die steen te kiezen.",
+      "current": "Huidige steen",
+      "tileOf": "Steen {n} van {total}",
+      "prev": "Vorige",
+      "next": "Volgende",
+      "guess": "Gok van de app",
+      "color": "Kleur",
+      "number": "Getal",
+      "colors": {
+        "red": "Rood",
+        "yellow": "Oranje",
+        "blue": "Blauw",
+        "black": "Zwart"
+      },
+      "correct": "Klopt",
+      "fake": "Sahte okey",
+      "none": "Geen steen",
+      "allDone": "Alle kaders zijn aangegeven. Sla op, of tik op de foto om een gemiste steen toe te voegen.",
+      "save": "Opslaan ({n} van {total})",
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen: {n} stenen. Dank je! Kies de volgende foto.",
+      "saveFailed": "Opslaan mislukt. Probeer het opnieuw.",
+      "cancel": "Annuleren",
+      "photos": "Opgeslagen foto's",
+      "export": "Alles downloaden",
+      "tilesN": "{n} stenen",
+      "delete": "Wissen",
+      "deleteConfirm": "Deze foto en zijn labels wissen?"
     }
   },
   "calc": {
@@ -524,7 +562,8 @@
         "tooLarge": "De foto is te groot.",
         "timeout": "Herkennen duurde te lang. Probeer opnieuw.",
         "failed": "Herkennen is mislukt. Probeer opnieuw of tik je stenen zelf in."
-      }
+      },
+      "localNote": "Gratis herkenning op je telefoon; de foto wordt niet verstuurd."
     }
   },
   "invite": {

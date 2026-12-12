@@ -468,6 +468,44 @@
         "other": "Gönderilemedi. Aşağıdaki mesaja bak.",
         "accessDenied": "Erişim yok."
       }
+    },
+    "vision": {
+      "title": "Kameraya öğret",
+      "link": "📷 Kameraya öğret (taşları işaretle)",
+      "lead": "Taşların fotoğrafını yükle. Uygulama bulduğu sayıların etrafına çerçeve koyar. Her taş için rengi seç ve sayıya dokun; uygulama otomatik olarak sonrakine geçer. Ne kadar çok fotoğraf, ücretsiz tanıma o kadar iyi olur.",
+      "progress": "Sayı başına örnek",
+      "stats": "{photos} fotoğraf · {tiles} taş öğrenildi. Hedef: her sayı ve renk için en az 10.",
+      "choose": "Fotoğraf seç veya çek",
+      "loading": "Fotoğraf işleniyor…",
+      "loadFailed": "Bu fotoğraf okunamadı.",
+      "tapHint": "Eksik taş mı var? Fotoğrafta sayının ortasına dokun. Bir taşı seçmek için çerçevesine dokun.",
+      "current": "Geçerli taş",
+      "tileOf": "Taş {n} / {total}",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "guess": "Uygulamanın tahmini",
+      "color": "Renk",
+      "number": "Sayı",
+      "colors": {
+        "red": "Kırmızı",
+        "yellow": "Turuncu",
+        "blue": "Mavi",
+        "black": "Siyah"
+      },
+      "correct": "Doğru",
+      "fake": "Sahte okey",
+      "none": "Taş değil",
+      "allDone": "Tüm çerçeveler işaretlendi. Kaydet veya eksik bir taş eklemek için fotoğrafa dokun.",
+      "save": "Kaydet ({n} / {total})",
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi: {n} taş. Teşekkürler! Sonraki fotoğrafı seç.",
+      "saveFailed": "Kaydedilemedi. Tekrar dene.",
+      "cancel": "İptal",
+      "photos": "Kaydedilen fotoğraflar",
+      "export": "Hepsini indir",
+      "tilesN": "{n} taş",
+      "delete": "Sil",
+      "deleteConfirm": "Bu fotoğraf ve etiketleri silinsin mi?"
     }
   },
   "calc": {
@@ -524,7 +562,8 @@
         "tooLarge": "Fotoğraf çok büyük.",
         "timeout": "Tanıma çok uzun sürdü. Tekrar dene.",
         "failed": "Tanıma başarısız. Tekrar dene veya taşlarını kendin gir."
-      }
+      },
+      "localNote": "Telefonunda ücretsiz tanıma; fotoğraf gönderilmez."
     }
   },
   "invite": {

@@ -1,6 +1,6 @@
 {
   "name": "oqtime",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@tesseract.js-data/eng": "^1.0.0",
     "@types/node": "^22.20.8",
     "@types/nodemailer": "^8.0.2",
     "@types/qrcode": "^1.5.6",
@@ -31,7 +32,9 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
+    "tesseract.js": "^7.0.0",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

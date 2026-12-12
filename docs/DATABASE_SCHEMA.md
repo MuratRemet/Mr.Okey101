@@ -43,3 +43,6 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 
 ## Aanvulling 0.13.0
 - `business_invites`: uitnodigingen voor medewerkers. `email` (genormaliseerd), `role`, `token_hash` (SHA-256 van de link), `invited_by`, `expires_at`, `accepted_at`/`accepted_by`, `revoked_at`.
+
+## Aanvulling 0.16.0
+- `vision_samples`: leerdata voor de camera. `image` (verkleinde JPEG, base64), `width`, `height`, `labels` (JSON: per steen vak, soort tile/fake/none, kleur, getal, vormkenmerk `feat`, inktkleur `rgb`), `created_by`.

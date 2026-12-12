@@ -9,6 +9,7 @@
 
 import { sql } from "drizzle-orm";
 import {
+  longtext,
   boolean,
   datetime,
   index,
@@ -355,4 +356,33 @@ export const auditLogs = mysqlTable(
     createdAt: createdAt(),
   },
   (t) => [index("audit_logs_business_idx").on(t.businessId, t.createdAt), index("audit_logs_entity_idx").on(t.entityType, t.entityId)],
+);
+
+// ── Leerdata voor de camera-herkenning (alleen platformbeheer) ─────────
+
+/** Eén gelabelde foto: Murat geeft per steen kleur en getal aan. Wordt gebruikt om de herkenning te leren. */
+export interface VisionLabel {
+  /** Vak om het getal, in pixels van de opgeslagen (verkleinde) foto. */
+  box: [number, number, number, number];
+  kind: "tile" | "fake" | "none";
+  color?: "red" | "yellow" | "blue" | "black";
+  number?: number;
+  /** Vormkenmerk van het cijfer (24×24 zwart/wit, base64) en inktkleur, voor het leren. */
+  feat?: string;
+  rgb?: [number, number, number];
+  tileType?: "white" | "yellow";
+}
+export const visionSamples = mysqlTable(
+  "vision_samples",
+  {
+    id: id(),
+    createdBy: ref("created_by").notNull().references(() => users.id),
+    /** Verkleinde foto als JPEG in base64 (max ±1400 px). */
+    image: longtext("image").notNull(),
+    width: int("width").notNull(),
+    height: int("height").notNull(),
+    labels: json("labels").$type<VisionLabel[]>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("vision_samples_created_idx").on(t.createdAt)],
 );

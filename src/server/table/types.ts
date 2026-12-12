@@ -57,7 +57,7 @@ export interface TableState {
     hostName: string | null;
     /** Host al een paar minuten niet gezien: een andere speler mag de hostrol overnemen. */
     hostAway: boolean;
-    /** Rekenhulp en camera tijdens het spel (instelling van de zaak; camera alleen als herkenning is ingesteld). */
+    /** Rekenhulp en camera tijdens het spel toegestaan (instelling van de zaak). */
     calculator: boolean;
     camera: boolean;
   };
