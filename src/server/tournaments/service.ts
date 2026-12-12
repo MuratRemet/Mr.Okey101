@@ -8,6 +8,7 @@ import { appUrl } from "@/server/auth/service";
 import { AccessDenied, InvalidInput, requirePermission } from "@/server/business/service";
 import { cleanText } from "@/server/business/labels";
 import { isDate, localToUtc, utcToLocal } from "@/server/reservations/slots";
+import { awardForTournament } from "@/server/loyalty/service";
 import { nextSlot, planKnockout, planLeague, shuffle, standings, winnerFromScores, type Standing } from "./engine";
 
 // Toernooien per zaak: aanmaken, inschrijven (online of door de zaak), schema maken, uitslagen, stand.
@@ -306,6 +307,7 @@ export async function startTournament(userId: string, id: string, draw: boolean)
     await tx.update(tournaments).set({ status: "running" }).where(eq(tournaments.id, id));
   });
   await audit(t.businessId, userId, "tournament.start", id, { entries: es.length, draw });
+  await awardForTournament(t.businessId, id);
 }
 
 /**

@@ -1082,7 +1082,8 @@
     "bookAgain": "Yeniden rezervasyon",
     "tableHolding": "Bu masa {time} itibarıyla rezerve. Burada oynayıp oynayamayacağını personele sor.",
     "tableSoon": "Dikkat: bu masa {time} itibarıyla rezerve.",
-    "accountLink": "📅 Rezervasyonlarım"
+    "accountLink": "📅 Rezervasyonlarım",
+    "loyaltyLink": "Puan kartlarım"
   },
   "tour": {
     "link": "Turnuvalar",
@@ -1220,5 +1221,70 @@
     "regAs": "{name} olarak kaydoluyorsun.",
     "partner": "Eşinin adı",
     "optional": "isteğe bağlı"
+  },
+  "loyal": {
+    "link": "Puanlar",
+    "title": "Puanlar",
+    "heading": "Sadakat programı · {business}",
+    "offNote": "Puan toplama kapalı. Aşağıdaki Ayarlar'dan aç; sonra hesabı olan oyuncular otomatik puan kazanır.",
+    "stats": {
+      "members": "Üyeler",
+      "issued": "Verilen puan",
+      "redeemed": "Kullanılan puan"
+    },
+    "findTitle": "Müşteri bul",
+    "findLead": "Müşteri kodunu (uygulamada Puan kartlarım altında) veya e-posta adresini sor.",
+    "findPh": "Müşteri kodu veya e-posta",
+    "find": "Ara",
+    "notFound": "Bu kod veya e-posta ile müşteri bulunamadı.",
+    "redeemConfirm": "{name} için {reward} kullanılsın mı?",
+    "redeemed": "Kullanıldı",
+    "adjust": "Puan düzelt",
+    "adjusted": "Düzeltildi.",
+    "points": "Puan",
+    "reason": "Sebep",
+    "rewardsTitle": "Ödüller",
+    "noRewards": "Henüz ödül yok. Bir tane ekle, örn. 100 puana 'Bedava çay'.",
+    "hide": "Gizle",
+    "show": "Göster",
+    "addReward": "Ödül ekle",
+    "rewardName": "Ödül",
+    "rewardPh": "Örn. Bedava çay",
+    "cost": "Puan",
+    "settingsTitle": "Ayarlar",
+    "enabled": "Puan toplama açık",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "f": {
+      "perGame": "Oyun başına puan",
+      "perWin": "Galibiyette ekstra",
+      "perEuro": "€ başına puan",
+      "perTournament": "Turnuva başına puan",
+      "minHands": "Oyun sayılır (el)",
+      "maxGames": "Günde en fazla oyun",
+      "note": "Sadece hesabı olan oyuncular puan toplar. Sipariş puanları hesap kapatılınca gelir. Her şeyi sonra değiştirebilirsin; kazanılmış puanlar kalır."
+    },
+    "errors": {
+      "notEnoughPoints": "Yeterli puan yok.",
+      "invalidPoints": "Geçerli bir puan gir.",
+      "reasonRequired": "Bir sebep gir.",
+      "nameRequired": "Bir ad gir.",
+      "notFound": "Bulunamadı."
+    },
+    "reasons": {
+      "game": "Oyun",
+      "win": "Galibiyet",
+      "order": "Sipariş",
+      "tournament": "Turnuva",
+      "redeem": "Kullanıldı",
+      "adjust": "Düzeltme"
+    },
+    "myTitle": "Puan kartlarım",
+    "yourCode": "Müşteri kodun",
+    "qrAlt": "Müşteri kodunu içeren QR kod",
+    "codeHelp": "Ödül kullanmak için bu kodu kasada göster.",
+    "noCards": "Henüz hiçbir yerde puanın yok. Katılan bir işletmede hesabınla oyna veya sipariş ver.",
+    "ready": "kullanılabilir",
+    "history": "Son puanlar"
   }
 }

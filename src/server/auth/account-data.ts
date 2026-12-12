@@ -34,6 +34,19 @@ export async function exportMyData(userId: string) {
   ]);
   const items = myOrders.length ? await db.select().from(orderItems).where(inArray(orderItems.orderId, myOrders.map((o) => o.id))) : [];
   const history = await getMyHistory(userId, 1000).catch(() => null);
+  const loyalty = await db
+    .select({ at: schema.loyaltyLedger.createdAt, business: businesses.name, points: schema.loyaltyLedger.points, reason: schema.loyaltyLedger.reason, note: schema.loyaltyLedger.note })
+    .from(schema.loyaltyLedger)
+    .innerJoin(businesses, eq(businesses.id, schema.loyaltyLedger.businessId))
+    .where(eq(schema.loyaltyLedger.userId, userId))
+    .orderBy(desc(schema.loyaltyLedger.createdAt))
+    .limit(2000);
+  const reservationRows = await db
+    .select({ business: businesses.name, startAt: schema.reservations.startAt, party: schema.reservations.partySize, status: schema.reservations.status, phone: schema.reservations.phone, note: schema.reservations.note })
+    .from(schema.reservations)
+    .innerJoin(businesses, eq(businesses.id, schema.reservations.businessId))
+    .where(eq(schema.reservations.userId, userId))
+    .limit(1000);
   await audit("user.export_data", userId);
   return {
     app: "OQTime",
@@ -52,6 +65,8 @@ export async function exportMyData(userId: string) {
     tableVisits: participations,
     games: history,
     orders: myOrders.map(({ id, ...o }) => ({ ...o, items: items.filter((i) => i.orderId === id).map((i) => ({ name: i.name, quantity: i.quantity, unitPriceCents: i.unitPriceCents })) })),
+    loyaltyPoints: loyalty,
+    reservations: reservationRows,
     activityLog: logs,
   };
 }
@@ -109,6 +124,8 @@ export async function deleteAccount(userId: string, opts: { password?: string; b
     await tx.update(businessInvites).set({ email: "deleted@deleted.invalid" }).where(eq(businessInvites.email, u.email));
     await tx.update(sessionParticipants).set({ displayName: DELETED_NAME }).where(eq(sessionParticipants.userId, u.id));
     await tx.update(orders).set({ customerName: DELETED_NAME, note: null }).where(eq(orders.userId, u.id));
+    await tx.update(schema.reservations).set({ name: DELETED_NAME, phone: null, note: null }).where(eq(schema.reservations.userId, u.id));
+    await tx.update(schema.tournamentEntries).set({ name: DELETED_NAME, players: [DELETED_NAME] }).where(eq(schema.tournamentEntries.userId, u.id));
     await tx.update(visionSamples).set({ createdBy: null }).where(eq(visionSamples.createdBy, u.id));
     await tx.insert(auditLogs).values({ id: randomUUID(), actorUserId: opts.byAdmin ?? u.id, action: opts.byAdmin ? "admin.user.delete" : "user.delete", entityType: "user", entityId: u.id });
   });

@@ -69,3 +69,8 @@
 - [ ] Ranglijsten over meerdere toernooien (seizoen) en 'Mijn toernooien' bij het account
 - [ ] Mail aan deelnemers bij start/indeling
 
+## Sparen (na 0.29.0)
+- [ ] Punten laten verlopen (instelbaar, bijv. na 12 maanden)
+- [ ] Stempelkaart-weergave (bijv. 10e thee gratis) als alternatief voor punten
+- [ ] Klantcode scannen met de camera aan de bar
+

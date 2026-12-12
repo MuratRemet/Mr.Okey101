@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
+import { awardForGame } from "@/server/loyalty/service";
 import type { BusinessSettings } from "@/server/db/schema";
 import { MAX_PLAYERS, MIN_PLAYERS, allowedModes, rulesForPlayers, scoreHand, scoreMatch, scoreSeries, teamIdsForSeats, type GameMode, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
 import { requirePermission, rulesForBusiness } from "@/server/business/service";
@@ -543,6 +544,7 @@ export async function endGame(code: string, v: Viewer) {
   await finishGame(db, game, "finished");
   await db.update(tableSessions).set({ status: "ended", endedAt: new Date(), endReason: "game_ended", lastActivityAt: new Date() }).where(eq(tableSessions.id, session.id));
   await audit(db, t.business.id, v.userId, "game.end", "game_session", game.id, { by: me.id });
+  await awardForGame(game.id); // spaarpunten (als de zaak dat aan heeft)
 }
 
 async function finishGame(db: Db, game: typeof gameSessions.$inferSelect, status: "finished" | "abandoned") {

@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, gte, inArray, isNull, ne } from "drizzle-orm";
 import { getDb } from "@/server/db";
+import { awardForBill } from "@/server/loyalty/service";
 import * as schema from "@/server/db/schema";
 import { AccessDenied, InvalidInput, requirePermission } from "@/server/business/service";
 
@@ -344,6 +345,7 @@ export async function settleTable(userId: string, businessId: string, tableId: s
     await tx.update(orders).set({ billId }).where(inArray(orders.id, open.map((o) => o.id)));
   });
   await audit(businessId, userId, "bill.settle", "bill", billId, { tableId, total });
+  await awardForBill(businessId, billId);
   return { billId, totalCents: total };
 }
 

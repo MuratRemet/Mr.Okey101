@@ -85,6 +85,13 @@
       "when": 1797110740737,
       "tag": "0011_tournaments",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1797112380149,
+      "tag": "0012_loyalty",
+      "breakpoints": true
     }
   ]
 }

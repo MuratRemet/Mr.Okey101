@@ -125,6 +125,8 @@ export interface BusinessSettings {
   ordersEnabled?: boolean;
   /** Reserveringen: aan/uit, openingstijden en regels (zie src/server/reservations/slots.ts). */
   reservations?: import("../reservations/slots").ReservationSettings;
+  /** Spaarprogramma: punten per spel/euro/toernooi (zie src/server/loyalty/rules.ts). */
+  loyalty?: import("../loyalty/rules").LoyaltySettings;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;
@@ -590,5 +592,42 @@ export const tournamentMatches = mysqlTable(
     updatedAt: updatedAt(),
   },
   (t) => [uniqueIndex("tournament_matches_slot_uq").on(t.tournamentId, t.round, t.position)],
+);
+
+// ── Loyaliteit / sparen (Fase 4) ───────────────────────────────────────
+
+/** Beloningen die een zaak aanbiedt (bijv. 'Gratis thee' voor 100 punten). */
+export const loyaltyRewards = mysqlTable(
+  "loyalty_rewards",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    name: varchar("name", { length: 80 }).notNull(),
+    pointsCost: int("points_cost").notNull(),
+    active: boolean("active").notNull().default(true),
+    createdAt: createdAt(),
+  },
+  (t) => [index("loyalty_rewards_business_idx").on(t.businessId)],
+);
+
+/** Puntenboekhouding: elke regel is plus of min. Saldo = som. Verdienen is per bron maar één keer mogelijk (uniek). */
+export const loyaltyLedger = mysqlTable(
+  "loyalty_ledger",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    userId: ref("user_id").notNull().references(() => users.id),
+    points: int("points").notNull(),
+    reason: mysqlEnum("reason", ["game", "win", "order", "tournament", "redeem", "adjust"]).notNull(),
+    /** Id van het spel, de rekening, het toernooi of de beloning. Leeg bij handmatige correctie. */
+    refId: varchar("ref_id", { length: 36 }),
+    note: varchar("note", { length: 120 }),
+    createdBy: ref("created_by").references(() => users.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("loyalty_ledger_user_idx").on(t.businessId, t.userId, t.createdAt),
+    uniqueIndex("loyalty_ledger_earn_uq").on(t.businessId, t.userId, t.reason, t.refId),
+  ],
 );
 

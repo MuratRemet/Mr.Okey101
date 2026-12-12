@@ -166,3 +166,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Knock-out vraagt altijd een winnaar; competitie mag gelijk eindigen. Alle punten en 'laagste wint' zijn per toernooi instelbaar.
 - Geen geld: inleg en prijzen alleen als tekst (juridisch advies nodig voor prijzengeld, zie analyse §11).
 
+## D-027 – Sparen: punten per zaak, alles instelbaar (12-12-2026)
+
+- Murat gaf (nog) geen voorkeur; daarom bepaalt elke zaak zelf de punten (per spel, winst, euro, toernooi) en de beloningen. Standaard staat sparen uit.
+- Punten zijn per zaak (geen landelijke punten); boekhouding als plus/min-regels (`loyalty_ledger`), saldo = som. Verdienen is per bron maar één keer mogelijk.
+- Alleen spelers met een account sparen. Tegen misbruik: minimum aantal handen per spel en max. spellen per dag. Inwisselen alleen door personeel, met vergrendeling zodat het saldo nooit negatief wordt.
+- Klantcode = eerste 8 tekens van een hash van de account-id: niet te raden, geen extra opslag. Punten verlopen (nog) niet.
+

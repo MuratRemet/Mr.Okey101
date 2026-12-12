@@ -1082,7 +1082,8 @@
     "bookAgain": "Opnieuw reserveren",
     "tableHolding": "Deze tafel is gereserveerd vanaf {time}. Vraag het personeel of je hier mag spelen.",
     "tableSoon": "Let op: deze tafel is gereserveerd vanaf {time}.",
-    "accountLink": "📅 Mijn reserveringen"
+    "accountLink": "📅 Mijn reserveringen",
+    "loyaltyLink": "Mijn spaarkaarten"
   },
   "tour": {
     "link": "Toernooien",
@@ -1220,5 +1221,70 @@
     "regAs": "Je schrijft je in als {name}.",
     "partner": "Naam van je partner",
     "optional": "optioneel"
+  },
+  "loyal": {
+    "link": "Sparen",
+    "title": "Sparen",
+    "heading": "Spaarprogramma · {business}",
+    "offNote": "Sparen staat uit. Zet het aan onder Instellingen hieronder; daarna verdienen spelers met een account automatisch punten.",
+    "stats": {
+      "members": "Spaarders",
+      "issued": "Punten uitgegeven",
+      "redeemed": "Punten ingewisseld"
+    },
+    "findTitle": "Klant opzoeken",
+    "findLead": "Vraag de klantcode (staat in de app onder Mijn spaarkaarten) of het e-mailadres.",
+    "findPh": "Klantcode of e-mailadres",
+    "find": "Zoeken",
+    "notFound": "Geen klant gevonden met deze code of dit e-mailadres.",
+    "redeemConfirm": "{reward} inwisselen voor {name}?",
+    "redeemed": "Ingewisseld",
+    "adjust": "Punten corrigeren",
+    "adjusted": "Gecorrigeerd.",
+    "points": "Punten",
+    "reason": "Reden",
+    "rewardsTitle": "Beloningen",
+    "noRewards": "Nog geen beloningen. Voeg er een toe, bijv. 'Gratis thee' voor 100 punten.",
+    "hide": "Verbergen",
+    "show": "Tonen",
+    "addReward": "Beloning toevoegen",
+    "rewardName": "Beloning",
+    "rewardPh": "Bijv. Gratis thee",
+    "cost": "Punten",
+    "settingsTitle": "Instellingen",
+    "enabled": "Sparen aan",
+    "save": "Opslaan",
+    "saved": "Opgeslagen.",
+    "f": {
+      "perGame": "Punten per spel",
+      "perWin": "Extra bij winst",
+      "perEuro": "Punten per €",
+      "perTournament": "Punten per toernooi",
+      "minHands": "Spel telt vanaf (handen)",
+      "maxGames": "Max. spellen per dag",
+      "note": "Alleen spelers met een account sparen. Punten voor bestellingen komen bij het afrekenen. Alles kun je later aanpassen; eerder verdiende punten blijven staan."
+    },
+    "errors": {
+      "notEnoughPoints": "Niet genoeg punten.",
+      "invalidPoints": "Vul een geldig aantal punten in.",
+      "reasonRequired": "Vul een reden in.",
+      "nameRequired": "Vul een naam in.",
+      "notFound": "Niet gevonden."
+    },
+    "reasons": {
+      "game": "Spel",
+      "win": "Winst",
+      "order": "Bestelling",
+      "tournament": "Toernooi",
+      "redeem": "Ingewisseld",
+      "adjust": "Correctie"
+    },
+    "myTitle": "Mijn spaarkaarten",
+    "yourCode": "Jouw klantcode",
+    "qrAlt": "QR-code met je klantcode",
+    "codeHelp": "Laat deze code zien aan de bar om een beloning in te wisselen.",
+    "noCards": "Je hebt nog nergens punten. Speel of bestel met je account bij een zaak die meedoet.",
+    "ready": "inwisselbaar",
+    "history": "Laatste punten"
   }
 }

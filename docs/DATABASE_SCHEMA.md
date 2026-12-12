@@ -67,3 +67,10 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 | `tournament_entries` | Deelnemer: team- of spelersnaam, spelersnamen, wie zich online inschreef (`user_id`, leeg als de zaak het deed). |
 | `tournament_matches` | Wedstrijd: ronde, positie, kant A en B, scores, winnaar, status (`pending`, `done`, `bye`), tafel. |
 
+## Sparen (0.29.0)
+
+| Tabel | Wat staat erin |
+| --- | --- |
+| `loyalty_rewards` | Beloningen per zaak: naam, aantal punten, actief ja/nee. |
+| `loyalty_ledger` | Puntenregels per zaak en gebruiker: plus of min, reden (`game`, `win`, `order`, `tournament`, `redeem`, `adjust`), bron-id, notitie, wie het deed. Saldo = som. Instellingen in `businesses.settings.loyalty`. |
+

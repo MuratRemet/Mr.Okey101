@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.29.0 – 12-12-2026
+
+Loyaliteit / sparen (Fase 4, D-027).
+
+- **Zaak** (Dashboard → **⭐ Sparen**): sparen aan/uit en zelf instellen hoeveel punten per spel, extra bij winst, per euro (bij afrekenen) en per toernooi; een spel telt pas vanaf X handen en max. X spellen per dag (tegen 'punten farmen'). Beloningen toevoegen (bijv. 'Gratis thee' = 100 punten) en verbergen. Alles achteraf aan te passen.
+- **Aan de bar**: klant opzoeken met de **klantcode** (8 tekens + QR in de app) of het e-mailadres; saldo en laatste punten zien; **beloning inwisselen** (nooit onder nul) en **punten corrigeren** met reden. Cijfers: aantal spaarders, uitgegeven en ingewisselde punten.
+- **Speler** (Mijn account → **⭐ Mijn spaarkaarten**): klantcode met QR, punten per zaak, voortgang naar elke beloning, laatste punten.
+- **Automatisch verdienen**: na 'Spel beëindigen' (iedere speler met account, plus winnaars), na afrekenen (per hele euro van de eigen bestellingen) en bij de start van een toernooi (online ingeschreven deelnemers). Nooit dubbel (unieke index per bron).
+- Rechten: `loyalty.redeem` voor eigenaar, manager, bediening en kassa; instellingen en beloningen alleen met `business.edit`.
+- AVG: spaarpunten en reserveringen zitten nu in 'Mijn gegevens downloaden'; bij account verwijderen worden ook naam/telefoon bij reserveringen en toernooi-inschrijvingen gewist.
+- Nieuw: `src/server/loyalty/` (rules + tests, service), tabellen `loyalty_rewards` en `loyalty_ledger` (migratie `0012_loyalty`), `components/loyalty/RedeemButton.tsx`.
+- Getest: Vitest; Playwright: sparen aanzetten, beloning, spel spelen → 10+5 punten, afrekenen € 12,50 → 12 punten, klant ziet kaart, zoeken op code en e-mail, inwisselen geblokkeerd bij te weinig punten, correctie, inwisselen, niet onder nul, klant heeft geen toegang tot het beheer, export.
+
 ## 0.28.0 – 12-12-2026
 
 Toernooien (Fase 4, D-026).

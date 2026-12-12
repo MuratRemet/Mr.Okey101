@@ -1082,7 +1082,8 @@
     "bookAgain": "Book again",
     "tableHolding": "This table is reserved from {time}. Ask the staff whether you can play here.",
     "tableSoon": "Note: this table is reserved from {time}.",
-    "accountLink": "📅 My reservations"
+    "accountLink": "📅 My reservations",
+    "loyaltyLink": "My loyalty cards"
   },
   "tour": {
     "link": "Tournaments",
@@ -1220,5 +1221,70 @@
     "regAs": "You are registering as {name}.",
     "partner": "Your partner's name",
     "optional": "optional"
+  },
+  "loyal": {
+    "link": "Loyalty",
+    "title": "Loyalty",
+    "heading": "Loyalty programme · {business}",
+    "offNote": "Loyalty is off. Turn it on under Settings below; players with an account then earn points automatically.",
+    "stats": {
+      "members": "Members",
+      "issued": "Points issued",
+      "redeemed": "Points redeemed"
+    },
+    "findTitle": "Find customer",
+    "findLead": "Ask for the customer code (in the app under My loyalty cards) or the email address.",
+    "findPh": "Customer code or email",
+    "find": "Search",
+    "notFound": "No customer found with this code or email.",
+    "redeemConfirm": "Redeem {reward} for {name}?",
+    "redeemed": "Redeemed",
+    "adjust": "Adjust points",
+    "adjusted": "Adjusted.",
+    "points": "Points",
+    "reason": "Reason",
+    "rewardsTitle": "Rewards",
+    "noRewards": "No rewards yet. Add one, e.g. 'Free tea' for 100 points.",
+    "hide": "Hide",
+    "show": "Show",
+    "addReward": "Add reward",
+    "rewardName": "Reward",
+    "rewardPh": "E.g. Free tea",
+    "cost": "Points",
+    "settingsTitle": "Settings",
+    "enabled": "Loyalty on",
+    "save": "Save",
+    "saved": "Saved.",
+    "f": {
+      "perGame": "Points per game",
+      "perWin": "Extra for a win",
+      "perEuro": "Points per €",
+      "perTournament": "Points per tournament",
+      "minHands": "Game counts from (hands)",
+      "maxGames": "Max. games per day",
+      "note": "Only players with an account collect points. Points for orders arrive when the bill is settled. You can change everything later; earned points stay."
+    },
+    "errors": {
+      "notEnoughPoints": "Not enough points.",
+      "invalidPoints": "Enter a valid number of points.",
+      "reasonRequired": "Enter a reason.",
+      "nameRequired": "Enter a name.",
+      "notFound": "Not found."
+    },
+    "reasons": {
+      "game": "Game",
+      "win": "Win",
+      "order": "Order",
+      "tournament": "Tournament",
+      "redeem": "Redeemed",
+      "adjust": "Adjustment"
+    },
+    "myTitle": "My loyalty cards",
+    "yourCode": "Your customer code",
+    "qrAlt": "QR code with your customer code",
+    "codeHelp": "Show this code at the bar to redeem a reward.",
+    "noCards": "You have no points anywhere yet. Play or order with your account at a participating venue.",
+    "ready": "redeemable",
+    "history": "Latest points"
   }
 }
