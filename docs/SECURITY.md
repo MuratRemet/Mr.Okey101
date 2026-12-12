@@ -63,3 +63,8 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 - Uitnodigingslink: 256-bit token, alleen de hash opgeslagen, 7 dagen geldig, één keer bruikbaar, intrekbaar. Werkt alleen voor het account met hetzelfde e-mailadres.
 - `?next=` na inloggen accepteert alleen eigen paden (`/nl|tr|en/...`), geen andere sites (geen open redirect).
 - Maximaal 20 uitnodigingen per dag per gebruiker en 30 openstaande per zaak.
+
+## Camera-herkenning (0.15.0)
+- Foto's gaan alleen via de server naar de AI-dienst; de API-sleutel staat alleen in de omgevingsvariabelen van Hostinger.
+- Foto's worden niet opgeslagen en niet gelogd (bij een fout alleen de HTTP-status). Max 4 MB, alleen JPEG/PNG/WebP, 20 per uur per IP.
+- Toestemming van de speler bij het eerste gebruik (wordt onthouden op het toestel).

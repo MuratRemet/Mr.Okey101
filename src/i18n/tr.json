@@ -148,7 +148,9 @@
         "ownerFixed": "Sahip burada değiştirilemez."
       }
     },
-    "statsLink": "İstatistikler"
+    "statsLink": "İstatistikler",
+    "calculatorEnabled": "Oyun sırasında hesap yardımcısını göster",
+    "cameraEnabled": "Hesap yardımcısında kamera ile taş tanımaya izin ver"
   },
   "install": {
     "title": "OQTime'ı telefonuna ekle",
@@ -505,7 +507,25 @@
     "skip": "Okeysiz",
     "fake": "Sahte okey",
     "fakeHint": "Gerçek okey: tablodaki {tile} taşına dokun (★, her yerde kullanılır). Sahte okey (yıldızlı/logolu): butona dokun, {tile} sayılır.",
-    "newRound": "Yeni el"
+    "newRound": "Yeni el",
+    "camera": {
+      "button": "Taşlarımın fotoğrafı",
+      "busy": "Taşlar tanınıyor…",
+      "hint": "Istakanı iyi ışıkta, tam karşıdan fotoğrafla. Sonra taşları kontrol et.",
+      "consent": "Fotoğraf taşlarını tanımak için bir yapay zekâ hizmetine (Anthropic'in Claude'u) gönderilir. OQTime fotoğrafı saklamaz. Sadece kendi taşlarını fotoğrafla.",
+      "agree": "Kabul, fotoğraf çek",
+      "found": "{n} taş tanındı. Aşağıda kontrol et; silmek için taşa dokun veya taş ekle.",
+      "uncertain": "{n} taşta tanıma emin değildi.",
+      "nothing": "Taş tanınamadı. Daha iyi ışıkta ve tam karşıdan tekrar dene.",
+      "errors": {
+        "notConfigured": "Kamera ile tanıma (henüz) açık değil.",
+        "rateLimited": "Çok fazla fotoğraf. Biraz sonra tekrar dene.",
+        "badImage": "Bu dosya bir fotoğraf değil.",
+        "tooLarge": "Fotoğraf çok büyük.",
+        "timeout": "Tanıma çok uzun sürdü. Tekrar dene.",
+        "failed": "Tanıma başarısız. Tekrar dene veya taşlarını kendin gir."
+      }
+    }
   },
   "invite": {
     "title": "Davet",

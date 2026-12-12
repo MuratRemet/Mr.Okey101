@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import type { BusinessSettings } from "@/server/db/schema";
+import { isVisionConfigured } from "@/server/vision";
 import { MAX_PLAYERS, MIN_PLAYERS, allowedModes, rulesForPlayers, scoreHand, scoreMatch, scoreSeries, teamIdsForSeats, type GameMode, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
 import { requirePermission, rulesForBusiness } from "@/server/business/service";
 import { cleanText } from "@/server/business/labels";
@@ -221,6 +222,8 @@ export async function getTableState(code: string, v: Viewer): Promise<TableState
       state.game = {
         ...(await buildGameState(db, game, parts, me.id)),
         confirmationRequired: !!t.business.settings?.scoreConfirmationRequired,
+        calculator: t.business.settings?.calculatorEnabled !== false,
+        camera: t.business.settings?.calculatorEnabled !== false && t.business.settings?.cameraEnabled !== false && isVisionConfigured(),
         scoreEntry: game.scoreEntry,
         hostName: host?.displayName ?? null,
         hostAway: !host || !host.lastSeenAt || Date.now() - host.lastSeenAt.getTime() > HOST_AWAY_MS,
@@ -235,7 +238,7 @@ async function buildGameState(
   game: typeof gameSessions.$inferSelect,
   parts: ParticipantRow[],
   meId: string,
-): Promise<Omit<NonNullable<TableState["game"]>, "confirmationRequired" | "scoreEntry" | "hostName" | "hostAway">> {
+): Promise<Omit<NonNullable<TableState["game"]>, "confirmationRequired" | "scoreEntry" | "hostName" | "hostAway" | "calculator" | "camera">> {
   const rules = game.rules as RuleSet101;
   const players = await db.select().from(gamePlayers).where(eq(gamePlayers.gameSessionId, game.id)).orderBy(asc(gamePlayers.seat));
   const hands = await db.select().from(gameHands).where(eq(gameHands.gameSessionId, game.id)).orderBy(asc(gameHands.matchNo), asc(gameHands.handNo));

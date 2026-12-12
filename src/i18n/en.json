@@ -148,7 +148,9 @@
         "ownerFixed": "An owner can't be changed here."
       }
     },
-    "statsLink": "Statistics"
+    "statsLink": "Statistics",
+    "calculatorEnabled": "Show the calculator during the game",
+    "cameraEnabled": "Allow camera tile recognition in the calculator"
   },
   "install": {
     "title": "Put OQTime on your phone",
@@ -505,7 +507,25 @@
     "skip": "Without okey",
     "fake": "False okey",
     "fakeHint": "Real okey: tap {tile} in the grid (★, use it anywhere). False okey (star/logo): tap the button, counts as {tile}.",
-    "newRound": "New round"
+    "newRound": "New round",
+    "camera": {
+      "button": "Photo of my tiles",
+      "busy": "Recognising tiles…",
+      "hint": "Photograph your rack straight from the front, in good light. Then check the tiles.",
+      "consent": "The photo is sent to an AI service (Claude by Anthropic) to recognise your tiles. OQTime does not store the photo. Only photograph your own tiles.",
+      "agree": "Agree, take photo",
+      "found": "{n} tiles recognised. Check them below; tap a tile to remove it or add one.",
+      "uncertain": "Recognition was unsure about {n} tile(s).",
+      "nothing": "No tiles recognised. Try again with more light, straight from the front.",
+      "errors": {
+        "notConfigured": "Camera recognition is not switched on (yet).",
+        "rateLimited": "Too many photos. Try again in a while.",
+        "badImage": "This file is not a photo.",
+        "tooLarge": "The photo is too large.",
+        "timeout": "Recognition took too long. Try again.",
+        "failed": "Recognition failed. Try again or tap in your tiles yourself."
+      }
+    }
   },
   "invite": {
     "title": "Invitation",

@@ -420,7 +420,7 @@ function LiveScoreboard({
           <h3 id="calc-h" className="text-xl font-extrabold">{c.title}</h3>
           <button className={secondary} onClick={() => setCalcOpen(false)}>{c.close}</button>
         </div>
-        <Calculator t={c} openingMinimum={game.rules.openingMinimum} pairsToOpen={game.rules.pairsToOpen} />
+        <Calculator t={c} openingMinimum={game.rules.openingMinimum} pairsToOpen={game.rules.pairsToOpen} camera={game.camera} />
       </section>
     );
   }
@@ -548,9 +548,11 @@ function LiveScoreboard({
             {t.enterHand}
           </button>
         )}
-        <button className={secondary} onClick={() => setCalcOpen(true)}>
-          🧮 {c.open}
-        </button>
+        {game.calculator && (
+          <button className={secondary} onClick={() => setCalcOpen(true)}>
+            🧮 {c.open}
+          </button>
+        )}
         <button
           className={secondary}
           disabled={busy}

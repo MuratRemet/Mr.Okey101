@@ -42,6 +42,6 @@
 - [ ] Bedrijven, locaties, tafels en QR-codes
 
 ## Na 0.11.0
-- [ ] Instelling per zaak: rekenhulp aan/uit (toernooien).
-- [ ] Camera-herkenning van stenen (Fase 5, AI Vision): trainingsfoto's verzamelen, toestemming/privacy, koppeling met rekenhulp.
+- [x] Instelling per zaak: rekenhulp en camera aan/uit (0.15.0).
+- [x] Camera-herkenning via algemene AI (0.15.0). Later: eigen model op openbare fotosets + eigen foto's (licenties checken).
 - [x] Rekenhulp: opengedraaide steen → okey en sahte okey (0.11.1).

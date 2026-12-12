@@ -150,6 +150,8 @@ export async function updateSettingsAction(lang: string, businessId: string, _pr
       takeoverResponseMinutes: str(fd, "takeoverResponseMinutes"),
       waitingSessionExpiryMinutes: str(fd, "waitingSessionExpiryMinutes"),
       scoreConfirmationRequired: fd.get("scoreConfirmationRequired") === "on",
+      calculatorEnabled: fd.get("calculatorEnabled") === "on",
+      cameraEnabled: fd.get("cameraEnabled") === "on",
       rules101: rules,
     });
     refresh();

@@ -57,6 +57,9 @@ export interface TableState {
     hostName: string | null;
     /** Host al een paar minuten niet gezien: een andere speler mag de hostrol overnemen. */
     hostAway: boolean;
+    /** Rekenhulp en camera tijdens het spel (instelling van de zaak; camera alleen als herkenning is ingesteld). */
+    calculator: boolean;
+    camera: boolean;
   };
   takeover: null | { status: "open" | "still_playing"; respondBy: string; mine: boolean; canClaim: boolean; requesterName: string };
   canRequestTakeover: boolean;

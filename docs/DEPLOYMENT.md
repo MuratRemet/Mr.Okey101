@@ -91,3 +91,10 @@ Eén codebase blijft zo de website én de Android-app. Een iPhone-app volgt deze
 
 Het 101 Arena-prototype is in 0.8.0 verwijderd (bewaard in de branch `archief-101-arena-prototype`).
 GitHub Pages heeft daardoor niets meer te tonen. Uitzetten: GitHub → repository Mr.Okey101 → **Settings** → **Pages** → bij *Source* kiezen voor **None**.
+
+## 1d. Camera-herkenning van stenen (optioneel)
+
+1. Maak een account op https://console.anthropic.com, zet er tegoed op en maak een API-sleutel (begint met `sk-ant-`).
+2. Zet in Hostinger bij de omgevingsvariabelen van de Node.js-app: `ANTHROPIC_API_KEY` = die sleutel. Optioneel: `ANTHROPIC_VISION_MODEL` (standaard `claude-sonnet-5-5`).
+3. Opnieuw deployen. `/api/health` toont daarna `"camera":"configured"` en in de rekenhulp verschijnt '📷 Foto van mijn stenen'.
+Deel de sleutel nooit in een chat of in de code. Stel in de Anthropic-console eventueel een maandlimiet in.

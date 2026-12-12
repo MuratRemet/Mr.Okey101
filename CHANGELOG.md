@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.15.0] – 2026-12-12
+
+### Toegevoegd
+- **Camera in de rekenhulp** ('📷 Foto van mijn stenen'): foto van je rek → de stenen (kleur, getal, sahte okey) worden herkend door een AI die afbeeldingen leest (Claude van Anthropic) en in de rekenhulp gezet. De echte okey wordt automatisch joker. Speler controleert en verbetert met een tik.
+- Werkt alleen als `ANTHROPIC_API_KEY` is ingesteld bij Hostinger; anders blijft de knop verborgen. `/api/health` toont `camera`.
+- Toestemming bij eerste gebruik; foto wordt verkleind, niet opgeslagen en niet gelogd. Max 20 foto's per uur per verbinding.
+- Instellingen per zaak: rekenhulp tonen tijdens het spel, en camera toestaan (bijv. uit bij toernooien).
+- Code: `src/server/vision/` (herkenning + strenge controle van het antwoord, met tests), `src/app/api/vision/tiles/route.ts`, `src/components/calc/CameraScan.tsx`.
+
 ## [0.14.0] – 2026-12-12
 
 ### Toegevoegd

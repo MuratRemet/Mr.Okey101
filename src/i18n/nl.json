@@ -148,7 +148,9 @@
         "ownerFixed": "Een eigenaar kun je hier niet wijzigen."
       }
     },
-    "statsLink": "Statistieken"
+    "statsLink": "Statistieken",
+    "calculatorEnabled": "Rekenhulp tonen tijdens het spel",
+    "cameraEnabled": "Camera-herkenning van stenen toestaan in de rekenhulp"
   },
   "install": {
     "title": "Zet OQTime op je telefoon",
@@ -505,7 +507,25 @@
     "skip": "Zonder okey",
     "fake": "Sahte okey",
     "fakeHint": "Echte okey: tik op {tile} in het raster (★, overal te gebruiken). Sahte okey (met ster/logo): tik op de knop, telt als {tile}.",
-    "newRound": "Nieuwe ronde"
+    "newRound": "Nieuwe ronde",
+    "camera": {
+      "button": "Foto van mijn stenen",
+      "busy": "Stenen herkennen…",
+      "hint": "Fotografeer je rek recht van voren, met goed licht. Controleer daarna de stenen.",
+      "consent": "De foto wordt naar een AI-dienst (Claude van Anthropic) gestuurd om je stenen te herkennen. OQTime bewaart de foto niet. Fotografeer alleen je eigen stenen.",
+      "agree": "Akkoord, foto maken",
+      "found": "{n} stenen herkend. Controleer ze hieronder; tik op een steen om hem weg te halen of voeg er een toe.",
+      "uncertain": "Bij {n} steen/stenen twijfelde de herkenning.",
+      "nothing": "Geen stenen herkend. Probeer opnieuw met meer licht en recht van voren.",
+      "errors": {
+        "notConfigured": "Camera-herkenning staat (nog) niet aan.",
+        "rateLimited": "Te veel foto's. Probeer het over een tijdje opnieuw.",
+        "badImage": "Dit bestand is geen foto.",
+        "tooLarge": "De foto is te groot.",
+        "timeout": "Herkennen duurde te lang. Probeer opnieuw.",
+        "failed": "Herkennen is mislukt. Probeer opnieuw of tik je stenen zelf in."
+      }
+    }
   },
   "invite": {
     "title": "Uitnodiging",

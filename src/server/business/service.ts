@@ -318,6 +318,8 @@ export const SETTING_DEFAULTS = {
   takeoverResponseMinutes: 10,
   waitingSessionExpiryMinutes: 15,
   scoreConfirmationRequired: false,
+  calculatorEnabled: true,
+  cameraEnabled: true,
 };
 
 export interface BusinessSettingsView {
@@ -326,6 +328,8 @@ export interface BusinessSettingsView {
   takeoverResponseMinutes: number;
   waitingSessionExpiryMinutes: number;
   scoreConfirmationRequired: boolean;
+  calculatorEnabled: boolean;
+  cameraEnabled: boolean;
   rules101: RuleSet101;
   canEdit: boolean;
 }
@@ -346,6 +350,8 @@ export async function getBusinessSettings(userId: string, businessId: string): P
     takeoverResponseMinutes: st.takeoverResponseMinutes,
     waitingSessionExpiryMinutes: st.waitingSessionExpiryMinutes,
     scoreConfirmationRequired: st.scoreConfirmationRequired,
+    calculatorEnabled: st.calculatorEnabled,
+    cameraEnabled: st.cameraEnabled,
     rules101: rulesForBusiness(b.settings),
     canEdit: can(role, "business.edit"),
   };
@@ -360,7 +366,7 @@ const clampInt = (v: unknown, min: number, max: number, fallback: number) => {
 export async function updateBusinessSettings(
   userId: string,
   businessId: string,
-  input: { name: string; takeoverInactivityMinutes: unknown; takeoverResponseMinutes: unknown; waitingSessionExpiryMinutes: unknown; scoreConfirmationRequired: boolean; rules101: unknown },
+  input: { name: string; takeoverInactivityMinutes: unknown; takeoverResponseMinutes: unknown; waitingSessionExpiryMinutes: unknown; scoreConfirmationRequired: boolean; calculatorEnabled?: boolean; cameraEnabled?: boolean; rules101: unknown },
 ) {
   await requirePermission(userId, businessId, "business.edit");
   const name = cleanText(input.name, 120);
@@ -373,6 +379,8 @@ export async function updateBusinessSettings(
     takeoverResponseMinutes: clampInt(input.takeoverResponseMinutes, 1, 120, SETTING_DEFAULTS.takeoverResponseMinutes),
     waitingSessionExpiryMinutes: clampInt(input.waitingSessionExpiryMinutes, 5, 240, SETTING_DEFAULTS.waitingSessionExpiryMinutes),
     scoreConfirmationRequired: input.scoreConfirmationRequired,
+    calculatorEnabled: input.calculatorEnabled ?? true,
+    cameraEnabled: input.cameraEnabled ?? true,
     rules101: rules.id === okey101TeamsArena.id ? undefined : rules,
   };
   await getDb().update(businesses).set({ name, settings }).where(eq(businesses.id, businessId));

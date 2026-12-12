@@ -106,6 +106,10 @@ export interface BusinessSettings {
   rules101?: RuleSet101;
   /** Moet een medespeler elke hand bevestigen voordat de volgende hand kan? Standaard nee. */
   scoreConfirmationRequired?: boolean;
+  /** Rekenhulp tijdens het spel tonen? Standaard ja (uitzetten bijv. bij toernooien). */
+  calculatorEnabled?: boolean;
+  /** Camera-herkenning in de rekenhulp toestaan? Standaard ja (werkt alleen als de beeldherkenning is ingesteld). */
+  cameraEnabled?: boolean;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;

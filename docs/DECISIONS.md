@@ -99,3 +99,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Berekend uit de bestaande tabellen; geen aparte statistiektabellen zolang de aantallen klein zijn (pilot).
 - Een sessie telt alleen mee als er een spel is gestart. Een vergeten sessie telt maximaal 12 uur speeltijd.
 - Privacy: de zaak ziet alleen de namen die spelers aan tafel gebruikten, geen e-mailadressen. Gasten zonder account hebben geen eigen geschiedenis (D-009).
+
+## D-016 – Camera-herkenning via een algemene AI (12-12-2026)
+
+- Murat koos de beste optie: eerst een algemene AI die afbeeldingen leest (Claude van Anthropic), omdat die meteen werkt en ook kleuren en de sahte okey ziet. Kosten: enkele centen per foto.
+- Alles achter één functie `recognizeTiles()`. Later kan een eigen model (getraind op openbare Okey-fotosets van Roboflow + eigen foto's) die vervangen zonder het scherm te veranderen. Licenties van fotosets eerst controleren.
+- Het antwoord van de AI wordt nooit blind vertrouwd: alleen geldige stenen (4 kleuren, 1–13, max 2 per steen, max 22). De speler controleert altijd zelf.
+- Privacy: toestemming vooraf, foto niet bewaard of gelogd. Zaken kunnen camera en rekenhulp uitzetten (eerlijk spel bij toernooien).

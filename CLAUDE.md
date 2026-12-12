@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-015). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-016). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -46,7 +46,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.14.0** (op `main`): spelgeschiedenis en statistieken (E6, D-015): `src/server/history/` (aggregate + service), pagina's `/[lang]/account/games`, `/[lang]/games/[id]`, `/[lang]/business/[id]/stats`.
+- **Versie 0.15.0** (op `main`): camera-herkenning in de rekenhulp (D-016): `src/server/vision/`, `/api/vision/tiles`, `components/calc/CameraScan.tsx`; env `ANTHROPIC_API_KEY`; zaakinstellingen `calculatorEnabled`/`cameraEnabled`.
+- **Versie 0.14.0**: spelgeschiedenis en statistieken (E6, D-015): `src/server/history/` (aggregate + service), pagina's `/[lang]/account/games`, `/[lang]/games/[id]`, `/[lang]/business/[id]/stats`.
 - **Versie 0.13.0**: team/medewerkers uitnodigen (C4, D-014): `src/server/business/team.ts`, `app/[lang]/business/team-actions.ts`, pagina's `/[lang]/business/[id]/team` en `/[lang]/invite/[token]`, tabel `business_invites`; `?next=` na inloggen.
 - **Versie 0.12.0**: spelregels 101 bevestigd (D-013): paren-uitgang ×2 voor iedereen, extra hand bij gelijkspel (`allowTieExtraHand`), hand niet meetellen (`allowVoidHand`, `HandInput.voided`).
 - **Versie 0.11.x**: alleen-host score-invoer (`game.scoreEntry`, `claimHost`) en rekenhulp (`game-engine/tiles.ts`, `src/components/calc/Calculator.tsx`, `/[lang]/calculator`); D-012. Camera = Fase 5.

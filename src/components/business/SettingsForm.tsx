@@ -56,6 +56,14 @@ export function SettingsForm({
           <input name="scoreConfirmationRequired" type="checkbox" defaultChecked={initial.scoreConfirmationRequired} className="h-6 w-6" />
           {t.confirmRequired}
         </label>
+        <label className="flex min-h-12 items-center gap-3 text-sm font-semibold">
+          <input name="calculatorEnabled" type="checkbox" defaultChecked={initial.calculatorEnabled} className="h-6 w-6" />
+          {t.calculatorEnabled}
+        </label>
+        <label className="flex min-h-12 items-center gap-3 text-sm font-semibold">
+          <input name="cameraEnabled" type="checkbox" defaultChecked={initial.cameraEnabled} className="h-6 w-6" />
+          {t.cameraEnabled}
+        </label>
       </fieldset>
 
       <input type="hidden" name="rules101" value={JSON.stringify(rules)} />

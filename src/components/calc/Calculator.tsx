@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { analyzeHand, COLORS, type Tile, type TileColor } from "@/server/game-engine/tiles";
+import { CameraScan, type ScannedTile } from "./CameraScan";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type T = Dictionary["calc"];
@@ -42,7 +43,7 @@ export const okeyFor = (indicator: Tile): Tile => ({ color: indicator.color, num
 
 type Saved = { tiles: Tile[]; jokers: number; fakes: number; indicator: Tile | null; noOkey: boolean };
 
-export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T; openingMinimum?: number; pairsToOpen?: number }) {
+export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5, camera }: { t: T; openingMinimum?: number; pairsToOpen?: number; camera?: boolean }) {
   const [tiles, setTiles] = useState<Tile[]>([]);
   const [jokers, setJokers] = useState(0); // echte okeys
   const [fakes, setFakes] = useState(0); // sahte okeys
@@ -113,6 +114,34 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T;
     if ((counts.get(keyOf(tile)) ?? 0) >= maxOf(tile)) return;
     setTiles([...tiles, tile]);
   };
+  /** Herkende stenen van de camera in de hand zetten (vervangt de huidige hand). */
+  const applyScan = (seen: ScannedTile[]) => {
+    const next: Tile[] = [];
+    const seenCount = new Map<string, number>();
+    let j = 0;
+    let f = 0;
+    for (const s of seen) {
+      if (next.length + j + f >= 22) break;
+      if ("fake" in s) {
+        if (okey) {
+          if (f < 2) f++;
+        } else if (j < 2) j++; // zonder opengedraaide steen telt een sahte okey als joker
+        continue;
+      }
+      const tile = { color: s.color, number: s.number };
+      if (same(okey, tile)) {
+        if (j < 2) j++;
+        continue;
+      }
+      const k = keyOf(tile);
+      if ((seenCount.get(k) ?? 0) >= maxOf(tile)) continue;
+      seenCount.set(k, (seenCount.get(k) ?? 0) + 1);
+      next.push(tile);
+    }
+    setTiles(next);
+    setJokers(j);
+    setFakes(f);
+  };
   const removeAt = (i: number) => setTiles(tiles.filter((_, j) => j !== i));
   const clearHand = () => {
     setTiles([]);
@@ -165,6 +194,8 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5 }: { t: T;
           </div>
         )}
       </section>
+
+      {!picking && <CameraScan t={t} enabled={camera} onTiles={applyScan} />}
 
       {!picking && result && (
         <section className="grid gap-3 sm:grid-cols-2" aria-live="polite">
