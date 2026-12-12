@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (!user) return denied();
   try {
     const body = (await req.json()) as Record<string, unknown>;
-    const r = await saveSample(user.id, { image: body.image, width: body.width, height: body.height, labels: body.labels });
+    const r = await saveSample(user.id, { image: body.image, width: body.width, height: body.height, labels: body.labels, replaces: body.replaces });
     return NextResponse.json(r);
   } catch (e) {
     if (e instanceof SampleInputError) return NextResponse.json({ error: e.message }, { status: 400 });

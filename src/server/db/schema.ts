@@ -376,7 +376,11 @@ export const visionSamples = mysqlTable(
   "vision_samples",
   {
     id: id(),
-    createdBy: ref("created_by").notNull().references(() => users.id),
+    /** Leeg bij een bijdrage van een speler zonder account. */
+    createdBy: ref("created_by").references(() => users.id),
+    /** approved = telt mee voor het leren; pending = door een speler gedeeld, wacht op controle door beheer. */
+    status: mysqlEnum("status", ["approved", "pending"]).notNull().default("approved"),
+    source: varchar("source", { length: 16 }).notNull().default("admin"),
     /** Verkleinde foto als JPEG in base64 (max ±1400 px). */
     image: longtext("image").notNull(),
     width: int("width").notNull(),

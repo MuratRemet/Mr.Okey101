@@ -68,3 +68,8 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 - Foto's gaan alleen via de server naar de AI-dienst; de API-sleutel staat alleen in de omgevingsvariabelen van Hostinger.
 - Foto's worden niet opgeslagen en niet gelogd (bij een fout alleen de HTTP-status). Max 4 MB, alleen JPEG/PNG/WebP, 20 per uur per IP.
 - Toestemming van de speler bij het eerste gebruik (wordt onthouden op het toestel).
+
+## Gedeelde camerabeelden (0.18.0)
+- Alleen na een bewuste tik van de speler, met uitleg ('fotografeer alleen je stenen, geen personen'). Niets wordt automatisch opgeslagen.
+- Gedeelde beelden komen in een wachtrij die alleen platformbeheer ziet; ze tellen pas mee na controle. Het openbare model bevat geen beelden.
+- Limiet: 10 per uur per IP, max 300 wachtende beelden, max ±2 MB per beeld.

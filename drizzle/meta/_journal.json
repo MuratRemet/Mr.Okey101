@@ -43,6 +43,13 @@
       "when": 1797098908581,
       "tag": "0005_vision_samples",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1797104349175,
+      "tag": "0006_vision_contrib",
+      "breakpoints": true
     }
   ]
 }

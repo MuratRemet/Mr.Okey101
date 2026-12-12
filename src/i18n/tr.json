@@ -505,7 +505,11 @@
       "export": "Hepsini indir",
       "tilesN": "{n} taş",
       "delete": "Sil",
-      "deleteConfirm": "Bu fotoğraf ve etiketleri silinsin mi?"
+      "deleteConfirm": "Bu fotoğraf ve etiketleri silinsin mi?",
+      "queue": "Kontrol edilecek ({n})",
+      "queueInfo": "Oyuncuların paylaştığı görüntüler. Tanınan taşlar zaten dolu: kontrol et, düzelt ve kaydet. Uygulama ancak o zaman öğrenir.",
+      "review": "Kontrol et",
+      "discard": "At"
     }
   },
   "calc": {
@@ -576,7 +580,12 @@
       "wanted": "Sana en çok yardım edecek taş:",
       "apply": "Hesap yardımcısına aktar",
       "note": "Her şey telefonunda olur; hiçbir şey kaydedilmez veya gönderilmez. Taşları kontrol et: tanıma yanılabilir.",
-      "noCamera": "Kamera açılamadı. Tarayıcıya kamera izni ver ve tekrar dene."
+      "noCamera": "Kamera açılamadı. Tarayıcıya kamera izni ver ve tekrar dene.",
+      "share": "Uygulamanın öğrenmesi için paylaş",
+      "sharing": "Paylaşılıyor…",
+      "shareInfo": "Tanıma tam doğru değil miydi? Bu görüntüyü OQTime ile paylaş. Kontrol ederiz ve uygulama ondan öğrenir. Sadece taşlarını çek, kişileri değil.",
+      "shareThanks": "Teşekkürler! Görüntü paylaşıldı ve kontrol edilecek.",
+      "shareFailed": "Paylaşılamadı."
     }
   },
   "invite": {

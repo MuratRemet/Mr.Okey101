@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0] – 2026-12-12
+
+### Toegevoegd
+- **Leren tijdens het spelen**: in de live camera (na 'Pauze') en na een foto kan een speler het beeld delen ('📤 Deel om de app te leren'). Het beeld en de herkende stenen gaan naar een wachtrij (`/api/vision/contribute`, max 10 per uur per verbinding, max 300 in de wachtrij).
+- **Camera leren → Te controleren**: beheer opent een gedeeld beeld met alle herkende stenen al ingevuld, verbetert waar nodig en slaat op; pas dan telt het mee (`vision_samples.status` pending → approved). Weggooien kan ook.
+- Migratie `0006_vision_contrib` (status, source; `created_by` mag leeg zijn bij spelers zonder account).
+
 ## [0.17.0] – 2026-12-12
 
 ### Toegevoegd

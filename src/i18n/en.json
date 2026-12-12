@@ -505,7 +505,11 @@
       "export": "Download all",
       "tilesN": "{n} tiles",
       "delete": "Delete",
-      "deleteConfirm": "Delete this photo and its labels?"
+      "deleteConfirm": "Delete this photo and its labels?",
+      "queue": "To check ({n})",
+      "queueInfo": "Images shared by players. The recognised tiles are already filled in: check, correct and save. Only then does the app learn from them.",
+      "review": "Check",
+      "discard": "Discard"
     }
   },
   "calc": {
@@ -576,7 +580,12 @@
       "wanted": "This tile would help you most:",
       "apply": "Use in the calculator",
       "note": "Everything happens on your phone; nothing is recorded or sent. Check the tiles: recognition can make mistakes.",
-      "noCamera": "The camera could not be opened. Allow camera access in your browser and try again."
+      "noCamera": "The camera could not be opened. Allow camera access in your browser and try again.",
+      "share": "Share to teach the app",
+      "sharing": "Sharing…",
+      "shareInfo": "Wasn't the recognition quite right? Share this image with OQTime. We check it and the app learns from it. Only photograph your tiles, not people.",
+      "shareThanks": "Thank you! The image was shared and will be checked.",
+      "shareFailed": "Sharing failed."
     }
   },
   "invite": {

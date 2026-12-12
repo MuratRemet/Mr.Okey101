@@ -5,6 +5,7 @@ import { analyzeHand, COLORS, type HandAnalysis, type Tile, type TileColor } fro
 import { recognizeLearned, type Example, type LearnedTile } from "@/lib/vision-local";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { ScannedTile } from "./CameraScan";
+import { shareForLearning, type SharedTile } from "./share";
 
 type T = Dictionary["calc"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
@@ -136,6 +137,7 @@ export function LiveCamera({
   const [error, setError] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [stable, setStable] = useState<string[]>([]);
+  const [shared, setShared] = useState<"" | "busy" | "ok" | "fail">("");
   const pausedRef = useRef(false);
   useEffect(() => {
     pausedRef.current = paused;
@@ -221,6 +223,28 @@ export function LiveCamera({
     };
   }, [examples, canonical, t.live.noCamera]);
 
+  /** Huidig (gepauzeerd) beeld + herkende stenen delen om te leren. */
+  const share = async () => {
+    const v = video.current;
+    if (!v?.videoWidth) return;
+    setShared("busy");
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(v, 0, 0);
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const tiles: SharedTile[] = tracksRef.current.flatMap((tr): SharedTile[] => {
+      const { key, sure } = verdict(tr);
+      if (!sure) return [];
+      if (key === "fake") return [{ box: tr.box, fake: true as const }];
+      const [color, num] = key.split("-");
+      return [{ box: tr.box, color: color as TileColor, number: Number(num) }];
+    });
+    const ok = await shareForLearning({ data: img.data, width: img.width, height: img.height }, tiles);
+    setShared(ok ? "ok" : "fail");
+  };
+
   const opts = useMemo(() => ({ openingMinimum, pairsToOpen }), [openingMinimum, pairsToOpen]);
   const hand = useMemo(() => toHand(stable, okey), [stable, okey]);
   const analysis = useMemo(() => {
@@ -241,12 +265,34 @@ export function LiveCamera({
         <div className="absolute left-0 right-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/70 to-transparent p-3 text-white">
           <span className="text-sm font-semibold">{fill(t.live.seen, { n: stable.length })}</span>
           <div className="flex gap-2">
-            <button type="button" className="min-h-11 rounded-xl bg-white/20 px-3 font-bold" onClick={() => setPaused(!paused)}>
+            <button
+              type="button"
+              className="min-h-11 rounded-xl bg-white/20 px-3 font-bold"
+              onClick={() => {
+                setPaused(!paused);
+                setShared("");
+              }}
+            >
               {paused ? `▶ ${t.live.resume}` : `⏸ ${t.live.pause}`}
             </button>
             <button type="button" className="min-h-11 rounded-xl bg-white/20 px-3 font-bold" onClick={onClose} aria-label={t.close}>✕</button>
           </div>
         </div>
+        {paused && (
+          <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/95 p-3 text-sm">
+            {shared === "ok" ? (
+              <p className="font-semibold text-green-800">{t.live.shareThanks}</p>
+            ) : (
+              <>
+                <p className="mb-2">{t.live.shareInfo}</p>
+                <button type="button" disabled={shared === "busy"} className="min-h-11 rounded-xl bg-purple px-4 font-bold text-white disabled:opacity-60" onClick={() => void share()}>
+                  📤 {shared === "busy" ? t.live.sharing : t.live.share}
+                </button>
+                {shared === "fail" && <span className="ml-2 text-red-700">{t.live.shareFailed}</span>}
+              </>
+            )}
+          </div>
+        )}
         {error && <p role="alert" className="absolute inset-x-4 top-20 rounded-2xl bg-red-50 p-4 font-semibold text-red-800">{error}</p>}
       </div>
 

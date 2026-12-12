@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { TileColor } from "@/server/game-engine/tiles";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { recognizeLearned, type Example } from "@/lib/vision-local";
+import { recognizeLearned, type Example, type LearnedTile, type RgbaImage } from "@/lib/vision-local";
+import { shareForLearning } from "./share";
 
 type T = Dictionary["calc"];
 export type ScannedTile = { color: TileColor; number: number } | { fake: true };
@@ -66,6 +67,8 @@ export function CameraScan({
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const [last, setLast] = useState<{ img: RgbaImage; found: LearnedTile[] } | null>(null);
+  const [shared, setShared] = useState<"" | "busy" | "ok" | "fail">("");
 
   useEffect(() => {
     try {
@@ -88,7 +91,12 @@ export function CameraScan({
     if (mode === "local") {
       try {
         await new Promise((r) => setTimeout(r, 30)); // scherm eerst bijwerken ("Stenen herkennen…")
-        const found = recognizeLearned(await pixels(file), examples, 70, undefined, model.canonical);
+        const img = await pixels(file);
+        const found = recognizeLearned(img, examples, 70, undefined, model.canonical);
+        // vakken zijn in pixels van het verkleinde beeld: terugrekenen naar de foto om te kunnen delen
+        const f = Math.max(img.width, img.height) > 1400 ? Math.max(img.width, img.height) / 1400 : 1;
+        setLast({ img, found: found.map((x) => ({ ...x, box: x.box.map((v) => v * f) as [number, number, number, number] })) });
+        setShared("");
         if (!found.length) setMsg({ ok: false, text: t.camera.nothing });
         else {
           onTiles(found.map((f) => ("fake" in f ? { fake: true as const } : { color: f.color, number: f.number })));
@@ -174,6 +182,30 @@ export function CameraScan({
           <p className="w-full text-xs text-muted sm:w-auto sm:flex-1">
             {t.camera.hint} {mode === "local" && t.camera.localNote}
           </p>
+        </div>
+      )}
+      {mode === "local" && last && (
+        <div className="mt-3 rounded-2xl bg-purple/10 p-3 text-sm">
+          {shared === "ok" ? (
+            <p className="font-semibold text-green-800">{t.live.shareThanks}</p>
+          ) : (
+            <>
+              <p className="mb-2">{t.live.shareInfo}</p>
+              <button
+                type="button"
+                disabled={shared === "busy"}
+                className="min-h-11 rounded-xl bg-purple px-4 font-bold text-white disabled:opacity-60"
+                onClick={async () => {
+                  setShared("busy");
+                  const ok = await shareForLearning(last.img, last.found.map((x) => ("fake" in x ? { box: x.box, fake: true as const } : { box: x.box, color: x.color, number: x.number })));
+                  setShared(ok ? "ok" : "fail");
+                }}
+              >
+                📤 {shared === "busy" ? t.live.sharing : t.live.share}
+              </button>
+              {shared === "fail" && <span className="ml-2 text-red-700">{t.live.shareFailed}</span>}
+            </>
+          )}
         </div>
       )}
       {msg && (

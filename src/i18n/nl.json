@@ -505,7 +505,11 @@
       "export": "Alles downloaden",
       "tilesN": "{n} stenen",
       "delete": "Wissen",
-      "deleteConfirm": "Deze foto en zijn labels wissen?"
+      "deleteConfirm": "Deze foto en zijn labels wissen?",
+      "queue": "Te controleren ({n})",
+      "queueInfo": "Beelden die spelers deelden. De herkende stenen staan al ingevuld: controleer en verbeter ze, en sla op. Pas dan leert de app ervan.",
+      "review": "Controleren",
+      "discard": "Weggooien"
     }
   },
   "calc": {
@@ -576,7 +580,12 @@
       "wanted": "Deze steen helpt je het meest:",
       "apply": "Overnemen in de rekenhulp",
       "note": "Alles gebeurt op je telefoon; er wordt niets opgenomen of verstuurd. Controleer de stenen: de herkenning kan zich vergissen.",
-      "noCamera": "De camera kan niet worden geopend. Geef de browser toestemming voor de camera en probeer opnieuw."
+      "noCamera": "De camera kan niet worden geopend. Geef de browser toestemming voor de camera en probeer opnieuw.",
+      "share": "Deel om de app te leren",
+      "sharing": "Delen…",
+      "shareInfo": "Klopte de herkenning niet helemaal? Deel dit beeld met OQTime. Wij controleren het en de app leert ervan. Fotografeer alleen je stenen, geen personen.",
+      "shareThanks": "Dank je! Het beeld is gedeeld en wordt gecontroleerd.",
+      "shareFailed": "Delen mislukt."
     }
   },
   "invite": {

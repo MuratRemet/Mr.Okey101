@@ -32,6 +32,8 @@ interface Item {
 interface SampleRow {
   id: string;
   createdAt: string;
+  status: "approved" | "pending";
+  source: string;
   tiles: number;
   fakes: number;
 }
@@ -68,6 +70,7 @@ export function VisionTrainer({ t }: { t: T }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [examples, setExamples] = useState<Example[]>([]);
   const [samples, setSamples] = useState<SampleRow[]>([]);
+  const [reviewing, setReviewing] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const cropRef = useRef<HTMLCanvasElement>(null);
 
@@ -95,7 +98,46 @@ export function VisionTrainer({ t }: { t: T }) {
     [examples, canon, tileExamples],
   );
 
+  /** Een gedeeld beeld van een speler openen: de herkende stenen staan al ingevuld als gok. */
+  const review = async (id: string) => {
+    setBusy("load");
+    setMsg(null);
+    try {
+      const s = (await fetch(`/api/vision/samples?id=${encodeURIComponent(id)}`, { cache: "no-store" }).then((r) => r.json())) as {
+        image: string;
+        labels: { box: [number, number, number, number]; kind: string; color?: TileColor; number?: number }[];
+      };
+      const url = `data:image/jpeg;base64,${s.image}`;
+      const imgEl = new Image();
+      imgEl.src = url;
+      await imgEl.decode();
+      const c = document.createElement("canvas");
+      c.width = imgEl.naturalWidth;
+      c.height = imgEl.naturalHeight;
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(imgEl, 0, 0);
+      const d = ctx.getImageData(0, 0, c.width, c.height);
+      const p = prepare({ data: d.data, width: d.width, height: d.height });
+      const fromLabels = s.labels.filter((l) => l.kind !== "none").map((l) => {
+        const it = makeItem(p, groupForBox(p, l.box), l.kind === "tile" ? (l.number ?? null) : null);
+        return l.kind === "tile" && l.color ? { ...it, guessColor: l.color } : it;
+      });
+      // getallen die de app vond maar die de speler-herkenning niet had
+      const extra = p.groups.filter((g) => !fromLabels.some((i) => i.group === g)).map((g) => makeItem(p, g));
+      setPhotoUrl(url);
+      setPrep(p);
+      setItems([...fromLabels, ...extra]);
+      setCur(0);
+      setReviewing(id);
+    } catch {
+      setMsg({ ok: false, text: t.loadFailed });
+    } finally {
+      setBusy("");
+    }
+  };
+
   const onFile = async (file: File) => {
+    setReviewing(null);
     setBusy("load");
     setMsg(null);
     try {
@@ -197,13 +239,14 @@ export function VisionTrainer({ t }: { t: T }) {
       const res = await fetch("/api/vision/samples", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ image: photoUrl, width: prep.w, height: prep.h, labels }),
+        body: JSON.stringify({ image: photoUrl, width: prep.w, height: prep.h, labels, replaces: reviewing }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setMsg({ ok: true, text: fill(t.saved, { n: labels.length }) });
       setPrep(null);
       setItems([]);
       setPhotoUrl("");
+      setReviewing(null);
       await refresh();
     } catch {
       setMsg({ ok: false, text: t.saveFailed });
@@ -236,7 +279,7 @@ export function VisionTrainer({ t }: { t: T }) {
           </span>
         ))}
       </div>
-      <p className="text-xs text-muted">{fill(t.stats, { photos: samples.length, tiles: examples.length })}</p>
+      <p className="text-xs text-muted">{fill(t.stats, { photos: samples.filter((s) => s.status === "approved").length, tiles: examples.length })}</p>
 
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && void onFile(e.target.files[0])} />
       {!prep && (
@@ -340,6 +383,28 @@ export function VisionTrainer({ t }: { t: T }) {
         </>
       )}
 
+      {!prep && samples.some((s) => s.status === "pending") && (
+        <section className="rounded-3xl bg-orange/10 p-4 ring-1 ring-orange/30">
+          <h3 className="mb-1 font-extrabold">{fill(t.queue, { n: samples.filter((s) => s.status === "pending").length })}</h3>
+          <p className="mb-2 text-sm text-muted">{t.queueInfo}</p>
+          <ul className="divide-y divide-black/5 text-sm">
+            {samples
+              .filter((s) => s.status === "pending")
+              .map((s) => (
+                <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                  <span>
+                    {new Date(s.createdAt).toLocaleString("nl", { dateStyle: "short", timeStyle: "short" })} · {fill(t.tilesN, { n: s.tiles })}
+                  </span>
+                  <span className="flex gap-2">
+                    <button type="button" disabled={!!busy} className="min-h-10 rounded-xl bg-purple px-3 font-bold text-white" onClick={() => void review(s.id)}>{t.review}</button>
+                    <button type="button" className="min-h-10 rounded-xl px-3 text-red-700 ring-1 ring-red-200" onClick={() => void remove(s.id)}>{t.discard}</button>
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      )}
+
       {samples.length > 0 && !prep && (
         <section className="rounded-3xl bg-white p-4 ring-1 ring-black/5">
           <div className="mb-2 flex items-center justify-between">
@@ -347,7 +412,7 @@ export function VisionTrainer({ t }: { t: T }) {
             <a href="/api/vision/samples/export" download className="text-sm font-bold text-purple underline">{t.export}</a>
           </div>
           <ul className="divide-y divide-black/5 text-sm">
-            {samples.map((s) => (
+            {samples.filter((s) => s.status === "approved").map((s) => (
               <li key={s.id} className="flex items-center justify-between py-2">
                 <span>
                   {new Date(s.createdAt).toLocaleString("nl", { dateStyle: "short", timeStyle: "short" })} · {fill(t.tilesN, { n: s.tiles })}

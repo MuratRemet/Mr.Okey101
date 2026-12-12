@@ -119,3 +119,7 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 
 - Murat wil dat de camera live meekijkt in plaats van een foto te maken. Dat kan alleen gratis met de herkenning op het toestel (D-017): een AI-dienst per beeld zou te duur en te traag zijn.
 - Elke ±0,3–1 s wordt een beeld (max 1100 px) herkend; stenen worden over beelden gevolgd en tellen pas na 3 gelijke waarnemingen. De beste indeling (analyzeHand) en de 'meest helpende steen' (alle 52 stenen doorgerekend) worden live getoond.
+
+## D-019 – Leren van gedeelde beelden, met controle (12-12-2026)
+
+- Murat wil dat het systeem blijft leren van echt gebruik. Spelers kunnen een beeld delen; Murat controleert het in de leer-tool voordat het meetelt. Zo komt er geen foute leerdata in en blijft het binnen de AVG (bewuste keuze, doelbinding, geen automatische opslag).

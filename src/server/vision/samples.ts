@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { desc, eq } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 import { getDb } from "@/server/db";
 import { visionSamples, type VisionLabel } from "@/server/db/schema";
 
@@ -40,7 +40,21 @@ function cleanLabels(raw: unknown, width: number, height: number): VisionLabel[]
   return out;
 }
 
-export async function saveSample(userId: string, input: { image: unknown; width: unknown; height: unknown; labels: unknown }) {
+const MAX_PENDING = 300;
+
+/** Bijdrage van een speler (live camera of foto): komt in de wachtrij; telt pas mee na controle door beheer. */
+export async function contributeSample(userId: string | null, input: { image: unknown; width: unknown; height: unknown; labels: unknown }) {
+  const [{ n }] = await getDb().select({ n: count() }).from(visionSamples).where(eq(visionSamples.status, "pending"));
+  if (n >= MAX_PENDING) throw new SampleInputError("queueFull");
+  return saveSample(userId, input, "pending", "player");
+}
+
+export async function saveSample(
+  userId: string | null,
+  input: { image: unknown; width: unknown; height: unknown; labels: unknown; replaces?: unknown },
+  status: "approved" | "pending" = "approved",
+  source = "admin",
+) {
   const image = typeof input.image === "string" ? input.image.replace(/^data:image\/jpeg;base64,/, "") : "";
   if (!image || image.length > MAX_IMAGE_CHARS || !/^[A-Za-z0-9+/=]+$/.test(image)) throw new SampleInputError("image");
   const width = Math.round(Number(input.width));
@@ -49,19 +63,25 @@ export async function saveSample(userId: string, input: { image: unknown; width:
   const labels = cleanLabels(input.labels, width, height);
   if (!labels.length) throw new SampleInputError("labels");
   const id = randomUUID();
-  await getDb().insert(visionSamples).values({ id, createdBy: userId, image, width, height, labels });
+  await getDb().insert(visionSamples).values({ id, createdBy: userId, image, width, height, labels, status, source });
+  // gecontroleerde bijdrage: de wachtende versie mag weg
+  if (status === "approved" && typeof input.replaces === "string" && input.replaces.length <= 36) {
+    await getDb().delete(visionSamples).where(and(eq(visionSamples.id, input.replaces), eq(visionSamples.status, "pending")));
+  }
   return { id, labels: labels.length };
 }
 
 export async function listSamples() {
   const rows = await getDb()
-    .select({ id: visionSamples.id, createdAt: visionSamples.createdAt, labels: visionSamples.labels, width: visionSamples.width, height: visionSamples.height })
+    .select({ id: visionSamples.id, createdAt: visionSamples.createdAt, labels: visionSamples.labels, width: visionSamples.width, height: visionSamples.height, status: visionSamples.status, source: visionSamples.source })
     .from(visionSamples)
     .orderBy(desc(visionSamples.createdAt))
     .limit(500);
   return rows.map((r) => ({
     id: r.id,
     createdAt: r.createdAt.toISOString(),
+    status: r.status,
+    source: r.source,
     tiles: r.labels.filter((l) => l.kind === "tile").length,
     fakes: r.labels.filter((l) => l.kind === "fake").length,
   }));
@@ -82,7 +102,7 @@ export async function exportSamples() {
 
 /** Openbaar model: alleen kenmerken, geen foto's. */
 export async function getModel() {
-  const rows = await getDb().select({ labels: visionSamples.labels }).from(visionSamples).orderBy(desc(visionSamples.createdAt)).limit(400);
+  const rows = await getDb().select({ labels: visionSamples.labels }).from(visionSamples).where(eq(visionSamples.status, "approved")).orderBy(desc(visionSamples.createdAt)).limit(400);
   // s = volgnummer van de foto: stenen op één foto liggen meestal dezelfde kant op (nodig voor de draairichting)
   const examples: { f: string; n: number; c: string; rgb?: [number, number, number]; s: number }[] = [];
   let fakes = 0;
