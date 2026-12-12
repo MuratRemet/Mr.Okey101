@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.33.0** (op `main`): realtime via SSE (D-030): `src/server/realtime/bus.ts` (`publishTable`/`publishBusiness`/`publish`), `/api/live`, `src/lib/use-live.ts`, `AutoRefresh channel`. Nieuwe acties die iets wijzigen: daarna een seintje publiceren.
+- **Versie 0.34.0** (op `main`): meldingen personeel (`StaffAlerts`, `/api/business/[id]/pulse`).
+- **Versie 0.33.0**: realtime via SSE (D-030): `src/server/realtime/bus.ts` (`publishTable`/`publishBusiness`/`publish`), `/api/live`, `src/lib/use-live.ts`, `AutoRefresh channel`. Nieuwe acties die iets wijzigen: daarna een seintje publiceren.
 - **Versie 0.32.0**: Duits (`src/i18n/de.json`, `de` in `src/i18n/config.ts`, Duitse mails). Nieuwe tekst altijd in alle vier de JSON-bestanden zetten.
 - **Versie 0.31.0**: bedrijfscijfers (D-029): `src/server/analytics/` (aggregate.ts, service.ts), sectie in `/[lang]/business/[id]/stats`, CSV `/api/business/[id]/analytics`; recht `analytics.view`.
 - **Versie 0.30.0**: openbare gids 'Zaak zoeken' (D-028): `src/server/venues/` (profile.ts, service.ts), pagina's `/[lang]/venues`, `/[lang]/v/[id]`, `/[lang]/business/[id]/profile`; profiel in `businesses.settings.profile`.

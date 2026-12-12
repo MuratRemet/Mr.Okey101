@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { ActionForm, ItemButton } from "@/components/business/ActionForm";
 import { AutoRefresh } from "@/components/business/AutoRefresh";
+import { StaffAlerts } from "@/components/business/StaffAlerts";
 import { MoveTable, ReservationSettingsForm } from "@/components/reservations/StaffTools";
 import { CopyLink } from "@/components/reservations/CopyLink";
 import { getCurrentUser } from "@/server/auth/session";
@@ -81,6 +82,7 @@ async function Day({ params, searchParams, dict }: { params: Promise<{ lang: str
   return (
     <div className="space-y-6">
       <AutoRefresh seconds={30} channel={`b:${id}`} />
+      <StaffAlerts businessId={id} t={dict.alerts} />
       <div>
         <Link href={`/${lang}/business/${id}`} className="text-sm font-semibold text-purple">← {b.name}</Link>
         <h2 className="text-2xl font-extrabold">{t.staffHeading.replace("{business}", b.name)}</h2>

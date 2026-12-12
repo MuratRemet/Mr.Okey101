@@ -1375,5 +1375,15 @@
     "issued": "Punten gegeven",
     "redeemed": "Ingewisseld",
     "gamesTitle": "Spelen aan tafel"
+  },
+  "alerts": {
+    "on": "Meldingen aan",
+    "off": "Meldingen uit",
+    "hint": "Geluid en melding bij een nieuwe bestelling, reserveringsaanvraag of tafelovername (op dit toestel).",
+    "order": "nieuwe bestelling",
+    "reservation": "reserveringsaanvraag",
+    "takeover": "tafelovername",
+    "title": "OQTime",
+    "test": "Test"
   }
 }

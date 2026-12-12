@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.34.0 – 12-12-2026
+
+Meldingen voor het personeel.
+
+- Op het dashboard, het bestelscherm en het reserveringsscherm: knop **🔕 Meldingen uit / 🔔 Meldingen aan** (per toestel onthouden).
+- Aan: bij een **nieuwe bestelling**, **reserveringsaanvraag** of **tafelovername** klinkt een 'ding-dong', verschijnt een melding van het systeem (als het tabblad op de achtergrond staat en toestemming is gegeven) en staat het aantal open meldingen vooraan in de tabtitel, bijv. '(2) OQTime'. Tellers als oranje labels naast de knop.
+- Werkt live (via 0.33.0); geen geluidsbestand nodig (Web Audio).
+- Nieuw: `src/server/business/pulse.ts`, `/api/business/[id]/pulse` (alleen medewerkers), `components/business/StaffAlerts.tsx`.
+- Getest: Playwright (aanzetten, speler bestelt aan tafel → binnen een seconde geluid, label '1 nieuwe bestelling' en '(1)' in de titel; blijft aan na herladen).
+
 ## 0.33.0 – 12-12-2026
 
 Realtime updates (D-030).

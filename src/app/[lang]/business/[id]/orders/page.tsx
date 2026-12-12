@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { ItemButton } from "@/components/business/ActionForm";
 import { AutoRefresh } from "@/components/business/AutoRefresh";
+import { StaffAlerts } from "@/components/business/StaffAlerts";
 import { getCurrentUser } from "@/server/auth/session";
 import { AccessDenied, getBusinessOverview } from "@/server/business/service";
 import { getBoard } from "@/server/orders/service";
@@ -52,6 +53,7 @@ async function BoardView({ params, dict }: { params: Promise<{ lang: string; id:
   return (
     <div className="space-y-6">
       <AutoRefresh seconds={5} channel={`b:${id}`} />
+      <StaffAlerts businessId={id} t={dict.alerts} />
       <div>
         <Link href={`/${lang}/business/${id}`} className="text-sm font-semibold text-purple">← {b.name}</Link>
         <h2 className="text-2xl font-extrabold">{t.boardHeading.replace("{business}", b.name)}</h2>

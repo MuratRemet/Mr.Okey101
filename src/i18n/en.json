@@ -1375,5 +1375,15 @@
     "issued": "Points given",
     "redeemed": "Redeemed",
     "gamesTitle": "Playing at tables"
+  },
+  "alerts": {
+    "on": "Alerts on",
+    "off": "Alerts off",
+    "hint": "Sound and notification for a new order, reservation request or table takeover (on this device).",
+    "order": "new order",
+    "reservation": "reservation request",
+    "takeover": "table takeover",
+    "title": "OQTime",
+    "test": "Test"
   }
 }

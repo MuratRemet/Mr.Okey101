@@ -6,6 +6,7 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { ActionForm, ItemButton, ReleaseForm } from "@/components/business/ActionForm";
 import { AutoRefresh } from "@/components/business/AutoRefresh";
+import { StaffAlerts } from "@/components/business/StaffAlerts";
 import { getLiveStatuses, type TableLiveStatus } from "@/server/table/service";
 import { getCurrentUser } from "@/server/auth/session";
 import { can } from "@/server/business/permissions";
@@ -61,6 +62,7 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
   return (
     <div className="space-y-6">
       <AutoRefresh channel={`b:${b.id}`} />
+      <StaffAlerts businessId={b.id} t={dict.alerts} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href={`/${lang}/business`} className="text-sm font-semibold text-purple">← {t.back}</Link>

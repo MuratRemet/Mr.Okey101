@@ -1375,5 +1375,15 @@
     "issued": "Vergebene Punkte",
     "redeemed": "Eingelöst",
     "gamesTitle": "Spielen am Tisch"
+  },
+  "alerts": {
+    "on": "Hinweise an",
+    "off": "Hinweise aus",
+    "hint": "Ton und Hinweis bei einer neuen Bestellung, Reservierungsanfrage oder Tischübernahme (auf diesem Gerät).",
+    "order": "neue Bestellung",
+    "reservation": "Reservierungsanfrage",
+    "takeover": "Tischübernahme",
+    "title": "OQTime",
+    "test": "Test"
   }
 }

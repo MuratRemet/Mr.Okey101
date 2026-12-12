@@ -1375,5 +1375,15 @@
     "issued": "Verilen puan",
     "redeemed": "Kullanılan",
     "gamesTitle": "Masada oyun"
+  },
+  "alerts": {
+    "on": "Bildirimler açık",
+    "off": "Bildirimler kapalı",
+    "hint": "Yeni sipariş, rezervasyon talebi veya masa devri olunca ses ve bildirim (bu cihazda).",
+    "order": "yeni sipariş",
+    "reservation": "rezervasyon talebi",
+    "takeover": "masa devri",
+    "title": "OQTime",
+    "test": "Test"
   }
 }
