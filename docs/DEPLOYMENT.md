@@ -10,7 +10,7 @@ OQTime is een Node.js-app (Next.js). Hostinger bouwt hem rechtstreeks vanuit Git
 
 1. **Websites → Website toevoegen → Node.js-app** (of "Node.js Web App").
 2. Kies **Importeren vanuit GitHub** en selecteer `MuratRemet/Mr.Okey101`.
-3. Branch: de branch met OQTime (eerst `oqtime-start`, later `main`).
+3. Branch: `main`.
 4. Instellingen:
    - Framework: **Next.js**
    - Node.js-versie: **22.x**
@@ -82,6 +82,8 @@ met Bubblewrap of PWABuilder. Daarvoor nodig:
 Eén codebase blijft zo de website én de Android-app. Een iPhone-app volgt dezelfde aanpak (PWA nu, App Store later).
 
 ## 3. GitHub Pages
+
+Het lege bestand `.nojekyll` zorgt dat GitHub Pages alle bestanden ongewijzigd toont, zonder ze om te zetten.
 
 Het 101 Arena-prototype (`index.html` in de hoofdmap) wordt mogelijk via GitHub Pages getoond.
 Dat bestand blijft daarom ongewijzigd in de hoofdmap staan.

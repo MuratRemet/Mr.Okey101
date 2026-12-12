@@ -50,8 +50,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
   Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
   service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
   `npm run build` en `npm run lint` slagen.
-- **Branch `main`**: alleen het 101 Arena-prototype. Nog niet samengevoegd; dat gebeurt pas na akkoord van Murat.
-- **Hostinger**: live op https://oqtime.muratremet.com sinds 12-12-2026 (Node.js-app, Next.js, Node 22.x, branch `oqtime-start`, automatisch deployen).
+- **Branch `main`**: hoofdversie sinds 12-12-2026 (samengevoegd met `oqtime-start` na akkoord van Murat). Werk voortaan op `main`. `index.html` (prototype) staat er ongewijzigd in; `.nojekyll` houdt GitHub Pages eenvoudig.
+- **Hostinger**: live op https://oqtime.muratremet.com sinds 12-12-2026 (Node.js-app, Next.js, Node 22.x, automatisch deployen; Murat zet de branch om van `oqtime-start` naar `main`).
   Hostinger blokkeert lokale netwerkverbindingen tijdens de build; daarom staat in `next.config.ts`
   `experimental.turbopackPluginRuntimeStrategy: "workerThreads"`. Niet verwijderen.
 - Let op: dit is Next.js 16. Middleware heet hier `proxy.ts`. Lees de docs in `node_modules/next/dist/docs/` voordat je Next-code schrijft.
@@ -66,7 +66,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Volgende stappen
 
-1. Controleren dat de app installeerbaar is op Android; met akkoord van Murat `oqtime-start` samenvoegen met `main`.
+1. Controleren dat Hostinger vanaf `main` deployt (`/api/health` toont de versie).
 2. Antwoorden van Murat op de open vragen in `docs/SPELREGELS_101.md` verwerken in `rulesets/okey101-teams-arena.ts` (+ tests).
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
 4. MVP-backlog volgen vanaf C1 (bedrijf registreren, locaties, tafels, QR-codes). B1 accounts is klaar. Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

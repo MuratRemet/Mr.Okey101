@@ -20,7 +20,8 @@
 - [ ] Wireframes van de 6 kernschermen
 - [x] Database (MySQL bij Hostinger + Drizzle) en het MVP-schema (0.4.0)
 - [ ] Murat: MySQL-database aanmaken in hPanel en `DATABASE_URL` instellen (zie `DEPLOYMENT.md` 1b)
-- [ ] Murat: akkoord om `oqtime-start` samen te voegen met `main`
+- [x] `oqtime-start` samengevoegd met `main` (12-12-2026)
+- [ ] Murat: bij Hostinger de branch omzetten naar `main`
 - [x] Accounts: registreren, inloggen, e-mail bevestigen, wachtwoord herstellen (0.5.0)
 - [ ] Murat: Gmail-app-wachtwoord maken en SMTP-variabelen instellen (zie `DEPLOYMENT.md` 1c)
 - [ ] Profiel bewerken (naam, taal, foto), account verwijderen en gegevens exporteren (AVG)
