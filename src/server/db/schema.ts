@@ -51,6 +51,9 @@ export const users = mysqlTable(
     totpEnabledAt: at("totp_enabled_at"),
     totpLastStep: int("totp_last_step"),
     totpRecovery: json("totp_recovery").$type<string[]>(),
+    /** Geblokkeerd door een platformbeheerder: kan niet inloggen, bestaande sessies vervallen. */
+    blockedAt: at("blocked_at"),
+    blockedReason: varchar("blocked_reason", { length: 200 }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
     deletedAt: at("deleted_at"),

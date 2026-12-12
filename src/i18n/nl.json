@@ -305,7 +305,8 @@
       "rateLimited": "Te veel pogingen. Wacht een kwartier en probeer het opnieuw.",
       "tokenInvalid": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
       "unavailable": "Accounts zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.",
-      "unknown": "Er ging iets mis. Probeer het opnieuw."
+      "unknown": "Er ging iets mis. Probeer het opnieuw.",
+      "blocked": "Dit account is geblokkeerd. Neem contact op met OQTime als je denkt dat dit een vergissing is."
     },
     "myBusinesses": "Mijn zaken",
     "adminLink": "Beheer (platform)",
@@ -520,6 +521,29 @@
       "queueInfo": "Beelden die spelers deelden. De herkende stenen staan al ingevuld: controleer en verbeter ze, en sla op. Pas dan leert de app ervan.",
       "review": "Controleren",
       "discard": "Weggooien"
+    },
+    "userAdmin": {
+      "title": "Gebruikers",
+      "search": "Zoeken",
+      "searchPlaceholder": "Naam of e-mailadres",
+      "results": "{n} resultaten voor ‘{q}’ (max. 50)",
+      "newest": "Nieuwste 50 gebruikers",
+      "blocked": "Geblokkeerd",
+      "admin": "Beheerder",
+      "joined": "Lid sinds",
+      "lastLogin": "laatst ingelogd",
+      "businesses": "Zaken",
+      "reasonLabel": "Reden",
+      "block": "Blokkeren",
+      "unblock": "Deblokkeren",
+      "reason": "Reden (komt in het logboek)",
+      "blockConfirm": "{name} blokkeren? Deze persoon wordt direct overal uitgelogd en kan niet meer inloggen.",
+      "cancel": "Annuleren",
+      "errors": {
+        "blockSelf": "Je kunt jezelf niet blokkeren.",
+        "blockAdmin": "Een beheerder kan niet geblokkeerd worden. Haal eerst het adres uit PLATFORM_ADMIN_EMAILS.",
+        "notFound": "Gebruiker niet gevonden."
+      }
     }
   },
   "calc": {

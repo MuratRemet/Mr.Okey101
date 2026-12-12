@@ -34,7 +34,8 @@
 - [x] Super Admin, eerste versie: cijfers, zaken schorsen/activeren, gebruikers, logboek (0.9.0)
 - [ ] Murat: `PLATFORM_ADMIN_EMAILS` instellen bij Hostinger
 - [x] Super Admin: tweestapsverificatie (0.23.0)
-- [ ] Super Admin: gebruikers blokkeren, zoeken, support
+- [x] Super Admin: gebruikers zoeken en blokkeren (0.24.0)
+- [ ] Super Admin: support (bijv. gebruiker helpen met e-mail bevestigen), account verwijderen op verzoek (AVG)
 - [ ] Murat (optioneel): GitHub Pages uitzetten (Settings → Pages → None), nu het prototype weg is
 - [ ] Andere speltypes: 101 individueel, klassiek Okey (regelsets nodig)
 - [x] Spelgeschiedenis en statistieken (E6, 0.14.0)

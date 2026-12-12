@@ -1,11 +1,12 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { and, count, desc, eq, gte, inArray, isNull } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNull, like, or, max } from "drizzle-orm";
+import { isPlatformAdmin } from "@/server/auth/admin";
 import { getDb, schema } from "@/server/db";
 import type { PublicUser } from "@/server/auth/service";
 
 // Super Admin: overzicht van het hele platform. Elke functie controleert zelf of de gebruiker beheerder is.
-const { users, businesses, businessMembers, venueTables, tableSessions, gameSessions, auditLogs } = schema;
+const { users, userSessions, businesses, businessMembers, venueTables, tableSessions, gameSessions, auditLogs } = schema;
 
 export class NotAdmin extends Error {
   constructor() {
@@ -48,7 +49,6 @@ export async function getAdminOverview(user: PublicUser | null) {
         .groupBy(venueTables.businessId)
     : [];
 
-  const userRows = await db.select().from(users).where(isNull(users.deletedAt)).orderBy(desc(users.createdAt)).limit(50);
   const logRows = await db
     .select({ log: auditLogs, businessName: businesses.name, actorEmail: users.email })
     .from(auditLogs)
@@ -67,13 +67,6 @@ export async function getAdminOverview(user: PublicUser | null) {
       createdAt: b.createdAt.toISOString(),
       owners: owners.filter((o) => o.businessId === b.id).map((o) => o.email),
       tables: Number(tableCounts.find((t) => t.businessId === b.id)?.n ?? 0),
-    })),
-    users: userRows.map((u) => ({
-      id: u.id,
-      email: u.email,
-      name: u.displayName,
-      verified: u.emailVerifiedAt !== null,
-      createdAt: u.createdAt.toISOString(),
     })),
     logs: logRows.map((r) => ({
       id: r.log.id,
@@ -100,3 +93,61 @@ export async function setBusinessStatus(user: PublicUser | null, businessId: str
     entityId: businessId,
   });
 }
+
+// ── Gebruikers zoeken en blokkeren ──────────────────────────────────────
+
+/** Zoeken op e-mail of naam (leeg = nieuwste 50). Toont status, 2FA, rol, zaken en laatste login. */
+export async function searchUsers(user: PublicUser | null, rawQuery: string) {
+  requireAdmin(user);
+  const db = getDb();
+  const q = rawQuery.trim().slice(0, 100).replace(/[%_\\]/g, "");
+  const where = q ? and(isNull(users.deletedAt), or(like(users.email, `%${q}%`), like(users.displayName, `%${q}%`))) : isNull(users.deletedAt);
+  const rows = await db.select().from(users).where(where).orderBy(desc(users.createdAt)).limit(50);
+  const ids = rows.map((u) => u.id);
+  const [memberships, lastLogins] = ids.length
+    ? await Promise.all([
+        db.select({ userId: businessMembers.userId, n: count() }).from(businessMembers).where(inArray(businessMembers.userId, ids)).groupBy(businessMembers.userId),
+        db.select({ userId: userSessions.userId, last: max(userSessions.createdAt) }).from(userSessions).where(inArray(userSessions.userId, ids)).groupBy(userSessions.userId),
+      ])
+    : [[], []];
+  return rows.map((u) => ({
+    id: u.id,
+    email: u.email,
+    name: u.displayName,
+    verified: u.emailVerifiedAt !== null,
+    admin: isPlatformAdmin({ email: u.email, emailVerified: u.emailVerifiedAt !== null, dbFlag: u.isPlatformAdmin }),
+    twofa: u.totpEnabledAt !== null,
+    blocked: u.blockedAt !== null,
+    blockedReason: u.blockedReason,
+    businesses: Number(memberships.find((m) => m.userId === u.id)?.n ?? 0),
+    lastLogin: lastLogins.find((l) => l.userId === u.id)?.last?.toISOString() ?? null,
+    createdAt: u.createdAt.toISOString(),
+  }));
+}
+
+export type BlockResult = "ok" | "notFound" | "self" | "admin";
+
+/** Blokkeren of deblokkeren. Een beheerder kan zichzelf en andere beheerders niet blokkeren. */
+export async function setUserBlocked(user: PublicUser | null, targetId: string, blocked: boolean, reason = ""): Promise<BlockResult> {
+  requireAdmin(user);
+  const db = getDb();
+  const [t] = await db.select().from(users).where(and(eq(users.id, targetId), isNull(users.deletedAt))).limit(1);
+  if (!t) return "notFound";
+  if (t.id === user.id) return "self";
+  if (blocked && isPlatformAdmin({ email: t.email, emailVerified: t.emailVerifiedAt !== null, dbFlag: t.isPlatformAdmin })) return "admin";
+  await db
+    .update(users)
+    .set(blocked ? { blockedAt: new Date(), blockedReason: reason.trim().slice(0, 200) || null } : { blockedAt: null, blockedReason: null })
+    .where(eq(users.id, t.id));
+  if (blocked) await db.delete(userSessions).where(eq(userSessions.userId, t.id)); // direct overal uitgelogd
+  await db.insert(auditLogs).values({
+    id: randomUUID(),
+    actorUserId: user.id,
+    action: blocked ? "admin.user.block" : "admin.user.unblock",
+    entityType: "user",
+    entityId: t.id,
+    reason: blocked ? reason.trim().slice(0, 200) || null : null,
+  });
+  return "ok";
+}
+

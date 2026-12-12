@@ -140,3 +140,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Verplicht voor platformbeheerders (anders blijft `/admin` dicht en wordt de beheerder naar de instelpagina gestuurd). Optioneel voor alle andere accounts, ook zaakeigenaren.
 - Met 2FA aan is een sessie pas ingelogd na de code. Herstelcodes voor als de telefoon kwijt is; noodknop `ADMIN_2FA=off` via Hostinger.
 
+## D-023 – Gebruikers blokkeren door platformbeheerder (12-12-2026)
+
+- Blokkeren in plaats van verwijderen: omkeerbaar, data blijft (bijv. spelgeschiedenis van medespelers). Verwijderen op verzoek (AVG) blijft een aparte taak.
+- Geblokkeerd = niet inloggen + alle sessies weg. De melding verschijnt pas na een juist wachtwoord, zodat niemand kan uitzoeken welke adressen geblokkeerd zijn.
+- Beheerders (via `PLATFORM_ADMIN_EMAILS` of de databasevlag) kunnen niet geblokkeerd worden; jezelf ook niet. Reden komt in `audit_logs`.
+

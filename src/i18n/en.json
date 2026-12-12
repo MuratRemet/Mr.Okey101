@@ -305,7 +305,8 @@
       "rateLimited": "Too many attempts. Wait 15 minutes and try again.",
       "tokenInvalid": "This link has expired or was already used. Request a new one.",
       "unavailable": "Accounts are temporarily unavailable. Please try again later.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "blocked": "This account has been blocked. Contact OQTime if you think this is a mistake."
     },
     "myBusinesses": "My venues",
     "adminLink": "Admin (platform)",
@@ -520,6 +521,29 @@
       "queueInfo": "Images shared by players. The recognised tiles are already filled in: check, correct and save. Only then does the app learn from them.",
       "review": "Check",
       "discard": "Discard"
+    },
+    "userAdmin": {
+      "title": "Users",
+      "search": "Search",
+      "searchPlaceholder": "Name or email",
+      "results": "{n} results for ‘{q}’ (max. 50)",
+      "newest": "Newest 50 users",
+      "blocked": "Blocked",
+      "admin": "Admin",
+      "joined": "Joined",
+      "lastLogin": "last login",
+      "businesses": "Businesses",
+      "reasonLabel": "Reason",
+      "block": "Block",
+      "unblock": "Unblock",
+      "reason": "Reason (goes into the log)",
+      "blockConfirm": "Block {name}? They are logged out everywhere immediately and can no longer log in.",
+      "cancel": "Cancel",
+      "errors": {
+        "blockSelf": "You can't block yourself.",
+        "blockAdmin": "An admin can't be blocked. Remove the address from PLATFORM_ADMIN_EMAILS first.",
+        "notFound": "User not found."
+      }
     }
   },
   "calc": {

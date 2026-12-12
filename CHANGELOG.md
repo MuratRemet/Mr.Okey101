@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.24.0 – 12-12-2026
+
+Gebruikersbeheer in Beheer (D-023).
+
+- Beheer → **Gebruikers**: zoeken op naam of e-mailadres (max. 50 resultaten), met per gebruiker: bevestigd, beheerder, 🔐 2FA, geblokkeerd, lid sinds, laatst ingelogd en aantal zaken.
+- **Blokkeren** (met reden voor het logboek) en **deblokkeren**. Een geblokkeerd account wordt direct overal uitgelogd en ziet bij inloggen 'Dit account is geblokkeerd'. Jezelf en andere beheerders kun je niet blokkeren.
+- Database: migratie `0009_user_block` (`users.blocked_at`, `users.blocked_reason`).
+- Getest: Playwright: zoeken, blokkeren met reden, gebruiker direct uitgelogd, inloggen geweigerd, deblokkeren, beheerder zonder knop, zoeken met `%` veilig; logboek `admin.user.block`/`unblock`.
+
 ## 0.23.0 – 12-12-2026
 
 Tweestapsverificatie (2FA) – laatste punt van de MVP-lijst (F3), D-022.

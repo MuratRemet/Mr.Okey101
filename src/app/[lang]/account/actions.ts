@@ -7,6 +7,7 @@ import { rateLimit } from "@/server/auth/rate-limit";
 import { normalizeEmail } from "@/server/auth/validation";
 import { clientIp, endSession, getCurrentUser, startSession } from "@/server/auth/session";
 import {
+  AccountBlocked,
   authenticate,
   registerUser,
   requestPasswordReset,
@@ -67,6 +68,7 @@ export async function loginAction(lang: string, _prev: AuthState, fd: FormData):
     await startSession(user.id);
     twofa = user.twofaEnabled;
   } catch (e) {
+    if (e instanceof AccountBlocked) return { status: "error", error: "blocked", values: { email } };
     console.error("[auth] login", e);
     return { status: "error", error: "unknown", values: { email } };
   }

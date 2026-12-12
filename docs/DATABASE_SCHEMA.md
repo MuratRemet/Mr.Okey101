@@ -7,7 +7,7 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 
 | Tabel | Wat erin staat |
 | --- | --- |
-| `users` | Spelersaccounts: e-mail, wachtwoord-hash, naam, taal, profielfoto, platformbeheerder ja/nee; tweestapsverificatie (`totp_secret`, `totp_enabled_at`, `totp_last_step`, `totp_recovery` = hashes van herstelcodes) |
+| `users` | Spelersaccounts: e-mail, wachtwoord-hash, naam, taal, profielfoto, platformbeheerder ja/nee; tweestapsverificatie (`totp_secret`, `totp_enabled_at`, `totp_last_step`, `totp_recovery` = hashes van herstelcodes); `blocked_at`/`blocked_reason` als een beheerder het account blokkeert |
 | `user_sessions` | Ingelogde sessies. Alleen een hash van het token wordt bewaard. `mfa_at`: moment van de 2FA-code in deze sessie |
 | `businesses` | Horecazaken: naam, land, valuta, taal, tijdzone, instellingen (bijv. reactietijd bij overname) |
 | `business_members` | Wie bij welke zaak hoort en met welke rol (eigenaar, manager, bediening, keuken, kassa, toernooi) |

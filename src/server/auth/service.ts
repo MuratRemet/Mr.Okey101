@@ -123,11 +123,15 @@ export async function registerUser(input: { email: string; password: string; nam
 }
 
 /** Controleert e-mail en wachtwoord. Duurt even lang voor bestaande en niet-bestaande adressen. */
+export class AccountBlocked extends Error {}
+
+/** Wachtwoord controleren. Een geblokkeerd account geeft (pas na een juist wachtwoord) AccountBlocked. */
 export async function authenticate(rawEmail: string, password: string): Promise<PublicUser | null> {
   const email = normalizeEmail(rawEmail);
   const [user] = await getDb().select().from(users).where(and(eq(users.email, email), isNull(users.deletedAt))).limit(1);
   const ok = await verifyPassword(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
   if (!user || !ok) return null;
+  if (user.blockedAt) throw new AccountBlocked();
   return toPublic(user);
 }
 
@@ -147,7 +151,7 @@ export async function getSessionRow(token: string) {
     .select({ user: users, sessionId: userSessions.id, mfaAt: userSessions.mfaAt })
     .from(userSessions)
     .innerJoin(users, eq(users.id, userSessions.userId))
-    .where(and(eq(userSessions.tokenHash, hashToken(token)), gt(userSessions.expiresAt, new Date()), isNull(users.deletedAt)))
+    .where(and(eq(userSessions.tokenHash, hashToken(token)), gt(userSessions.expiresAt, new Date()), isNull(users.deletedAt), isNull(users.blockedAt)))
     .limit(1);
   return row ?? null;
 }

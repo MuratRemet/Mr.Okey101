@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { getCurrentUser } from "@/server/auth/session";
-import { NotAdmin, setBusinessStatus } from "@/server/admin/service";
+import { NotAdmin, setBusinessStatus, setUserBlocked } from "@/server/admin/service";
 import type { FormState } from "@/app/[lang]/business/actions";
 import { sendTestMail, type MailErrorKind } from "@/server/mail";
 
@@ -20,6 +20,21 @@ export async function businessStatusAction(_prev: FormState, fd: FormData): Prom
   try {
     const status = fd.get("op") === "activate" ? "active" : "suspended";
     await setBusinessStatus(await getCurrentUser(), String(fd.get("id") ?? ""), status);
+    refresh();
+    return { status: "ok", message: "saved" };
+  } catch (e) {
+    if (e instanceof NotAdmin) return { status: "error", error: "accessDenied" };
+    console.error("[admin]", e);
+    return { status: "error", error: "unknown" };
+  }
+}
+
+/** Gebruiker blokkeren (met reden) of deblokkeren. */
+export async function userBlockAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  try {
+    const block = fd.get("op") === "block";
+    const r = await setUserBlocked(await getCurrentUser(), String(fd.get("id") ?? ""), block, String(fd.get("reason") ?? ""));
+    if (r !== "ok") return { status: "error", error: r === "self" ? "blockSelf" : r === "admin" ? "blockAdmin" : "notFound" };
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {

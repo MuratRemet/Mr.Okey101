@@ -305,7 +305,8 @@
       "rateLimited": "Çok fazla deneme. 15 dakika bekleyip tekrar dene.",
       "tokenInvalid": "Bu bağlantının süresi dolmuş veya kullanılmış. Yenisini iste.",
       "unavailable": "Hesaplar şu anda kullanılamıyor. Daha sonra tekrar dene.",
-      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+      "unknown": "Bir şeyler ters gitti. Tekrar dene.",
+      "blocked": "Bu hesap engellendi. Bunun bir hata olduğunu düşünüyorsan OQTime ile iletişime geç."
     },
     "myBusinesses": "İşletmelerim",
     "adminLink": "Yönetim (platform)",
@@ -520,6 +521,29 @@
       "queueInfo": "Oyuncuların paylaştığı görüntüler. Tanınan taşlar zaten dolu: kontrol et, düzelt ve kaydet. Uygulama ancak o zaman öğrenir.",
       "review": "Kontrol et",
       "discard": "At"
+    },
+    "userAdmin": {
+      "title": "Kullanıcılar",
+      "search": "Ara",
+      "searchPlaceholder": "Ad veya e-posta",
+      "results": "‘{q}’ için {n} sonuç (en fazla 50)",
+      "newest": "En yeni 50 kullanıcı",
+      "blocked": "Engellendi",
+      "admin": "Yönetici",
+      "joined": "Üyelik",
+      "lastLogin": "son giriş",
+      "businesses": "İşletmeler",
+      "reasonLabel": "Sebep",
+      "block": "Engelle",
+      "unblock": "Engeli kaldır",
+      "reason": "Sebep (kayda geçer)",
+      "blockConfirm": "{name} engellensin mi? Bu kişinin tüm oturumları hemen kapanır ve artık giriş yapamaz.",
+      "cancel": "Vazgeç",
+      "errors": {
+        "blockSelf": "Kendini engelleyemezsin.",
+        "blockAdmin": "Bir yönetici engellenemez. Önce adresi PLATFORM_ADMIN_EMAILS'ten çıkar.",
+        "notFound": "Kullanıcı bulunamadı."
+      }
     }
   },
   "calc": {
