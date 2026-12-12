@@ -55,4 +55,4 @@
 - [ ] Daarna: drempel voor 'te onzeker' (maxDistance) afstellen met de gelabelde foto's.
 
 - [ ] Vrij scorebord: spelers/geschiedenis synchroniseren met het account (nu alleen op het toestel + back-upbestand).
-- [ ] Vrij scorebord: export als PNG en Excel.
+- [x] Vrij scorebord: export als PNG en Excel (0.26.0). Later ook voor het 101-scorebord en spellen aan tafel.

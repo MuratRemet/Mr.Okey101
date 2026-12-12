@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { tryEvaluate } from "@/lib/calc-expr";
 import { result, teamOf, type FreeGameRecord } from "@/lib/free-stats";
+import { exportGame } from "./export";
 import { FreePlayers, FreeHistory, loadPlayers, savePlayers, loadHistory, saveHistory, type SavedPlayer } from "./FreeExtras";
 
 // Vrij scorebord (MP2 §7–9, §18): 2, 3 of 4 spelers of 2 teams van 2, vrije puntentelling per ronde,
@@ -247,7 +248,9 @@ function FreeGame({ t, resume, onResumed }: { t: T; resume: FreeGameRecord | nul
       </div>
       <div className="flex flex-wrap gap-2 print:hidden">
         <button type="button" onClick={() => void share()} className={`${btn} ring-1 ring-black/10`}>📤 {t.share}</button>
-        <button type="button" onClick={download} className={`${btn} ring-1 ring-black/10`}>⬇ CSV / Excel</button>
+        <button type="button" onClick={() => void exportGame(game, t, "png", true)} className={`${btn} ring-1 ring-black/10`}>🖼 {t.image}</button>
+        <button type="button" onClick={() => void exportGame(game, t, "xlsx", false)} className={`${btn} ring-1 ring-black/10`}>📊 Excel</button>
+        <button type="button" onClick={download} className={`${btn} ring-1 ring-black/10`}>⬇ CSV</button>
         <button type="button" onClick={() => window.print()} className={`${btn} ring-1 ring-black/10`}>🖨 {t.print}</button>
         <button
           type="button"

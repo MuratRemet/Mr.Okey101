@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.26.0 – 12-12-2026
+
+Export als afbeelding en Excel (MP2 §16).
+
+- Vrij scorebord en Geschiedenis: knoppen **🖼 Afbeelding** (PNG, op de telefoon direct delen via WhatsApp e.d.; anders downloaden) en **📊 Excel** (echt .xlsx-bestand). CSV, delen als tekst en printen blijven.
+- Afbeelding: titel met datum, alle rondes, totalen, teamtotalen, winnaar (kolommen van de winnaar gemarkeerd), min-scores in rood.
+- Excel: getallen als echte getallen (rekenen in Excel kan), koppen en totalen vet.
+- Nieuw: `src/lib/score-export.ts` (+ test), `src/components/scoreboard/export.ts`, `sheetOf` in `free-stats.ts`. Nieuw pakket `fflate` (MIT, klein, voor het zip-formaat van .xlsx).
+- Getest: Vitest; Playwright (spel in paren → Excel geopend met openpyxl en LibreOffice, PNG bekeken, export vanuit geschiedenis).
+
 ## 0.25.0 – 12-12-2026
 
 Privacy (AVG): gegevens downloaden en account verwijderen (D-024).

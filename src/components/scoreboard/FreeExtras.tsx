@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { headToHead, perPeriod, playerStats, result, type FreeGameRecord } from "@/lib/free-stats";
+import { exportGame } from "./export";
 
 // Spelers, geschiedenis, statistieken en back-up voor het vrije scorebord (MP2 §13–16). Alles op dit toestel.
 
@@ -270,6 +271,8 @@ export function FreeHistory({ t, onResume }: { t: T; onResume: (g: FreeGameRecor
                   </table>
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => void exportGame(g, t, "png", true)} className="min-h-11 rounded-xl px-4 font-bold ring-1 ring-black/10">🖼 {t.image}</button>
+                  <button type="button" onClick={() => void exportGame(g, t, "xlsx", false)} className="min-h-11 rounded-xl px-4 font-bold ring-1 ring-black/10">📊 Excel</button>
                   <button type="button" onClick={() => window.confirm(t.resumeConfirm) && onResume(g)} className="min-h-11 rounded-xl bg-orange px-4 font-bold text-navy">▶ {t.resume}</button>
                   <button
                     type="button"

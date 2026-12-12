@@ -100,3 +100,22 @@ export function perPeriod(history: FreeGameRecord[], period: "week" | "month" | 
   }
   return [...out.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
+
+/** Scoreblad voor export (Excel/PNG). Labels komen uit de vertaling. */
+export function sheetOf(
+  g: Pick<FreeGameRecord, "mode" | "players" | "teams" | "rounds" | "lowestWins">,
+  l: { title: string; round: string; total: string; winner: string; draw: string },
+) {
+  const r = result(g);
+  const sides = g.mode === "pairs" ? g.teams : g.players.map((p) => p.name);
+  const footer: (string | number | null)[][] = [[l.total, ...r.perPlayer]];
+  if (g.mode === "pairs") g.teams.forEach((n, i) => footer.push([n, r.perTeam[i]]));
+  const any = g.rounds.some((x) => x.some((v) => v !== null));
+  if (any) footer.push([`🏆 ${l.winner}`, r.draw ? l.draw : r.winners.map((i) => sides[i]).join(" & ")]);
+  return {
+    sheet: { title: l.title, header: [l.round, ...g.players.map((p) => p.name)], rows: g.rounds.map((x, i) => [i + 1, ...x]), footer },
+    // kolommen van de winnaar(s) markeren in de afbeelding
+    highlight: any && !r.draw ? g.players.map((_, i) => i).filter((i) => r.won(i)) : [],
+  };
+}
+

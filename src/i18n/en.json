@@ -871,7 +871,10 @@
     "resume": "Continue playing",
     "resumeConfirm": "Open this game again to continue? The current game will be replaced.",
     "deleteGame": "Delete",
-    "deleteGameConfirm": "Delete this game from the history?"
+    "deleteGameConfirm": "Delete this game from the history?",
+    "image": "Image",
+    "exportTitle": "Scoreboard",
+    "winner": "Winner"
   },
   "rules": {
     "title": "Rules",

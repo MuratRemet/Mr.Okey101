@@ -871,7 +871,10 @@
     "resume": "Verder spelen",
     "resumeConfirm": "Dit spel weer openen om verder te spelen? Het huidige lopende spel wordt vervangen.",
     "deleteGame": "Verwijderen",
-    "deleteGameConfirm": "Dit spel uit de geschiedenis verwijderen?"
+    "deleteGameConfirm": "Dit spel uit de geschiedenis verwijderen?",
+    "image": "Afbeelding",
+    "exportTitle": "Scorebord",
+    "winner": "Winnaar"
   },
   "rules": {
     "title": "Spelregels",

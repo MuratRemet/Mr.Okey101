@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.25.0** (op `main`): AVG – gegevens downloaden (`/api/account/export`) en account verwijderen (`/[lang]/account/delete`, anonimiseren; D-024): `src/server/auth/account-data.ts`.
+- **Versie 0.26.0** (op `main`): export als PNG en .xlsx bij het vrije scorebord (`src/lib/score-export.ts`, pakket `fflate`).
+- **Versie 0.25.0**: AVG – gegevens downloaden (`/api/account/export`) en account verwijderen (`/[lang]/account/delete`, anonimiseren; D-024): `src/server/auth/account-data.ts`.
 - **Versie 0.24.0**: gebruikers zoeken/blokkeren in Beheer (D-023): `searchUsers`/`setUserBlocked` in `src/server/admin/service.ts`, `userBlockAction`, `components/admin/BlockUser.tsx`; `users.blocked_at`.
 - **Versie 0.23.0**: tweestapsverificatie (D-022): `src/server/auth/totp.ts`, `twofa.ts`, pagina `/[lang]/account/2fa`; verplicht voor beheerders (`PublicUser.adminNeeds2fa`); env `TOTP_KEY` (aanbevolen), noodknop `ADMIN_2FA=off`.
 - **Versie 0.22.0**: spelers, geschiedenis, statistieken en back-up bij het vrije scorebord (`src/lib/free-stats.ts`, `components/scoreboard/FreeExtras.tsx`; alles in localStorage).

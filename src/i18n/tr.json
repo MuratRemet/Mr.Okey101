@@ -871,7 +871,10 @@
     "resume": "Devam et",
     "resumeConfirm": "Bu oyun devam etmek için açılsın mı? Mevcut oyun değiştirilir.",
     "deleteGame": "Sil",
-    "deleteGameConfirm": "Bu oyun geçmişten silinsin mi?"
+    "deleteGameConfirm": "Bu oyun geçmişten silinsin mi?",
+    "image": "Resim",
+    "exportTitle": "Skor tablosu",
+    "winner": "Kazanan"
   },
   "rules": {
     "title": "Kurallar",
