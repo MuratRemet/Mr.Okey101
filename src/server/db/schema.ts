@@ -66,6 +66,21 @@ export const userSessions = mysqlTable(
   (t) => [uniqueIndex("user_sessions_token_uq").on(t.tokenHash), index("user_sessions_user_idx").on(t.userId)],
 );
 
+/** Eenmalige links per e-mail: e-mailadres bevestigen of wachtwoord herstellen. Alleen de hash wordt bewaard. */
+export const authTokens = mysqlTable(
+  "auth_tokens",
+  {
+    id: id(),
+    userId: ref("user_id").notNull().references(() => users.id),
+    purpose: mysqlEnum("purpose", ["verify_email", "reset_password"]).notNull(),
+    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+    expiresAt: at("expires_at").notNull(),
+    usedAt: at("used_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("auth_tokens_hash_uq").on(t.tokenHash), index("auth_tokens_user_idx").on(t.userId, t.purpose)],
+);
+
 // ── Horeca ─────────────────────────────────────────────────────────────
 
 export const businesses = mysqlTable("businesses", {

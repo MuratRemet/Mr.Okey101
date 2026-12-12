@@ -21,5 +21,9 @@
 - [x] Database (MySQL bij Hostinger + Drizzle) en het MVP-schema (0.4.0)
 - [ ] Murat: MySQL-database aanmaken in hPanel en `DATABASE_URL` instellen (zie `DEPLOYMENT.md` 1b)
 - [ ] Murat: akkoord om `oqtime-start` samen te voegen met `main`
+- [x] Accounts: registreren, inloggen, e-mail bevestigen, wachtwoord herstellen (0.5.0)
+- [ ] Murat: Gmail-app-wachtwoord maken en SMTP-variabelen instellen (zie `DEPLOYMENT.md` 1c)
+- [ ] Profiel bewerken (naam, taal, foto), account verwijderen en gegevens exporteren (AVG)
+- [ ] Vóór lancering: maildienst met eigen domein in plaats van Gmail
 - [ ] Inloggen en registreren
 - [ ] Bedrijven, locaties, tafels en QR-codes

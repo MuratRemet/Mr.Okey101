@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0 · 2026-12-12
+
+- **Accounts** (backlog B1), in NL/TR/EN:
+  - Registreren (`/nl/account/register`), inloggen, uitloggen, en het scherm "Mijn account".
+  - E-mailadres bevestigen via een link (24 uur geldig, één keer bruikbaar; bevestigen pas na een tik op de knop).
+  - Wachtwoord vergeten en herstellen (link 1 uur geldig; daarna vervallen alle oude sessies).
+  - Beveiliging: wachtwoorden met scrypt, alleen hashes van tokens in de database, httpOnly-sessiecookie, beperking van het aantal pogingen, hetzelfde antwoord voor bestaande en onbekende adressen bij "wachtwoord vergeten", en een logboek van alle accountacties.
+- E-mail versturen via SMTP (Gmail voorlopig); `/api/health` toont of mail is ingesteld.
+- Nieuwe tabel `auth_tokens` (migratie `0001`). Databasetijden zijn nu altijd UTC.
+- Knop **Account** rechtsboven op de startpagina.
+- Getest: 139 automatische tests, plus 9 scenario's in een echte browser met database en testmailbox.
+
 ## 0.4.1 · 2026-12-12
 
 - Databasemigraties lopen nu bij het starten van de server zelf (`src/instrumentation.ts`), want Hostinger start de app met `next start` en niet met `npm start`. Daardoor werden de tabellen eerst niet aangemaakt (`/api/health` gaf `"migrations":0`).

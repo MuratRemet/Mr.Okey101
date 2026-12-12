@@ -17,6 +17,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <img src="/icons/icon-192.png" alt="" width={36} height={36} className="rounded-lg ring-1 ring-white/25" />
             <span className="text-lg font-extrabold tracking-tight">OQTime</span>
           </div>
+          <div className="flex items-center gap-2">
+          <Link href={`/${lang}/account`} className="rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10">
+            {dict.auth.account}
+          </Link>
           <nav aria-label={dict.nav.language} className="flex gap-1 text-sm">
             {locales.map((l) => (
               <Link
@@ -33,6 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </Link>
             ))}
           </nav>
+          </div>
         </div>
       </header>
 

@@ -13,7 +13,12 @@ export function isDatabaseConfigured(): boolean {
 function getPool(): mysql.Pool {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is niet ingesteld.");
-  globalForDb.oqtimePool ??= mysql.createPool({ uri: url, connectionLimit: 5, timezone: "Z" });
+  if (!globalForDb.oqtimePool) {
+    const pool = mysql.createPool({ uri: url, connectionLimit: 5, timezone: "Z" });
+    // Alle tijden in UTC, ook die de database zelf invult (CURRENT_TIMESTAMP). Weergave in lokale tijd gebeurt in de app.
+    pool.pool.on("connection", (conn) => conn.query("SET time_zone = '+00:00'"));
+    globalForDb.oqtimePool = pool;
+  }
   return globalForDb.oqtimePool;
 }
 

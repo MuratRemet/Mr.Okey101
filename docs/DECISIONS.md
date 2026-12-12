@@ -42,6 +42,13 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Alternatieven:** Supabase (PostgreSQL met ingebouwde live updates), Neon met Ably.
 - **Gevolgen:** live updates voor het scorebord moeten we zelf regelen. Eerste versie: de app vraagt elke paar seconden de stand op (polling); later eventueel een realtime-dienst. Overstappen naar PostgreSQL blijft mogelijk, omdat Drizzle beide ondersteunt; het schema moet dan wel worden omgezet.
 
+## D-008 · Eigen accountsysteem met scrypt en Gmail als afzender (voorlopig)
+
+- **Wat:** registreren, inloggen, e-mail bevestigen en wachtwoord herstellen zijn zelf gebouwd. Wachtwoorden worden gehasht met scrypt (ingebouwd in Node.js). De sessie staat in een httpOnly-cookie; in de database staat alleen een hash van het token. Mail gaat voorlopig via Gmail (muratremet@gmail.com) met een app-wachtwoord.
+- **Waarom:** er is geen extra dienst nodig, de klantgegevens blijven in de eigen database (AVG), en er zijn geen native programma's die op Hostinger kunnen vastlopen (zoals argon2 of Prisma).
+- **Alternatieven:** Auth.js of Better Auth, een externe inlogdienst (Clerk, Supabase Auth), argon2 in plaats van scrypt, een maildienst (Resend, Postmark) in plaats van Gmail.
+- **Gevolgen:** de beperking van inlogpogingen zit in het geheugen van het serverproces. Bij meerdere servers moet die naar de database. Gmail heeft een daglimiet: vóór de lancering overstappen naar een maildienst met een eigen domein.
+
 ## D-007 · Drizzle ORM in plaats van Prisma (voorlopig)
 
 - **Wat:** de koppeling met de database gaat via Drizzle ORM met de `mysql2`-driver.

@@ -1,0 +1,24 @@
+# Beveiliging
+
+Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe module.
+
+## Accounts (0.5.0)
+
+| Onderwerp | Maatregel |
+| --- | --- |
+| Wachtwoorden | scrypt met een eigen salt per gebruiker (`src/server/auth/crypto.ts`); minimaal 10 tekens; bekende zwakke wachtwoorden geweigerd |
+| Sessies | Willekeurig token van 256 bits in een httpOnly-, Secure-, SameSite=Lax-cookie; in de database alleen de SHA-256-hash; 30 dagen geldig |
+| Links in e-mails | Eenmalig, hash in de database, verificatie 24 uur, herstel 1 uur geldig; het basisadres komt uit `APP_URL`, niet uit het verzoek |
+| Raden en spam | Beperking per IP-adres en per e-mailadres (`src/server/auth/rate-limit.ts`) |
+| E-mailadressen raden | "Wachtwoord vergeten" geeft altijd hetzelfde antwoord; inloggen duurt even lang voor onbekende adressen |
+| Na wachtwoordherstel | Alle sessies van die gebruiker vervallen |
+| Logboek | `audit_logs`: registreren, inloggen, bevestigen, herstel aanvragen en uitvoeren |
+| Controle op de server | Elke Server Action controleert zelf de invoer en de rechten |
+| Geheimen | Alleen in omgevingsvariabelen bij Hostinger, nooit in GitHub (`.env*` staat in `.gitignore`) |
+
+## Bekende beperkingen
+
+- Bij registratie meldt de site dat een e-mailadres al bestaat. Dat verraadt dat er een account is; de beperking van het aantal pogingen remt misbruik af.
+- De beperking van pogingen zit in het geheugen van het serverproces en begint opnieuw na een herstart.
+- Nog geen tweestapsverificatie voor beheerders (gepland bij Super Admin).
+- Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.

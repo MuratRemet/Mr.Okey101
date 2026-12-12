@@ -19,7 +19,8 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-007). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-008). |
+| `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
 | `CHANGELOG.md` | Wijzigingen per versie. |
@@ -45,7 +46,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Branch `oqtime-start`**: versie 0.4.1. Database: MySQL bij Hostinger via Drizzle (`src/server/db/`, migraties in `drizzle/`, automatisch bij serverstart via `src/instrumentation.ts` (Hostinger start met `next start`), controle via `/api/health`; zie `docs/DATABASE_SCHEMA.md`, D-006/D-007). **Niet Prisma**: de schema-engine-download werkt hier niet. Versie 0.3.0: Scorebord-demo op `/[lang]/score` (`src/components/scoreboard/`, opslag in localStorage, regels aanpasbaar in de app). Versie 0.2.0: Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
+- **Branch `oqtime-start`**: versie 0.5.0. Accounts (B1): `src/server/auth/` (scrypt, sessiecookie `oqtime_session`, tokens, rate limit), mail in `src/server/mail/` (SMTP, Gmail muratremet@gmail.com), schermen in `src/app/[lang]/account/`. Let op bij Cache Components: lees eerst `cookies()` vóór andere checks, anders wordt een pagina vooraf vastgelegd. Versie 0.4.1: Database: MySQL bij Hostinger via Drizzle (`src/server/db/`, migraties in `drizzle/`, automatisch bij serverstart via `src/instrumentation.ts` (Hostinger start met `next start`), controle via `/api/health`; zie `docs/DATABASE_SCHEMA.md`, D-006/D-007). **Niet Prisma**: de schema-engine-download werkt hier niet. Versie 0.3.0: Scorebord-demo op `/[lang]/score` (`src/components/scoreboard/`, opslag in localStorage, regels aanpasbaar in de app). Versie 0.2.0: Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
   Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
   service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
   `npm run build` en `npm run lint` slagen.
@@ -68,4 +69,4 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 1. Controleren dat de app installeerbaar is op Android; met akkoord van Murat `oqtime-start` samenvoegen met `main`.
 2. Antwoorden van Murat op de open vragen in `docs/SPELREGELS_101.md` verwerken in `rulesets/okey101-teams-arena.ts` (+ tests).
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
-4. MVP-backlog volgen vanaf B1 (accounts: registreren, inloggen, e-mailverificatie; A4 database is klaar). Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.
+4. MVP-backlog volgen vanaf C1 (bedrijf registreren, locaties, tafels, QR-codes). B1 accounts is klaar. Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

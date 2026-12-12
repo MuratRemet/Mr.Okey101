@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { sql } from "drizzle-orm";
 import { getDb, isDatabaseConfigured } from "@/server/db";
+import { isMailConfigured } from "@/server/mail";
 
 // Controlepunt voor Murat en Hostinger: /api/health laat zien of de site en de database werken.
 // Geeft bewust geen foutdetails of gegevens prijs.
@@ -23,7 +24,7 @@ export async function GET() {
     }
   }
   return Response.json(
-    { ok: database !== "error", app: "oqtime", version: process.env.OQTIME_VERSION ?? null, database, migrations },
+    { ok: database !== "error", app: "oqtime", version: process.env.OQTIME_VERSION ?? null, database, migrations, mail: isMailConfigured() ? "configured" : "not_configured" },
     { status: database === "error" ? 503 : 200, headers: { "Cache-Control": "no-store" } },
   );
 }

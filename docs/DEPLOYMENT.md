@@ -45,6 +45,28 @@ OQTime is een Node.js-app (Next.js). Hostinger bouwt hem rechtstreeks vanuit Git
    - `"error"`: gebruikersnaam, wachtwoord, host of databasenaam klopt niet. De site blijft wel gewoon werken.
    - `"migrations":0`: de tabellen zijn niet aangemaakt. Kijk in de runtime-logs van Hostinger naar regels met `[migrate]`.
 
+## 1c. E-mail (Gmail) voor bevestigings- en herstelmails
+
+OQTime verstuurt mail via het Gmail-account **muratremet@gmail.com**. Gmail staat dat alleen toe met een **app-wachtwoord**.
+
+1. Ga naar https://myaccount.google.com/security en zet **Verificatie in 2 stappen** aan (als dat nog niet zo is).
+2. Ga naar https://myaccount.google.com/apppasswords, maak een app-wachtwoord met de naam "OQTime" en kopieer de 16 letters (zonder spaties).
+3. Voeg bij de Node.js-app in hPanel deze omgevingsvariabelen toe (elke regel apart: sleutel en waarde):
+
+   | Sleutel | Waarde |
+   | --- | --- |
+   | `SMTP_HOST` | `smtp.gmail.com` |
+   | `SMTP_PORT` | `465` |
+   | `SMTP_USER` | `muratremet@gmail.com` |
+   | `SMTP_PASS` | het app-wachtwoord (16 letters, zonder spaties) |
+   | `MAIL_FROM` | `OQTime <muratremet@gmail.com>` |
+   | `APP_URL` | `https://oqtime.muratremet.com` |
+
+4. Implementeer opnieuw. `/api/health` toont dan `"mail":"configured"`.
+5. Test: maak een account aan op `/nl/account/register` en kijk of de bevestigingsmail aankomt (ook bij spam).
+
+Let op: Gmail is prima voor de pilot, maar heeft een daglimiet en mails komen sneller in spam. Voor de echte lancering is een eigen afzender (bijv. noreply@oqtime.com via een maildienst) beter.
+
 ## 2. Android-app
 
 **Stap A, nu al mogelijk:** OQTime is een PWA. Op Android installeer je hem vanuit Chrome (menu ⋮ → App installeren).
