@@ -70,6 +70,9 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
           <Link href={`/${lang}/business/${b.id}/settings`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
             ⚙ {t.settings}
           </Link>
+          <Link href={`/${lang}/business/${b.id}/stats`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+            📊 {t.statsLink}
+          </Link>
           {can(b.role, "members.manage") && (
             <Link href={`/${lang}/business/${b.id}/team`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
               👥 {t.team.link}

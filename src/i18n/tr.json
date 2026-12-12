@@ -147,7 +147,8 @@
         "tooManyInvites": "Çok fazla davet. Daha sonra tekrar dene.",
         "ownerFixed": "Sahip burada değiştirilemez."
       }
-    }
+    },
+    "statsLink": "İstatistikler"
   },
   "install": {
     "title": "OQTime'ı telefonuna ekle",
@@ -296,7 +297,8 @@
       "unknown": "Bir şeyler ters gitti. Tekrar dene."
     },
     "myBusinesses": "İşletmelerim",
-    "adminLink": "Yönetim (platform)"
+    "adminLink": "Yönetim (platform)",
+    "myGamesLink": "Oyunlarım"
   },
   "table": {
     "title": "Masa {label}",
@@ -524,5 +526,65 @@
       "unavailable": "Geçici olarak kullanılamıyor.",
       "unknown": "Bir şeyler ters gitti. Tekrar dene."
     }
+  },
+  "history": {
+    "myGames": "Oyunlarım",
+    "myLead": "Hesabınla oynadığın tüm oyunlar.",
+    "gameTitle": "Oyun",
+    "statsTitle": "İstatistikler",
+    "statsHeading": "{business} istatistikleri",
+    "none": "Henüz oyun yok.",
+    "table": "Masa {label}",
+    "hands": "{n} el",
+    "team": "Takım {team}",
+    "won": "Kazandı",
+    "lost": "Kaybetti",
+    "draw": "Berabere",
+    "active": "Devam ediyor",
+    "noScores": "Skor yok",
+    "winner": "Kazanan: {name}",
+    "match": "Maç {n}",
+    "guestNote": "Misafir olarak (hesapsız) oyunların sana bağlanmaz.",
+    "period": "Dönem",
+    "lastDays": "{n} gün",
+    "weekdays": [
+      "Pzt",
+      "Sal",
+      "Çar",
+      "Per",
+      "Cum",
+      "Cmt",
+      "Paz"
+    ],
+    "stats": {
+      "games": "Oynanan",
+      "won": "Kazanılan",
+      "lost": "Kaybedilen",
+      "draws": "Berabere",
+      "winRate": "Kazanma",
+      "finishes": "Kendin bitirdin",
+      "okeyFinishes": "Okey ile bitiş",
+      "hands": "El"
+    },
+    "biz": {
+      "sessions": "Masa oturumları",
+      "games": "Oyunlar",
+      "hands": "Eller",
+      "avgTime": "Ort. oyun süresi",
+      "totalTime": "Oyun süresi",
+      "finished": "Tamamlanan",
+      "accounts": "Hesaplı oyuncular",
+      "guests": "Misafir yerleri",
+      "empty": "Bu dönemde henüz oynanmadı.",
+      "busy": "Yoğunluk",
+      "byWeekday": "Güne göre oturumlar",
+      "byHour": "Saate göre oturumlar",
+      "perTable": "Masaya göre",
+      "tableCol": "Masa",
+      "recent": "Son oyunlar",
+      "privacy": "Sadece bu işletmenin çalışanları için. Oyuncuların masada verdiği isimler görünür, e-posta adresleri görünmez.",
+      "hourUnit": "sa"
+    },
+    "noWinner": "Kazanan yok"
   }
 }

@@ -36,7 +36,7 @@
 - [ ] Super Admin: tweestapsverificatie, gebruikers blokkeren, zoeken, support
 - [ ] Murat (optioneel): GitHub Pages uitzetten (Settings → Pages → None), nu het prototype weg is
 - [ ] Andere speltypes: 101 individueel, klassiek Okey (regelsets nodig)
-- [ ] Spelgeschiedenis en statistieken voor spelers met een account (E6)
+- [x] Spelgeschiedenis en statistieken (E6, 0.14.0)
 - [ ] Uitleg per hand vertalen (nu altijd Nederlands)
 - [ ] Inloggen en registreren
 - [ ] Bedrijven, locaties, tafels en QR-codes

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.0] – 2026-12-12
+
+### Toegevoegd
+- **Mijn spellen** (`/[lang]/account/games`, link op de accountpagina): alle spellen die je met je account speelde, met gespeeld/gewonnen/verloren/gelijk, winstpercentage, zelf uitgegaan en uit met okey.
+- **Spel terugkijken** (`/[lang]/games/[id]`): eindstand en alle handen met uitleg per speler. Alleen voor wie meespeelde (met account) of medewerkers van de zaak.
+- **Statistieken van de zaak** (`/[lang]/business/[id]/stats`, knop '📊 Statistieken'): tafelsessies, spellen, handen, speeltijd, spelers met account en gastplaatsen, drukte per dag en per uur (tijdzone van de zaak), overzicht per tafel en de laatste spellen. Periode 7/30/90/365 dagen.
+- Rekenwerk in `src/server/history/aggregate.ts` (met tests); gegevens in `src/server/history/service.ts`. Geen nieuwe tabellen.
+
 ## [0.13.0] – 2026-12-12
 
 ### Toegevoegd

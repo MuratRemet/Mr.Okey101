@@ -93,3 +93,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Uitnodigen via een e-maillink (256-bit token, alleen de hash in de database, 7 dagen geldig, één keer bruikbaar).
 - Accepteren kan alleen met een account met hetzelfde e-mailadres. Omdat de link naar dat adres ging, telt accepteren als e-mailbevestiging.
 - Toe te kennen rollen: Manager en Bediening. Eigenaren worden niet via het teamscherm gewijzigd of verwijderd (een zaak heeft altijd een eigenaar). Keuken/Kassa/Toernooi volgen als die functies er zijn.
+
+## D-015 – Spelgeschiedenis en statistieken (12-12-2026)
+
+- Berekend uit de bestaande tabellen; geen aparte statistiektabellen zolang de aantallen klein zijn (pilot).
+- Een sessie telt alleen mee als er een spel is gestart. Een vergeten sessie telt maximaal 12 uur speeltijd.
+- Privacy: de zaak ziet alleen de namen die spelers aan tafel gebruikten, geen e-mailadressen. Gasten zonder account hebben geen eigen geschiedenis (D-009).

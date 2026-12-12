@@ -147,7 +147,8 @@
         "tooManyInvites": "Too many invitations. Try again later.",
         "ownerFixed": "An owner can't be changed here."
       }
-    }
+    },
+    "statsLink": "Statistics"
   },
   "install": {
     "title": "Put OQTime on your phone",
@@ -296,7 +297,8 @@
       "unknown": "Something went wrong. Please try again."
     },
     "myBusinesses": "My venues",
-    "adminLink": "Admin (platform)"
+    "adminLink": "Admin (platform)",
+    "myGamesLink": "My games"
   },
   "table": {
     "title": "Table {label}",
@@ -524,5 +526,65 @@
       "unavailable": "Temporarily unavailable.",
       "unknown": "Something went wrong. Please try again."
     }
+  },
+  "history": {
+    "myGames": "My games",
+    "myLead": "All games you played with your account.",
+    "gameTitle": "Game",
+    "statsTitle": "Statistics",
+    "statsHeading": "Statistics for {business}",
+    "none": "No games yet.",
+    "table": "Table {label}",
+    "hands": "{n} hands",
+    "team": "Team {team}",
+    "won": "Won",
+    "lost": "Lost",
+    "draw": "Draw",
+    "active": "In progress",
+    "noScores": "No scores",
+    "winner": "Winner: {name}",
+    "match": "Match {n}",
+    "guestNote": "As a guest (without an account) your games are not linked to you.",
+    "period": "Period",
+    "lastDays": "{n} days",
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "stats": {
+      "games": "Played",
+      "won": "Won",
+      "lost": "Lost",
+      "draws": "Draws",
+      "winRate": "Win rate",
+      "finishes": "Went out yourself",
+      "okeyFinishes": "Out with okey",
+      "hands": "Hands"
+    },
+    "biz": {
+      "sessions": "Table sessions",
+      "games": "Games",
+      "hands": "Hands",
+      "avgTime": "Avg. play time",
+      "totalTime": "Play time",
+      "finished": "Finished",
+      "accounts": "Players with account",
+      "guests": "Guest seats",
+      "empty": "No games played in this period yet.",
+      "busy": "Busy times",
+      "byWeekday": "Sessions per day",
+      "byHour": "Sessions per hour",
+      "perTable": "Per table",
+      "tableCol": "Table",
+      "recent": "Latest games",
+      "privacy": "Only for staff of this business. You see the names players gave at the table, no email addresses.",
+      "hourUnit": "h"
+    },
+    "noWinner": "No winner"
   }
 }

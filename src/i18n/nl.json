@@ -147,7 +147,8 @@
         "tooManyInvites": "Te veel uitnodigingen. Probeer het later opnieuw.",
         "ownerFixed": "Een eigenaar kun je hier niet wijzigen."
       }
-    }
+    },
+    "statsLink": "Statistieken"
   },
   "install": {
     "title": "Zet OQTime op je telefoon",
@@ -296,7 +297,8 @@
       "unknown": "Er ging iets mis. Probeer het opnieuw."
     },
     "myBusinesses": "Mijn zaken",
-    "adminLink": "Beheer (platform)"
+    "adminLink": "Beheer (platform)",
+    "myGamesLink": "Mijn spellen"
   },
   "table": {
     "title": "Tafel {label}",
@@ -524,5 +526,65 @@
       "unavailable": "Tijdelijk niet beschikbaar.",
       "unknown": "Er ging iets mis. Probeer het opnieuw."
     }
+  },
+  "history": {
+    "myGames": "Mijn spellen",
+    "myLead": "Alle potjes die je met je account hebt gespeeld.",
+    "gameTitle": "Spel",
+    "statsTitle": "Statistieken",
+    "statsHeading": "Statistieken van {business}",
+    "none": "Nog geen spellen.",
+    "table": "Tafel {label}",
+    "hands": "{n} handen",
+    "team": "Team {team}",
+    "won": "Gewonnen",
+    "lost": "Verloren",
+    "draw": "Gelijkspel",
+    "active": "Bezig",
+    "noScores": "Geen scores",
+    "winner": "Winnaar: {name}",
+    "match": "Wedstrijd {n}",
+    "guestNote": "Als gast (zonder account) worden je spellen niet aan jou gekoppeld.",
+    "period": "Periode",
+    "lastDays": "{n} dagen",
+    "weekdays": [
+      "ma",
+      "di",
+      "wo",
+      "do",
+      "vr",
+      "za",
+      "zo"
+    ],
+    "stats": {
+      "games": "Gespeeld",
+      "won": "Gewonnen",
+      "lost": "Verloren",
+      "draws": "Gelijk",
+      "winRate": "Winst",
+      "finishes": "Zelf uitgegaan",
+      "okeyFinishes": "Uit met okey",
+      "hands": "Handen"
+    },
+    "biz": {
+      "sessions": "Tafelsessies",
+      "games": "Spellen",
+      "hands": "Handen",
+      "avgTime": "Gem. speeltijd",
+      "totalTime": "Speeltijd",
+      "finished": "Uitgespeeld",
+      "accounts": "Spelers met account",
+      "guests": "Gastplaatsen",
+      "empty": "In deze periode is er nog niet gespeeld.",
+      "busy": "Drukte",
+      "byWeekday": "Sessies per dag",
+      "byHour": "Sessies per uur",
+      "perTable": "Per tafel",
+      "tableCol": "Tafel",
+      "recent": "Laatste spellen",
+      "privacy": "Alleen voor medewerkers van deze zaak. Je ziet de namen zoals spelers ze aan tafel opgaven, geen e-mailadressen.",
+      "hourUnit": "u"
+    },
+    "noWinner": "Geen winnaar"
   }
 }
