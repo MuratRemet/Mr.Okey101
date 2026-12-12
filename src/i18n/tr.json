@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "OQTime – Okey. Anytime. Anywhere.",
+    "description": "Gerçek masada Okey ve 101 Okey oyna. OQTime skorları tutar, masanı yönetir; yakında sipariş ve ödeme de gelecek."
+  },
+  "nav": {
+    "language": "Dil"
+  },
+  "badge": "Geliştirme aşamasında",
+  "hero": {
+    "title": "Okey. Anytime. Anywhere.",
+    "lead": "Gerçek masada, gerçek taşlarla Okey ve 101 Okey oyna. Gerisini OQTime halleder: masaya bağlan, skorları tut, yakında sipariş ver ve hesabı öde.",
+    "primary": "Masayı tara",
+    "primaryNote": "Yakında",
+    "secondary": "101 Arena prototipini gör"
+  },
+  "steps": {
+    "title": "Nasıl çalışır",
+    "items": [
+      {
+        "title": "QR kodu tara",
+        "text": "Her masanın kendi kodu var. İlk oyuncu ev sahibi olur ve diğerlerini kabul eder."
+      },
+      {
+        "title": "Masada oyna",
+        "text": "Okey veya 101 Okey, tekli ya da eşli seç. Sonra telefonunu bırakabilirsin."
+      },
+      {
+        "title": "Tek dokunuşla skor",
+        "text": "Her elin puanını gir. Bağlantı kopsa bile herkes aynı skor tablosunu görür."
+      }
+    ]
+  },
+  "business": {
+    "title": "Kahvehaneler, çay evleri ve dernekler için",
+    "text": "Tüm masalarını, QR kodlarını ve aktif oyunları tek panelden yönet. Sipariş, hesap, rezervasyon ve turnuvalar sonraki sürümlerde gelecek."
+  },
+  "install": {
+    "title": "OQTime'ı telefonuna ekle",
+    "android": "Android (Chrome): menü ⋮ → Uygulamayı yükle.",
+    "ios": "iPhone (Safari): Paylaş → Ana Ekrana Ekle."
+  },
+  "footer": "© OQTime. Marka ve isim geçicidir."
+}

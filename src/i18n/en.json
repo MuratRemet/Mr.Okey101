@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "OQTime – Okey. Anytime. Anywhere.",
+    "description": "Play Okey and 101 Okey at a real table. OQTime keeps score, manages your table and will soon handle ordering and payment too."
+  },
+  "nav": {
+    "language": "Language"
+  },
+  "badge": "In development",
+  "hero": {
+    "title": "Okey. Anytime. Anywhere.",
+    "lead": "Play Okey and 101 Okey at a real table with real tiles. OQTime handles the rest: connect to the table, keep score, and soon order and pay.",
+    "primary": "Scan a table",
+    "primaryNote": "Coming soon",
+    "secondary": "View the 101 Arena prototype"
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Scan the QR code",
+        "text": "Every table has its own code. The first player becomes host and lets the others in."
+      },
+      {
+        "title": "Play for real",
+        "text": "Choose Okey or 101 Okey, solo or 2 vs 2. Then put your phone away."
+      },
+      {
+        "title": "Scores in one tap",
+        "text": "Enter the points per round. Everyone sees the same scoreboard, even after a lost connection."
+      }
+    ]
+  },
+  "business": {
+    "title": "For cafés, tea houses and clubs",
+    "text": "Manage all your tables, QR codes and active games from one dashboard. Ordering, bills, reservations and tournaments follow in later versions."
+  },
+  "install": {
+    "title": "Put OQTime on your phone",
+    "android": "Android (Chrome): menu ⋮ → Install app.",
+    "ios": "iPhone (Safari): Share → Add to Home Screen."
+  },
+  "footer": "© OQTime. Branding and name are provisional."
+}

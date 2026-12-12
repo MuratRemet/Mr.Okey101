@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "OQTime – Okey. Anytime. Anywhere.",
+    "description": "Speel Okey en 101 Okey aan een echte tafel. OQTime houdt de scores bij, regelt je tafel en straks ook bestellen en afrekenen."
+  },
+  "nav": {
+    "language": "Taal"
+  },
+  "badge": "In ontwikkeling",
+  "hero": {
+    "title": "Okey. Anytime. Anywhere.",
+    "lead": "Speel Okey en 101 Okey aan een echte tafel met echte stenen. OQTime regelt de rest: tafel verbinden, scores bijhouden en straks ook bestellen en afrekenen.",
+    "primary": "Tafel scannen",
+    "primaryNote": "Binnenkort beschikbaar",
+    "secondary": "Bekijk het 101 Arena-prototype"
+  },
+  "steps": {
+    "title": "Zo werkt het",
+    "items": [
+      {
+        "title": "Scan de QR-code",
+        "text": "Elke tafel heeft een eigen code. De eerste speler wordt host en laat de anderen toe."
+      },
+      {
+        "title": "Speel gewoon fysiek",
+        "text": "Kies Okey of 101 Okey, individueel of 2 tegen 2. Daarna kan je telefoon weg."
+      },
+      {
+        "title": "Scores in één tik",
+        "text": "Voer per ronde de punten in. Iedereen ziet hetzelfde scorebord, ook na verbindingsverlies."
+      }
+    ]
+  },
+  "business": {
+    "title": "Voor cafés, theehuizen en verenigingen",
+    "text": "Beheer al je tafels, QR-codes en actieve spellen vanuit één dashboard. Bestellen, rekeningen, reserveringen en toernooien volgen in latere versies."
+  },
+  "install": {
+    "title": "Zet OQTime op je telefoon",
+    "android": "Android (Chrome): menu ⋮ → App installeren.",
+    "ios": "iPhone (Safari): Deel-knop → Zet op beginscherm."
+  },
+  "footer": "© OQTime. Huisstijl en naam zijn voorlopig."
+}
