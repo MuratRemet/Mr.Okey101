@@ -15,16 +15,17 @@ export const permissions = [
   "orders.handle", // bestellingen zien en de status bijwerken
   "bills.settle", // rekening van een tafel afrekenen
   "reservations.manage", // reserveringen zien, aanmaken, bevestigen, annuleren
+  "tournaments.manage", // toernooien aanmaken, deelnemers, schema en uitslagen
 ] as const;
 export type Permission = (typeof permissions)[number];
 
 export const rolePermissions: Record<MemberRole, readonly Permission[]> = {
   owner: permissions,
-  manager: ["business.view", "locations.manage", "tables.manage", "tables.block", "qr.manage", "menu.manage", "orders.handle", "bills.settle", "reservations.manage"],
+  manager: ["business.view", "locations.manage", "tables.manage", "tables.block", "qr.manage", "menu.manage", "orders.handle", "bills.settle", "reservations.manage", "tournaments.manage"],
   service: ["business.view", "tables.block", "orders.handle", "bills.settle", "reservations.manage"],
   kitchen: ["business.view", "orders.handle"],
   cashier: ["business.view", "orders.handle", "bills.settle"],
-  tournament: ["business.view"],
+  tournament: ["business.view", "tournaments.manage"],
 };
 
 export function can(role: MemberRole | null | undefined, permission: Permission): boolean {

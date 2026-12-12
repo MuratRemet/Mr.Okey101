@@ -159,3 +159,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Nog géén aanbetaling of no-show-kosten: dat vraagt een betaalprovider (Mollie, Fase 3, beslissing Murat). Wel status 'Niet gekomen' voor later beleid.
 - Tafelkeuze: kleinste passende vrije tafel; tafels combineren voor grote groepen nog niet (personeel kan dat handmatig).
 
+## D-026 – Toernooien: wedstrijd = kant tegen kant, uitslag door de zaak (12-12-2026)
+
+- Elke wedstrijd is kant A tegen kant B; een kant is een paar (101 in teams: 2 tegen 2 aan één tafel) of één speler. Toernooien met 4 losse spelers per tafel (iedereen voor zich) volgen later als daar vraag naar is.
+- Uitslagen voert de zaak in (rol eigenaar, manager of 'toernooi'); spelers zien alles live. Koppeling met het digitale scorebord aan tafel (uitslag automatisch overnemen) volgt later.
+- Knock-out vraagt altijd een winnaar; competitie mag gelijk eindigen. Alle punten en 'laagste wint' zijn per toernooi instelbaar.
+- Geen geld: inleg en prijzen alleen als tekst (juridisch advies nodig voor prijzengeld, zie analyse §11).
+

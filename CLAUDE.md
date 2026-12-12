@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-025). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-026). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.27.0** (op `main`): reserveringen (Fase 3, D-025): `src/server/reservations/` (slots.ts met tijdzones, service.ts), tabel `reservations`, pagina's `/[lang]/r/[id]` (boeken), `/[lang]/account/reservations`, `/[lang]/business/[id]/reservations`; API `/api/r/[id]/availability`; recht `reservations.manage`.
+- **Versie 0.28.0** (op `main`): toernooien (Fase 4, D-026): `src/server/tournaments/` (engine.ts + tests, service.ts), tabellen `tournaments`/`tournament_entries`/`tournament_matches`, pagina's `/[lang]/business/[id]/tournaments(/[tid])` en openbaar `/[lang]/tournament/[id]`; recht `tournaments.manage`.
+- **Versie 0.27.0**: reserveringen (Fase 3, D-025): `src/server/reservations/` (slots.ts met tijdzones, service.ts), tabel `reservations`, pagina's `/[lang]/r/[id]` (boeken), `/[lang]/account/reservations`, `/[lang]/business/[id]/reservations`; API `/api/r/[id]/availability`; recht `reservations.manage`.
 - **Versie 0.26.0**: export als PNG en .xlsx bij het vrije scorebord (`src/lib/score-export.ts`, pakket `fflate`).
 - **Versie 0.25.0**: AVG – gegevens downloaden (`/api/account/export`) en account verwijderen (`/[lang]/account/delete`, anonimiseren; D-024): `src/server/auth/account-data.ts`.
 - **Versie 0.24.0**: gebruikers zoeken/blokkeren in Beheer (D-023): `searchUsers`/`setUserBlocked` in `src/server/admin/service.ts`, `userBlockAction`, `components/admin/BlockUser.tsx`; `users.blocked_at`.

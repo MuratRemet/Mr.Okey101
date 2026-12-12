@@ -63,6 +63,7 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
   - Uitzetten vraagt een geldige code en logt alle apparaten uit. Gebeurtenissen staan in `audit_logs` (`user.2fa_*`).
   - AVG (0.25.0): gegevens downloaden (`/api/account/export`, alleen eigen account, max. 5/uur) en account verwijderen met wachtwoord (anonimiseren, D-024).
   - Reserveringen (0.27.0): online boeken alleen met bevestigd e-mailadres, max. 3 open per gast per zaak, rate limit; beschikbaarheids-API geeft alleen tijden, nooit namen; tafelpagina toont alleen de tijd; dubbele boeking voorkomen met `SELECT … FOR UPDATE` op de zaak.
+  - Toernooien (0.28.0): beheer alleen met `tournaments.manage` (server-side); concepten niet openbaar; zelf inschrijven alleen met bevestigd e-mailadres, één inschrijving per account, rate limit, vergrendeling tegen te veel inschrijvingen.
   - Platformbeheerders kunnen accounts blokkeren (0.24.0): inloggen geweigerd, alle sessies direct ongeldig; niet voor beheerders of jezelf; gelogd in `audit_logs`.
   - Noodknop `ADMIN_2FA=off` (omgevingsvariabele bij Hostinger), zie `docs/DEPLOYMENT.md`.
 - Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.

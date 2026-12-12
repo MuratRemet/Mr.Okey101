@@ -63,3 +63,9 @@
 - [ ] Tafels combineren voor grote groepen
 - [ ] Reservering koppelen aan de tafelsessie bij 'Aan tafel'
 
+## Toernooien (na 0.28.0)
+- [ ] Uitslag automatisch overnemen van het scorebord aan tafel
+- [ ] Toernooi met 4 losse spelers per tafel (iedereen voor zich), Zwitsers systeem
+- [ ] Ranglijsten over meerdere toernooien (seizoen) en 'Mijn toernooien' bij het account
+- [ ] Mail aan deelnemers bij start/indeling
+

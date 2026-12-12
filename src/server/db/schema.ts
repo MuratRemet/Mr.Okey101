@@ -521,3 +521,74 @@ export const reservations = mysqlTable(
   ],
 );
 
+// ── Toernooien (Fase 4) ────────────────────────────────────────────────
+
+export interface TournamentSettings {
+  pointsWin: number;
+  pointsDraw: number;
+  pointsLoss: number;
+  /** 101: laagste score wint (voor saldo en het invoerformulier). */
+  lowestWins: boolean;
+  /** Mogen spelers zich zelf inschrijven via de link? */
+  selfRegister: boolean;
+}
+
+export const tournaments = mysqlTable(
+  "tournaments",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    name: varchar("name", { length: 80 }).notNull(),
+    format: mysqlEnum("format", ["knockout", "league"]).notNull(),
+    /** 1 = individueel, 2 = paren (101 in teams). */
+    teamSize: int("team_size").notNull().default(2),
+    status: mysqlEnum("status", ["draft", "open", "running", "finished", "cancelled"]).notNull().default("draft"),
+    startsAt: at("starts_at"),
+    maxEntries: int("max_entries").notNull().default(16),
+    /** Vrije tekst: inleg, prijzen, huisregels. OQTime regelt zelf geen geld. */
+    info: varchar("info", { length: 500 }),
+    settings: json("settings").$type<TournamentSettings>(),
+    createdBy: ref("created_by").references(() => users.id),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("tournaments_business_idx").on(t.businessId, t.createdAt)],
+);
+
+export const tournamentEntries = mysqlTable(
+  "tournament_entries",
+  {
+    id: id(),
+    tournamentId: ref("tournament_id").notNull().references(() => tournaments.id),
+    /** Teamnaam of spelersnaam. */
+    name: varchar("name", { length: 60 }).notNull(),
+    /** Namen van de spelers (bij paren twee). */
+    players: json("players").$type<string[]>().notNull(),
+    /** Wie zich online heeft ingeschreven (leeg als de zaak het deed). */
+    userId: ref("user_id").references(() => users.id),
+    status: mysqlEnum("status", ["active", "withdrawn"]).notNull().default("active"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("tournament_entries_t_idx").on(t.tournamentId), index("tournament_entries_user_idx").on(t.userId)],
+);
+
+export const tournamentMatches = mysqlTable(
+  "tournament_matches",
+  {
+    id: id(),
+    tournamentId: ref("tournament_id").notNull().references(() => tournaments.id),
+    round: int("round").notNull(),
+    position: int("position").notNull(),
+    entryA: ref("entry_a").references(() => tournamentEntries.id),
+    entryB: ref("entry_b").references(() => tournamentEntries.id),
+    scoreA: int("score_a"),
+    scoreB: int("score_b"),
+    winner: ref("winner").references(() => tournamentEntries.id),
+    status: mysqlEnum("status", ["pending", "done", "bye"]).notNull().default("pending"),
+    /** Aan welke tafel gespeeld wordt (vrije tekst, bijv. '3'). */
+    tableLabel: varchar("table_label", { length: 20 }),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("tournament_matches_slot_uq").on(t.tournamentId, t.round, t.position)],
+);
+

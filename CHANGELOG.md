@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.28.0 – 12-12-2026
+
+Toernooien (Fase 4, D-026).
+
+- Dashboard → **🏆 Toernooien**: toernooi aanmaken met naam, datum/tijd, **knock-out** of **competitie** (iedereen tegen iedereen), **paren** (101 in teams) of **individueel**, max. deelnemers, punten winst/gelijk/verlies, 'laagste score wint' en informatie voor spelers (inleg/prijzen als tekst; OQTime regelt geen geld).
+- Fases: concept → inschrijving open (deelbare link) → bezig → afgelopen; annuleren kan altijd.
+- **Inschrijven**: spelers zelf via de link (account met bevestigd e-mailadres; bij paren met naam partner en teamnaam), of de zaak voegt deelnemers toe.
+- **Starten**: schema automatisch, met loting of op volgorde van inschrijving. Knock-out vult aan met vrije rondes (byes) voor de beste plaatsen; competitie via de cirkelmethode (niemand twee keer per ronde).
+- **Uitslagen**: per wedstrijd scores en tafel; winnaar volgt uit de scores of kies je zelf. Knock-out-winnaars schuiven door naar de volgende ronde; corrigeren kan zolang de volgende ronde nog niet gespeeld is. Toernooi sluit automatisch na de finale of de laatste competitiewedstrijd.
+- **Stand** (competitie): punten, saldo (bij 101: laagste wint), onderling resultaat.
+- **Openbare pagina** `/tournament/<id>`: info, inschrijven/uitschrijven, deelnemers, schema (Kwartfinale, Halve finale, Finale), stand en winnaar; ververst elke 20 s. Open toernooien staan ook op de boekingspagina van de zaak.
+- Recht `tournaments.manage` (eigenaar, manager en de rol 'toernooi').
+- Nieuw: `src/server/tournaments/` (engine + tests, service), tabellen `tournaments`, `tournament_entries`, `tournament_matches` (migratie `0011_tournaments`), `components/tournaments/`.
+- Ook: boekingspagina en toernooipagina gaven een 'Date.now() while prerendering'-melding in de serverlog; opgelost met `connection()`.
+- Getest: Vitest (knock-out met byes, doorschuiven, loting, competitieschema, stand); Playwright: aanmaken, concept niet openbaar, inschrijving openen, speler schrijft zich in, deelnemers toevoegen, starten, gelijk zonder winnaar geweigerd, knock-out tot winnaar, openbare pagina, competitie met gelijkspel en eindstand.
+
 ## 0.27.0 – 12-12-2026
 
 Reserveringen (Fase 3, D-025).

@@ -59,3 +59,11 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 | --- | --- |
 | `reservations` | Zaak, tafel, gast (`user_id`, leeg bij telefonische reservering), naam, telefoon, aantal personen, begin en einde (UTC), status (`requested`, `confirmed`, `declined`, `cancelled`, `no_show`, `seated`), bron (`online`/`staff`), opmerking. Instellingen staan in `businesses.settings.reservations`. |
 
+## Toernooien (0.28.0)
+
+| Tabel | Wat staat erin |
+| --- | --- |
+| `tournaments` | Zaak, naam, vorm (`knockout`/`league`), teamgrootte (1 of 2), status (`draft`, `open`, `running`, `finished`, `cancelled`), begintijd (UTC), max. deelnemers, info-tekst, instellingen (punten, laagste wint, zelf inschrijven). |
+| `tournament_entries` | Deelnemer: team- of spelersnaam, spelersnamen, wie zich online inschreef (`user_id`, leeg als de zaak het deed). |
+| `tournament_matches` | Wedstrijd: ronde, positie, kant A en B, scores, winnaar, status (`pending`, `done`, `bye`), tafel. |
+
