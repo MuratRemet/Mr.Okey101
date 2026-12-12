@@ -173,3 +173,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Alleen spelers met een account sparen. Tegen misbruik: minimum aantal handen per spel en max. spellen per dag. Inwisselen alleen door personeel, met vergrendeling zodat het saldo nooit negatief wordt.
 - Klantcode = eerste 8 tekens van een hash van de account-id: niet te raden, geen extra opslag. Punten verlopen (nog) niet.
 
+## D-028 – Openbare gids: zaak kiest zelf, alleen aantallen (12-12-2026)
+
+- Een zaak staat pas in de gids als ze dat zelf aanzet ('opt-in'). Profiel in `businesses.settings.profile` (geen nieuwe tabel).
+- Live tafels in de gids = aantallen (vrij/bezet/totaal); vrij = niet geblokkeerd, geen actieve tafelsessie en niet vastgehouden voor een reservering. Nooit namen.
+- Zoeken zonder kaart of locatie van de bezoeker (privacy, geen externe kaartdienst); 'Route' opent Google Maps alleen als de bezoeker erop klikt. Kaartweergave en 'in de buurt' (met toestemming voor locatie) kunnen later.
+

@@ -89,6 +89,11 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
               📅 {dict.res.link}
             </Link>
           )}
+          {can(b.role, "business.edit") && (
+            <Link href={`/${lang}/business/${b.id}/profile`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+              🏪 {dict.venue.profileLink}
+            </Link>
+          )}
           {can(b.role, "loyalty.redeem") && (
             <Link href={`/${lang}/business/${b.id}/loyalty`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
               ⭐ {dict.loyal.link}

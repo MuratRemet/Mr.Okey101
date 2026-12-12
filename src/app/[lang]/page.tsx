@@ -70,6 +70,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 </span>
               </p>
               <Link
+                href={`/${lang}/venues`}
+                className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-purple px-7 font-bold text-white hover:bg-purple/90"
+              >
+                🔎 {dict.venue.findTitle}
+              </Link>
+              <Link
                 href={`/${lang}/score`}
                 className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-7 font-bold text-navy hover:bg-white/90"
               >

@@ -74,3 +74,8 @@
 - [ ] Stempelkaart-weergave (bijv. 10e thee gratis) als alternatief voor punten
 - [ ] Klantcode scannen met de camera aan de bar
 
+## Zaken vinden (na 0.30.0)
+- [ ] Kaartweergave en 'in de buurt' (alleen met toestemming voor locatie)
+- [ ] Foto's van de zaak (upload, opslag bij Hostinger)
+- [ ] Vertaalde beschrijving per taal
+

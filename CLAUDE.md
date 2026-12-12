@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-027). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-028). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.29.0** (op `main`): sparen/loyaliteit (D-027): `src/server/loyalty/` (rules.ts, service.ts met `awardForGame`/`awardForBill`/`awardForTournament`), tabellen `loyalty_rewards`/`loyalty_ledger`, pagina's `/[lang]/business/[id]/loyalty` en `/[lang]/account/loyalty`; recht `loyalty.redeem`.
+- **Versie 0.30.0** (op `main`): openbare gids 'Zaak zoeken' (D-028): `src/server/venues/` (profile.ts, service.ts), pagina's `/[lang]/venues`, `/[lang]/v/[id]`, `/[lang]/business/[id]/profile`; profiel in `businesses.settings.profile`.
+- **Versie 0.29.0**: sparen/loyaliteit (D-027): `src/server/loyalty/` (rules.ts, service.ts met `awardForGame`/`awardForBill`/`awardForTournament`), tabellen `loyalty_rewards`/`loyalty_ledger`, pagina's `/[lang]/business/[id]/loyalty` en `/[lang]/account/loyalty`; recht `loyalty.redeem`.
 - **Versie 0.28.0**: toernooien (Fase 4, D-026): `src/server/tournaments/` (engine.ts + tests, service.ts), tabellen `tournaments`/`tournament_entries`/`tournament_matches`, pagina's `/[lang]/business/[id]/tournaments(/[tid])` en openbaar `/[lang]/tournament/[id]`; recht `tournaments.manage`.
 - **Versie 0.27.0**: reserveringen (Fase 3, D-025): `src/server/reservations/` (slots.ts met tijdzones, service.ts), tabel `reservations`, pagina's `/[lang]/r/[id]` (boeken), `/[lang]/account/reservations`, `/[lang]/business/[id]/reservations`; API `/api/r/[id]/availability`; recht `reservations.manage`.
 - **Versie 0.26.0**: export als PNG en .xlsx bij het vrije scorebord (`src/lib/score-export.ts`, pakket `fflate`).

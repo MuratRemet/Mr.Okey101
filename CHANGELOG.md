@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.30.0 – 12-12-2026
+
+Zaken vinden: openbare gids en profielpagina per zaak (D-028).
+
+- **🔎 Zaak zoeken** (`/venues`, knop op de startpagina): zoeken op naam, plaats of postcode; per zaak 'Nu open', live vrije tafels ('3 van 12 tafels vrij'), en of je kunt reserveren. Open zaken met de meeste vrije tafels bovenaan.
+- **Profielpagina** (`/v/<zaak>`): beschrijving, live vrije/bezette tafels, knoppen Tafel reserveren / Route (Google Maps) / Bellen, adres, telefoon, website, Instagram, openingstijden (vandaag vet), open toernooien, spaarprogramma met beloningen en de menukaart met prijzen.
+- **Zaak beheert het profiel** (Dashboard → **🏪 Profiel**): zichtbaar in de gids aan/uit (standaard uit), beschrijving, adres, telefoon, website, Instagram, openingstijden per dag (ook na middernacht), menukaart wel/niet openbaar.
+- Privacy: de gids toont alleen aantallen tafels, nooit namen van spelers of gasten. Links worden gecontroleerd (alleen http/https, Instagram-naam alleen letters/cijfers/./_).
+- Nieuw: `src/server/venues/` (profile.ts + tests, service.ts), pagina's `/[lang]/venues`, `/[lang]/v/[id]`, `/[lang]/business/[id]/profile`. Geen databasewijziging (profiel in `businesses.settings.profile`).
+- Getest: Vitest (links, opschonen, 'nu open' ook na middernacht); Playwright: niet zichtbaar → niet te vinden, profiel invullen, gevaarlijke link gefilterd, zoeken op plaats/postcode/naam, profielpagina, startpaginaknop, geen toegang voor anderen.
+
 ## 0.29.0 – 12-12-2026
 
 Loyaliteit / sparen (Fase 4, D-027).

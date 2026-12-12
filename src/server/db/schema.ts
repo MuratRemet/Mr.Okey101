@@ -127,6 +127,8 @@ export interface BusinessSettings {
   reservations?: import("../reservations/slots").ReservationSettings;
   /** Spaarprogramma: punten per spel/euro/toernooi (zie src/server/loyalty/rules.ts). */
   loyalty?: import("../loyalty/rules").LoyaltySettings;
+  /** Openbaar profiel voor de gids (zie src/server/venues/profile.ts). */
+  profile?: import("../venues/profile").VenueProfile;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;
