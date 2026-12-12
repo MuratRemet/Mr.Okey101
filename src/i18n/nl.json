@@ -256,7 +256,8 @@
       "unavailable": "Accounts zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.",
       "unknown": "Er ging iets mis. Probeer het opnieuw."
     },
-    "myBusinesses": "Mijn zaken"
+    "myBusinesses": "Mijn zaken",
+    "adminLink": "Beheer (platform)"
   },
   "table": {
     "title": "Tafel {label}",
@@ -363,5 +364,31 @@
   "homeBusiness": {
     "title": "Voor cafés, theehuizen en verenigingen",
     "text": "Beheer al je tafels, QR-codes en actieve spellen vanuit één dashboard. Bestellen, rekeningen, reserveringen en toernooien volgen in latere versies."
+  },
+  "admin": {
+    "title": "Beheer",
+    "lead": "Overzicht van het hele OQTime-platform. Alleen zichtbaar voor platformbeheerders.",
+    "stats": {
+      "usersTotal": "Gebruikers",
+      "usersVerified": "Bevestigd",
+      "businessesTotal": "Zaken",
+      "tablesTotal": "Tafels",
+      "activeSessions": "Actieve tafels",
+      "gamesToday": "Spellen (24 uur)"
+    },
+    "businesses": "Zaken",
+    "users": "Nieuwste gebruikers",
+    "log": "Logboek (laatste 50)",
+    "owner": "Eigenaar",
+    "tables": "tafels",
+    "active": "Actief",
+    "suspended": "Geschorst",
+    "suspend": "Schorsen",
+    "activate": "Activeren",
+    "suspendConfirm": "Zaak {name} schorsen? Spelers kunnen daar dan geen spel meer starten.",
+    "verified": "bevestigd",
+    "unverified": "niet bevestigd",
+    "none": "Nog niets.",
+    "twofaNote": "Tweestapsverificatie voor beheerders volgt nog. Gebruik tot die tijd een sterk, uniek wachtwoord."
   }
 }

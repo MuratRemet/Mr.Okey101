@@ -42,9 +42,18 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 | Scores manipuleren | Alleen geaccepteerde deelnemers; elke wijziging als revisie bewaard met wie | ja |
 | Scores bekijken van andere tafels | Het scorebord is alleen zichtbaar voor deelnemers van die tafel | ja |
 
+## Platformbeheer (0.9.0)
+
+| Onderwerp | Maatregel |
+| --- | --- |
+| Wie is beheerder | `PLATFORM_ADMIN_EMAILS` (Hostinger, niet in GitHub) of `users.is_platform_admin`; altijd alleen met bevestigd e-mailadres |
+| Toegang | `/admin` en elke beheeractie controleren op de server; anderen krijgen "niet gevonden" |
+| Gegevens | Alleen wat nodig is: naam, e-mail, bevestigd ja/nee, aanmaakdatum. Geen wachtwoorden of tokens |
+| Logboek | Schorsen en activeren van zaken |
+
 ## Bekende beperkingen
 
 - Bij registratie meldt de site dat een e-mailadres al bestaat. Dat verraadt dat er een account is; de beperking van het aantal pogingen remt misbruik af.
 - De beperking van pogingen zit in het geheugen van het serverproces en begint opnieuw na een herstart.
-- Nog geen tweestapsverificatie voor beheerders (gepland bij Super Admin).
+- Nog geen tweestapsverificatie voor beheerders. Volgt; tot die tijd een sterk, uniek wachtwoord gebruiken.
 - Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.

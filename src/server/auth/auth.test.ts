@@ -61,3 +61,18 @@ describe("pogingen beperken", () => {
     expect(rateLimit("ander", 3, 60_000)).toBe(true);
   });
 });
+
+import { adminEmails, isPlatformAdmin } from "./admin";
+describe("platformbeheerder", () => {
+  it("lijst uit de omgevingsvariabele", () => {
+    expect([...adminEmails(" Murat@Example.com, ,ander@x.nl ")]).toEqual(["murat@example.com", "ander@x.nl"]);
+  });
+  it("alleen met bevestigd e-mailadres", () => {
+    const list = "murat@example.com";
+    expect(isPlatformAdmin({ email: "MURAT@example.com", emailVerified: true, dbFlag: false }, list)).toBe(true);
+    expect(isPlatformAdmin({ email: "murat@example.com", emailVerified: false, dbFlag: false }, list)).toBe(false);
+    expect(isPlatformAdmin({ email: "iemand@example.com", emailVerified: true, dbFlag: false }, list)).toBe(false);
+    expect(isPlatformAdmin({ email: "iemand@example.com", emailVerified: true, dbFlag: true }, "")).toBe(true);
+    expect(isPlatformAdmin({ email: "iemand@example.com", emailVerified: false, dbFlag: true }, "")).toBe(false);
+  });
+});

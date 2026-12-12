@@ -256,7 +256,8 @@
       "unavailable": "Accounts are temporarily unavailable. Please try again later.",
       "unknown": "Something went wrong. Please try again."
     },
-    "myBusinesses": "My venues"
+    "myBusinesses": "My venues",
+    "adminLink": "Admin (platform)"
   },
   "table": {
     "title": "Table {label}",
@@ -363,5 +364,31 @@
   "homeBusiness": {
     "title": "For cafés, tea houses and clubs",
     "text": "Manage all your tables, QR codes and active games from one dashboard. Ordering, bills, reservations and tournaments follow in later versions."
+  },
+  "admin": {
+    "title": "Admin",
+    "lead": "Overview of the entire OQTime platform. Only visible to platform administrators.",
+    "stats": {
+      "usersTotal": "Users",
+      "usersVerified": "Verified",
+      "businessesTotal": "Venues",
+      "tablesTotal": "Tables",
+      "activeSessions": "Active tables",
+      "gamesToday": "Games (24 h)"
+    },
+    "businesses": "Venues",
+    "users": "Newest users",
+    "log": "Audit log (last 50)",
+    "owner": "Owner",
+    "tables": "tables",
+    "active": "Active",
+    "suspended": "Suspended",
+    "suspend": "Suspend",
+    "activate": "Activate",
+    "suspendConfirm": "Suspend {name}? Players can no longer start games there.",
+    "verified": "verified",
+    "unverified": "not verified",
+    "none": "Nothing yet.",
+    "twofaNote": "Two-factor authentication for admins is coming. Until then, use a strong, unique password."
   }
 }

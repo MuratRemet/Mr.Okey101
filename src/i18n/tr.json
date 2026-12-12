@@ -256,7 +256,8 @@
       "unavailable": "Hesaplar şu anda kullanılamıyor. Daha sonra tekrar dene.",
       "unknown": "Bir şeyler ters gitti. Tekrar dene."
     },
-    "myBusinesses": "İşletmelerim"
+    "myBusinesses": "İşletmelerim",
+    "adminLink": "Yönetim (platform)"
   },
   "table": {
     "title": "Masa {label}",
@@ -363,5 +364,31 @@
   "homeBusiness": {
     "title": "Kahvehaneler, çay evleri ve dernekler için",
     "text": "Tüm masalarını, QR kodlarını ve aktif oyunları tek panelden yönet. Sipariş, hesap, rezervasyon ve turnuvalar sonraki sürümlerde gelecek."
+  },
+  "admin": {
+    "title": "Yönetim",
+    "lead": "Tüm OQTime platformunun özeti. Sadece platform yöneticileri görebilir.",
+    "stats": {
+      "usersTotal": "Kullanıcılar",
+      "usersVerified": "Doğrulanmış",
+      "businessesTotal": "İşletmeler",
+      "tablesTotal": "Masalar",
+      "activeSessions": "Aktif masalar",
+      "gamesToday": "Oyunlar (24 saat)"
+    },
+    "businesses": "İşletmeler",
+    "users": "En yeni kullanıcılar",
+    "log": "Kayıt (son 50)",
+    "owner": "Sahip",
+    "tables": "masa",
+    "active": "Aktif",
+    "suspended": "Askıda",
+    "suspend": "Askıya al",
+    "activate": "Etkinleştir",
+    "suspendConfirm": "{name} askıya alınsın mı? Oyuncular orada oyun başlatamaz.",
+    "verified": "doğrulanmış",
+    "unverified": "doğrulanmamış",
+    "none": "Henüz yok.",
+    "twofaNote": "Yöneticiler için iki adımlı doğrulama daha sonra gelecek. O zamana kadar güçlü ve benzersiz bir şifre kullan."
   }
 }

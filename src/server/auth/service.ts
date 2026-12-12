@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import type { Locale } from "@/i18n/config";
+import { isPlatformAdmin } from "./admin";
 import { buildMail } from "@/server/mail/templates";
 import { sendMail } from "@/server/mail";
 import { DUMMY_PASSWORD_HASH, hashPassword, hashToken, newToken, verifyPassword } from "./crypto";
@@ -39,7 +40,7 @@ function toPublic(u: typeof users.$inferSelect): PublicUser {
     displayName: u.displayName,
     locale: u.locale,
     emailVerified: u.emailVerifiedAt !== null,
-    isPlatformAdmin: u.isPlatformAdmin,
+    isPlatformAdmin: isPlatformAdmin({ email: u.email, emailVerified: u.emailVerifiedAt !== null, dbFlag: u.isPlatformAdmin }),
   };
 }
 

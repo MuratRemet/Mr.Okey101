@@ -62,6 +62,11 @@ OQTime verstuurt mail via het Gmail-account **muratremet@gmail.com**. Gmail staa
    | `APP_URL` | `https://oqtime.muratremet.com` |
 
 4. Implementeer opnieuw. `/api/health` toont dan `"mail":"configured"`.
+
+### Platformbeheerder
+
+Voeg ook toe: `PLATFORM_ADMIN_EMAILS` = het e-mailadres van je eigen OQTime-account (meerdere adressen met komma's).
+Na inloggen met een **bevestigd** e-mailadres verschijnt op "Mijn account" de knop **Beheer (platform)**.
 5. Test: maak een account aan op `/nl/account/register` en kijk of de bevestigingsmail aankomt (ook bij spam).
 
 Let op: Gmail is prima voor de pilot, maar heeft een daglimiet en mails komen sneller in spam. Voor de echte lancering is een eigen afzender (bijv. noreply@oqtime.com via een maildienst) beter.

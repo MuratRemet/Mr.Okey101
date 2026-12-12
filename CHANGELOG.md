@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 · 2026-12-12
+
+- **Platformbeheerder (Super Admin), eerste versie** (`/nl/admin`, knop "Beheer (platform)" op Mijn account):
+  - Wie beheerder is, staat in de omgevingsvariabele `PLATFORM_ADMIN_EMAILS` bij Hostinger (komma-gescheiden). Alleen met een **bevestigd** e-mailadres.
+  - Kerncijfers: gebruikers, bevestigd, zaken, tafels, actieve tafels, spellen in de laatste 24 uur.
+  - Alle zaken met eigenaar en aantal tafels; een zaak **schorsen** of weer **activeren** (in het logboek). Bij een geschorste zaak kan niemand een spel starten.
+  - De nieuwste gebruikers en het logboek (laatste 50 acties).
+- Getest: 154 automatische tests en een browsertest (beheerder ziet en mag alles; gewone gebruiker en onbevestigd beheerdersadres niet).
+
 ## 0.8.0 · 2026-12-12
 
 - **Instellingen per zaak** (`/nl/business/<id>/settings`, knop ⚙ Instellingen in het dashboard; alleen de eigenaar kan wijzigen):
