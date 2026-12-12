@@ -7,7 +7,7 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Wat:** OQTime is één Next.js-project (website, PWA, later dashboard, admin en API) in de hoofdmap van de repository `MuratRemet/Mr.Okey101`.
 - **Waarom:** één codebase is voor één eigenaar met beperkte programmeerkennis het makkelijkst te beheren. Hostinger verwacht `package.json` in de hoofdmap.
 - **Alternatieven:** aparte repository `oqtime`; aparte frontend en backend; microservices (afgeraden in de Master Prompt).
-- **Gevolgen:** het 101 Arena-prototype staat in dezelfde repository. Het blijft ongewijzigd als `index.html` en heeft een kopie onder `/prototype`.
+- **Gevolgen:** het 101 Arena-prototype staat in dezelfde repository. Het is in 0.8.0 met toestemming van Murat verwijderd; terug te vinden in de branch `archief-101-arena-prototype`.
 
 ## D-002 · Hosting op Hostinger, oqtime.muratremet.com (voorlopig)
 
@@ -41,6 +41,12 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Waarom:** keuze van Murat. Alles staat bij één partij, er is geen extra account nodig en het zit in het bestaande pakket.
 - **Alternatieven:** Supabase (PostgreSQL met ingebouwde live updates), Neon met Ably.
 - **Gevolgen:** live updates voor het scorebord moeten we zelf regelen. Eerste versie: de app vraagt elke paar seconden de stand op (polling); later eventueel een realtime-dienst. Overstappen naar PostgreSQL blijft mogelijk, omdat Drizzle beide ondersteunt; het schema moet dan wel worden omgezet.
+
+## D-010 · Regels en speltijden zijn instelbaar per zaak (besloten, 12-12-2026)
+
+- **Wat:** elke zaak kan de 101-regels, de overnametijden en verplichte score-bevestiging zelf instellen. Een spel bewaart een kopie van de regels bij de start.
+- **Waarom:** Murat wil dat regels altijd achteraf aanpasbaar zijn, en lokale varianten verschillen per zaak.
+- **Gevolgen:** de standaardregels blijven in `rulesets/okey101-teams-arena.ts`; een zaak met eigen regels krijgt regelset-id `custom`. Invoer wordt altijd op de server opgeschoond (`sanitizeRuleSet101`).
 
 ## D-009 · Gasten spelen zonder account; accounts voor extra's (besloten door Murat, 12-12-2026)
 

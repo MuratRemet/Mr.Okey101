@@ -55,29 +55,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">{dict.hero.lead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                disabled
-                aria-describedby="scan-note"
-                className="min-h-14 cursor-not-allowed rounded-2xl bg-orange px-7 text-lg font-bold text-navy opacity-70"
-              >
-                {dict.hero.primary}
-              </button>
-              <span id="scan-note" className="text-sm text-white/70 sm:mr-4">
-                {dict.hero.primaryNote}
-              </span>
+              <p className="flex min-h-14 items-center gap-3 rounded-2xl bg-orange px-6 text-lg font-bold text-navy">
+                <span aria-hidden="true">▣</span>
+                <span>
+                  {dict.hero.primary}
+                  <span className="block text-sm font-semibold text-navy/70">{dict.hero.primaryNote}</span>
+                </span>
+              </p>
               <Link
                 href={`/${lang}/score`}
                 className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-7 font-bold text-navy hover:bg-white/90"
               >
                 {dict.hero.scoreboard}
               </Link>
-              <a
-                href="/prototype/101-arena.html"
-                className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/30 px-7 font-semibold hover:bg-white/10"
-              >
-                {dict.hero.secondary}
-              </a>
             </div>
           </div>
         </section>

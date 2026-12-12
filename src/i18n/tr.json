@@ -10,9 +10,8 @@
   "hero": {
     "title": "Okey. Anytime. Anywhere.",
     "lead": "Gerçek masada, gerçek taşlarla Okey ve 101 Okey oyna. Gerisini OQTime halleder: masaya bağlan, skorları tut, yakında sipariş ver ve hesabı öde.",
-    "primary": "Masayı tara",
-    "primaryNote": "Yakında",
-    "secondary": "101 Arena prototipini gör",
+    "primary": "Masandaki QR kodunu okut",
+    "primaryNote": "telefonunun kamerasıyla",
     "scoreboard": "101 Skor Tablosu (demo)"
   },
   "steps": {
@@ -100,7 +99,20 @@
     "sinceMin": "{n} dk önce aktif",
     "release": "Masayı boşalt",
     "releaseReason": "Sebep (zorunlu)",
-    "releaseConfirm": "Masa {label} boşaltılsın mı? Süren oyun kapatılır ve saklanır. Hesaplar kalır."
+    "releaseConfirm": "Masa {label} boşaltılsın mı? Süren oyun kapatılır ve saklanır. Hesaplar kalır.",
+    "settings": "Ayarlar",
+    "settingsTitle": "Ayarlar – {business}",
+    "gameplay": "Masada oyun",
+    "takeoverInactivity": "Devralma şu kadar dakika hareketsizlikten sonra mümkün",
+    "takeoverResponse": "“Hâlâ oynuyoruz” için cevap süresi (dakika)",
+    "waitingExpiry": "Bekleyen oturum şu kadar dakika sonra düşer",
+    "confirmRequired": "Bir sonraki elden önce her eli başka bir oyuncu onaylamalı",
+    "rulesSection": "101 kuralları (eşli)",
+    "rulesNote": "Yeni kurallar yeni oyunlar için geçerlidir. Süren oyunlar başladıkları kurallarla devam eder.",
+    "saveSettings": "Ayarları kaydet",
+    "readOnly": "Ayarları sadece işletme sahibi değiştirebilir.",
+    "rulesStandard": "Varsayılan kurallar",
+    "rulesCustom": "Bu işletmenin kuralları"
   },
   "install": {
     "title": "OQTime'ı telefonuna ekle",
@@ -343,8 +355,10 @@
       "tableNotFound": "Bu QR kodu geçerli değil.",
       "businessInactive": "Bu işletme şu anda aktif değil.",
       "unavailable": "Şu anda kullanılamıyor.",
-      "unknown": "Bir şeyler ters gitti. Tekrar dene."
-    }
+      "unknown": "Bir şeyler ters gitti. Tekrar dene.",
+      "confirmFirst": "Önce başka bir oyuncu önceki eli onaylamalı."
+    },
+    "confirmFirstNote": "Önce önceki eli onaylayın (işletme ayarı)."
   },
   "homeBusiness": {
     "title": "Kahvehaneler, çay evleri ve dernekler için",

@@ -65,12 +65,22 @@ export function RulesEditor({
   standard,
   onChange,
   onReset,
+  title,
+  intro,
+  standardLabel,
+  customLabel,
+  disabled = false,
 }: {
   t: T;
   rules: RuleSet101;
   standard: boolean;
   onChange: (rules: RuleSet101) => void;
   onReset: () => void;
+  title?: string;
+  intro?: string;
+  standardLabel?: string;
+  customLabel?: string;
+  disabled?: boolean;
 }) {
   // Aangepaste regels krijgen een eigen id, zodat opgeslagen spellen later laten zien met welke regels gespeeld is.
   const set = (patch: Partial<RuleSet101>) => {
@@ -81,12 +91,13 @@ export function RulesEditor({
   return (
     <section aria-labelledby="rules-h" className="space-y-4">
       <div>
-        <h2 id="rules-h" className="text-xl font-extrabold">{t.rulesTitle}</h2>
-        <p className="mt-1 text-sm text-muted">{t.rulesIntro}</p>
+        <h2 id="rules-h" className="text-xl font-extrabold">{title ?? t.rulesTitle}</h2>
+        <p className="mt-1 text-sm text-muted">{intro ?? t.rulesIntro}</p>
         <p className="mt-2 inline-block rounded-full bg-purple/10 px-3 py-1 text-xs font-bold text-purple">
-          {standard ? t.rulesStandard : t.rulesCustom}
+          {standard ? (standardLabel ?? t.rulesStandard) : (customLabel ?? t.rulesCustom)}
         </p>
       </div>
+      <fieldset disabled={disabled} className="space-y-4 disabled:opacity-60">
 
       <div className="divide-y divide-black/5 rounded-3xl bg-white px-4 ring-1 ring-black/5">
         {NUMBER_KEYS.map(({ key, min }) => (
@@ -139,6 +150,7 @@ export function RulesEditor({
       >
         {t.rulesReset}
       </button>
+      </fieldset>
     </section>
   );
 }

@@ -40,6 +40,8 @@ export interface TableState {
     seriesWins: Record<string, number>;
     seriesComplete: boolean;
     seriesWinner: string | null;
+    /** Moet elke hand door een medespeler bevestigd worden voordat de volgende kan? (instelling van de zaak) */
+    confirmationRequired: boolean;
   };
   takeover: null | { status: "open" | "still_playing"; respondBy: string; mine: boolean; canClaim: boolean; requesterName: string };
   canRequestTakeover: boolean;

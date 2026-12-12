@@ -369,6 +369,7 @@ function LiveScoreboard({
     return `${team === "A" ? t.teamA : t.teamB} · ${names}`;
   };
   const current = game.hands.filter((h) => h.matchNo === game.currentMatch);
+  const waitingForConfirm = game.confirmationRequired && game.hands.some((h) => !h.confirmedBy);
   const canAdd = !game.seriesComplete;
 
   if (editing) {
@@ -455,7 +456,7 @@ function LiveScoreboard({
 
       <div className="flex flex-wrap gap-2">
         {canAdd && (
-          <button className={primary} disabled={busy} onClick={() => setEditing({ handId: null, revision: null, input: null, label: t.enterHand })}>
+          <button className={primary} disabled={busy || waitingForConfirm} onClick={() => setEditing({ handId: null, revision: null, input: null, label: t.enterHand })}>
             {t.enterHand}
           </button>
         )}
@@ -469,6 +470,7 @@ function LiveScoreboard({
           {t.endGame}
         </button>
       </div>
+      {waitingForConfirm && <p className="text-sm font-semibold text-purple">{t.confirmFirstNote}</p>}
       <p className="text-xs text-muted">{t.phoneAway}</p>
     </section>
   );

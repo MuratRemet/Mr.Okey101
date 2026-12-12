@@ -4,7 +4,7 @@ import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import type { BusinessSettings } from "@/server/db/schema";
 import { okey101TeamsArena, scoreHand, scoreMatch, scoreSeries, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
-import { requirePermission } from "@/server/business/service";
+import { requirePermission, rulesForBusiness } from "@/server/business/service";
 import { cleanText } from "@/server/business/labels";
 import type { Viewer } from "./identity";
 import type { HandSubmission, TableState } from "./types";
@@ -214,12 +214,12 @@ export async function getTableState(code: string, v: Viewer): Promise<TableState
   // Spel: alleen zichtbaar voor deelnemers (scores zijn geen openbare informatie)
   if (session.status === "playing" && me?.status === "accepted") {
     const game = await activeGame(db, session.id);
-    if (game) state.game = await buildGameState(db, game, parts, me.id);
+    if (game) state.game = { ...(await buildGameState(db, game, parts, me.id)), confirmationRequired: !!t.business.settings?.scoreConfirmationRequired };
   }
   return state;
 }
 
-async function buildGameState(db: Db, game: typeof gameSessions.$inferSelect, parts: ParticipantRow[], meId: string): Promise<NonNullable<TableState["game"]>> {
+async function buildGameState(db: Db, game: typeof gameSessions.$inferSelect, parts: ParticipantRow[], meId: string): Promise<Omit<NonNullable<TableState["game"]>, "confirmationRequired">> {
   const rules = game.rules as RuleSet101;
   const players = await db.select().from(gamePlayers).where(eq(gamePlayers.gameSessionId, game.id)).orderBy(asc(gamePlayers.seat));
   const hands = await db.select().from(gameHands).where(eq(gameHands.gameSessionId, game.id)).orderBy(asc(gameHands.matchNo), asc(gameHands.handNo));
@@ -356,7 +356,8 @@ export async function startGame(code: string, v: Viewer) {
   const { db, t, session, parts, me } = await loadSessionForViewer(code, v);
   if (!me || session.hostParticipantId !== me.id) throw new TableError("notHost");
   if (session.status !== "waiting") throw new TableError("gameStarted");
-  const rules = okey101TeamsArena;
+  // Het spel krijgt een kopie van de regels van de zaak; latere wijzigingen raken dit spel niet.
+  const rules = rulesForBusiness(t.business.settings);
   const accepted = parts.filter((p) => p.status === "accepted");
   const needed = rules.teams * rules.playersPerTeam;
   if (accepted.length !== needed) throw new TableError("wrongPlayerCount");
@@ -455,7 +456,8 @@ export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
         .set({ input, result, revision: hand.revision + 1, enteredBy: me.id, confirmedBy: null, confirmedAt: null })
         .where(eq(gameHands.id, hand.id));
     } else {
-      const hands = await tx.select({ matchNo: gameHands.matchNo, handNo: gameHands.handNo }).from(gameHands).where(eq(gameHands.gameSessionId, game.id));
+      const hands = await tx.select({ matchNo: gameHands.matchNo, handNo: gameHands.handNo, confirmedBy: gameHands.confirmedBy }).from(gameHands).where(eq(gameHands.gameSessionId, game.id));
+      if (t.business.settings?.scoreConfirmationRequired && hands.some((h) => !h.confirmedBy)) throw new TableError("confirmFirst");
       const lastMatch = hands.reduce((m, h) => Math.max(m, h.matchNo), 1);
       const inLast = hands.filter((h) => h.matchNo === lastMatch).length;
       if (inLast >= rules.handsPerMatch) {

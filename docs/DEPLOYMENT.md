@@ -28,7 +28,6 @@ OQTime is een Node.js-app (Next.js). Hostinger bouwt hem rechtstreeks vanuit Git
 - `https://oqtime.muratremet.com` stuurt door naar `/nl`, `/tr` of `/en`.
 - `https://oqtime.muratremet.com/manifest.webmanifest` geeft de app-instellingen.
 - Op Android in Chrome verschijnt **App installeren** in het menu ⋮.
-- `https://oqtime.muratremet.com/prototype/101-arena.html` toont het 101 Arena-prototype.
 
 ## 1b. Database (MySQL bij Hostinger)
 
@@ -83,7 +82,5 @@ Eén codebase blijft zo de website én de Android-app. Een iPhone-app volgt deze
 
 ## 3. GitHub Pages
 
-Het lege bestand `.nojekyll` zorgt dat GitHub Pages alle bestanden ongewijzigd toont, zonder ze om te zetten.
-
-Het 101 Arena-prototype (`index.html` in de hoofdmap) wordt mogelijk via GitHub Pages getoond.
-Dat bestand blijft daarom ongewijzigd in de hoofdmap staan.
+Het 101 Arena-prototype is in 0.8.0 verwijderd (bewaard in de branch `archief-101-arena-prototype`).
+GitHub Pages heeft daardoor niets meer te tonen. Uitzetten: GitHub → repository Mr.Okey101 → **Settings** → **Pages** → bij *Source* kiezen voor **None**.

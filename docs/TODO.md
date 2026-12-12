@@ -30,7 +30,8 @@
 - [ ] Medewerkers uitnodigen met een rol (C4)
 - [ ] Zaakgegevens wijzigen (naam, land); vestiging hernoemen; tafel hernoemen
 - [x] Spelsessie aan tafel (D1–D7) en dashboardstatus + vrijgeven (F1–F2) (0.7.0)
-- [ ] Instellingen per zaak in het dashboard: overname-wachttijden, regelset, score-bevestiging verplicht ja/nee
+- [x] Instellingen per zaak: overname-wachttijden, regels 101, score-bevestiging verplicht (0.8.0)
+- [ ] Murat (optioneel): GitHub Pages uitzetten (Settings → Pages → None), nu het prototype weg is
 - [ ] Andere speltypes: 101 individueel, klassiek Okey (regelsets nodig)
 - [ ] Spelgeschiedenis en statistieken voor spelers met een account (E6)
 - [ ] Uitleg per hand vertalen (nu altijd Nederlands)

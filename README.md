@@ -10,8 +10,6 @@ De spelfuncties volgen in Fase 1 (MVP).
 
 | Pad | Inhoud |
 | --- | --- |
-| `index.html` | Het originele **101 Arena-prototype**. Blijft hier staan zodat de bestaande GitHub Pages-pagina blijft werken. |
-| `public/prototype/101-arena.html` | Kopie van het prototype, bereikbaar op de OQTime-site via `/prototype/101-arena.html`. |
 | `src/app/[lang]/` | Pagina's per taal (`/nl`, `/tr`, `/en`). |
 | `src/app/manifest.ts` | App-instellingen (naam, kleuren, iconen) om OQTime op Android en iPhone te installeren. |
 | `src/i18n/` | Vertalingen (`nl.json`, `tr.json`, `en.json`) en taalinstellingen. |

@@ -19,7 +19,7 @@ function points(result: ReturnType<typeof scoreHand>, id: string) {
   return result.players.find((p) => p.playerId === id)!.points;
 }
 
-/** Exacte kopie van calculatePenalty() uit het 101 Arena-prototype (index.html), ter controle. */
+/** Exacte kopie van calculatePenalty() uit het 101 Arena-prototype (verwijderd in 0.8.0, terug te vinden onder branch archief-101-arena-prototype), ter controle. */
 function prototypePenalty(state: "opened" | "pair" | "closed", handSum: number, finish: string, okeyLeft: boolean) {
   let base = state === "closed" ? 202 : handSum || 0;
   if (okeyLeft) base += 101;
@@ -214,5 +214,29 @@ describe("scoreMatch en scoreSeries", () => {
     const b = scoreMatch(rules, Array(11).fill(winB));
     expect(scoreSeries(rules, [a, b], ["A", "B"])).toEqual({ matchWins: { A: 1, B: 1 }, complete: false, winnerTeamId: null });
     expect(scoreSeries(rules, [a, b, a], ["A", "B"])).toEqual({ matchWins: { A: 2, B: 1 }, complete: true, winnerTeamId: "A" });
+  });
+});
+
+import { sanitizeRuleSet101 } from "./sanitize";
+describe("regels per zaak (sanitize)", () => {
+  it("lege invoer = standaardregels", () => {
+    expect(sanitizeRuleSet101({})).toEqual(rules);
+    expect(sanitizeRuleSet101(null).id).toBe(rules.id);
+  });
+  it("aangepaste waarde → id 'custom', rest blijft standaard", () => {
+    const r = sanitizeRuleSet101({ unopenedPenalty: 150, multiplyUnopenedPenalty: false });
+    expect(r.id).toBe("custom");
+    expect(r.unopenedPenalty).toBe(150);
+    expect(r.multiplyUnopenedPenalty).toBe(false);
+    expect(r.okeyLeftPenalty).toBe(rules.okeyLeftPenalty);
+  });
+  it("onzin en grenzen worden opgevangen", () => {
+    const r = sanitizeRuleSet101({ handsPerMatch: 0, pairsOpenerMultiplier: -3, unopenedPenalty: "abc", finishMultipliers: { okey: 999 }, teams: 7, playersPerTeam: 9 });
+    expect(r.handsPerMatch).toBe(1);
+    expect(r.pairsOpenerMultiplier).toBe(1);
+    expect(r.unopenedPenalty).toBe(rules.unopenedPenalty);
+    expect(r.finishMultipliers.okey).toBe(64);
+    expect(r.teams).toBe(2);
+    expect(r.playersPerTeam).toBe(2);
   });
 });

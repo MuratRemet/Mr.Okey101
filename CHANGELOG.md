@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 · 2026-12-12
+
+- **Instellingen per zaak** (`/nl/business/<id>/settings`, knop ⚙ Instellingen in het dashboard; alleen de eigenaar kan wijzigen):
+  - Naam van de zaak.
+  - Overname: na hoeveel minuten zonder activiteit, en de reactietijd voor "Wij spelen nog"; wanneer een wachtende sessie vervalt.
+  - **Score-bevestiging verplicht** ja/nee: bij "ja" kan de volgende hand pas na bevestiging door een medespeler.
+  - **Eigen spelregels 101** (alle waarden en keuzes, met "Standaardregels herstellen"). Nieuwe spellen krijgen een kopie van de regels; lopende spellen houden hun regels.
+- **101 Arena-prototype verwijderd** (op verzoek van Murat): `index.html`, de kopie in `public/prototype/` en de link op de startpagina. Bewaard in de branch `archief-101-arena-prototype`.
+- Startpagina: de uitgeschakelde knop "Tafel scannen" is vervangen door de uitleg "Scan de QR-code op je tafel met de camera van je telefoon".
+- Getest: 152 automatische tests (o.a. regels opschonen en grenzen) en een browsertest: regels aanpassen → nieuw spel gebruikt 150 als straf voor niet openen; bevestiging verplicht blokkeert de volgende hand tot een medespeler bevestigt.
+
 ## 0.7.0 · 2026-12-12
 
 - **Spelen aan tafel** (backlog D1–D7, F1–F2), in NL/TR/EN:

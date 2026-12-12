@@ -10,9 +10,8 @@
   "hero": {
     "title": "Okey. Anytime. Anywhere.",
     "lead": "Speel Okey en 101 Okey aan een echte tafel met echte stenen. OQTime regelt de rest: tafel verbinden, scores bijhouden en straks ook bestellen en afrekenen.",
-    "primary": "Tafel scannen",
-    "primaryNote": "Binnenkort beschikbaar",
-    "secondary": "Bekijk het 101 Arena-prototype",
+    "primary": "Scan de QR-code op je tafel",
+    "primaryNote": "met de camera van je telefoon",
     "scoreboard": "Scorebord 101 (demo)"
   },
   "steps": {
@@ -100,7 +99,20 @@
     "sinceMin": "actief {n} min geleden",
     "release": "Tafel vrijgeven",
     "releaseReason": "Reden (verplicht)",
-    "releaseConfirm": "Tafel {label} vrijgeven? Het lopende spel wordt afgesloten en bewaard. Rekeningen blijven staan."
+    "releaseConfirm": "Tafel {label} vrijgeven? Het lopende spel wordt afgesloten en bewaard. Rekeningen blijven staan.",
+    "settings": "Instellingen",
+    "settingsTitle": "Instellingen – {business}",
+    "gameplay": "Spelen aan tafel",
+    "takeoverInactivity": "Overname mogelijk na (minuten zonder activiteit)",
+    "takeoverResponse": "Reactietijd voor “Wij spelen nog” (minuten)",
+    "waitingExpiry": "Wachtende sessie vervalt na (minuten)",
+    "confirmRequired": "Medespeler moet elke hand bevestigen voordat de volgende hand kan",
+    "rulesSection": "Spelregels 101 (teams)",
+    "rulesNote": "Nieuwe regels gelden voor nieuwe spellen. Lopende spellen houden de regels waarmee ze begonnen.",
+    "saveSettings": "Instellingen opslaan",
+    "readOnly": "Alleen de eigenaar kan instellingen wijzigen.",
+    "rulesStandard": "Standaardregels",
+    "rulesCustom": "Eigen regels van deze zaak"
   },
   "install": {
     "title": "Zet OQTime op je telefoon",
@@ -343,8 +355,10 @@
       "tableNotFound": "Deze QR-code is niet (meer) geldig.",
       "businessInactive": "Deze zaak is tijdelijk niet actief.",
       "unavailable": "Tijdelijk niet beschikbaar.",
-      "unknown": "Er ging iets mis. Probeer het opnieuw."
-    }
+      "unknown": "Er ging iets mis. Probeer het opnieuw.",
+      "confirmFirst": "Eerst moet een medespeler de vorige hand bevestigen."
+    },
+    "confirmFirstNote": "Bevestig eerst de vorige hand (instelling van deze zaak)."
   },
   "homeBusiness": {
     "title": "Voor cafés, theehuizen en verenigingen",

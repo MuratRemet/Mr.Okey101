@@ -66,11 +66,16 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
             {t.yourRole}: {t.roles[b.role]} · {b.country} · {b.currency}
           </p>
         </div>
-        {manageQr && tableCount > 0 && (
-          <Link href={`/${lang}/business/${b.id}/qr`} className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-5 font-bold text-white">
-            {t.printQr}
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/${lang}/business/${b.id}/settings`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+            ⚙ {t.settings}
           </Link>
-        )}
+          {manageQr && tableCount > 0 && (
+            <Link href={`/${lang}/business/${b.id}/qr`} className="inline-flex min-h-12 items-center rounded-2xl bg-navy px-5 font-bold text-white">
+              {t.printQr}
+            </Link>
+          )}
+        </div>
       </div>
 
       {b.locations.map((l) => (

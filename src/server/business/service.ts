@@ -2,7 +2,8 @@ import "server-only";
 import { randomBytes, randomUUID } from "node:crypto";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
-import type { MemberRole } from "@/server/db/schema";
+import type { BusinessSettings, MemberRole } from "@/server/db/schema";
+import { okey101TeamsArena, sanitizeRuleSet101, type RuleSet101 } from "@/server/game-engine";
 import { appUrl } from "@/server/auth/service";
 import { can, type Permission } from "./permissions";
 import { cleanText, compareLabels } from "./labels";
@@ -308,4 +309,72 @@ export async function getTableByCode(code: string): Promise<PublicTable | null> 
     blocked: row.blocked,
     businessActive: row.businessStatus === "active",
   };
+}
+
+// ── Instellingen per zaak ──────────────────────────────────────────────
+
+export const SETTING_DEFAULTS = {
+  takeoverInactivityMinutes: 10,
+  takeoverResponseMinutes: 10,
+  waitingSessionExpiryMinutes: 15,
+  scoreConfirmationRequired: false,
+};
+
+export interface BusinessSettingsView {
+  name: string;
+  takeoverInactivityMinutes: number;
+  takeoverResponseMinutes: number;
+  waitingSessionExpiryMinutes: number;
+  scoreConfirmationRequired: boolean;
+  rules101: RuleSet101;
+  canEdit: boolean;
+}
+
+/** Regels die een nieuw spel in deze zaak krijgt: eigen regels van de zaak, anders de standaard. */
+export function rulesForBusiness(settings: BusinessSettings | null): RuleSet101 {
+  return settings?.rules101 ? sanitizeRuleSet101(settings.rules101) : okey101TeamsArena;
+}
+
+export async function getBusinessSettings(userId: string, businessId: string): Promise<BusinessSettingsView> {
+  const role = await requirePermission(userId, businessId, "business.view");
+  const [b] = await getDb().select().from(businesses).where(eq(businesses.id, businessId)).limit(1);
+  if (!b) throw new AccessDenied();
+  const st = { ...SETTING_DEFAULTS, ...(b.settings ?? {}) };
+  return {
+    name: b.name,
+    takeoverInactivityMinutes: st.takeoverInactivityMinutes,
+    takeoverResponseMinutes: st.takeoverResponseMinutes,
+    waitingSessionExpiryMinutes: st.waitingSessionExpiryMinutes,
+    scoreConfirmationRequired: st.scoreConfirmationRequired,
+    rules101: rulesForBusiness(b.settings),
+    canEdit: can(role, "business.edit"),
+  };
+}
+
+const clampInt = (v: unknown, min: number, max: number, fallback: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.floor(n))) : fallback;
+};
+
+/** Slaat de instellingen op. Gelden voor nieuwe spellen; lopende spellen houden hun regels. */
+export async function updateBusinessSettings(
+  userId: string,
+  businessId: string,
+  input: { name: string; takeoverInactivityMinutes: unknown; takeoverResponseMinutes: unknown; waitingSessionExpiryMinutes: unknown; scoreConfirmationRequired: boolean; rules101: unknown },
+) {
+  await requirePermission(userId, businessId, "business.edit");
+  const name = cleanText(input.name, 120);
+  if (name.length < 2) throw new InvalidInput("nameRequired");
+  const [b] = await getDb().select().from(businesses).where(eq(businesses.id, businessId)).limit(1);
+  const rules = sanitizeRuleSet101(input.rules101);
+  const settings: BusinessSettings = {
+    ...(b.settings ?? {}),
+    takeoverInactivityMinutes: clampInt(input.takeoverInactivityMinutes, 2, 240, SETTING_DEFAULTS.takeoverInactivityMinutes),
+    takeoverResponseMinutes: clampInt(input.takeoverResponseMinutes, 1, 120, SETTING_DEFAULTS.takeoverResponseMinutes),
+    waitingSessionExpiryMinutes: clampInt(input.waitingSessionExpiryMinutes, 5, 240, SETTING_DEFAULTS.waitingSessionExpiryMinutes),
+    scoreConfirmationRequired: input.scoreConfirmationRequired,
+    rules101: rules.id === okey101TeamsArena.id ? undefined : rules,
+  };
+  await getDb().update(businesses).set({ name, settings }).where(eq(businesses.id, businessId));
+  await audit(businessId, userId, "business.settings", "business", businessId, { rules: rules.id, confirmation: input.scoreConfirmationRequired });
 }

@@ -102,6 +102,10 @@ export interface BusinessSettings {
   takeoverResponseMinutes?: number; // standaard 10
   waitingSessionExpiryMinutes?: number; // standaard 15
   defaultRuleSetId?: string;
+  /** Eigen regels voor 101 in teams (zie sanitizeRuleSet101). Ontbreekt = standaardregels. */
+  rules101?: RuleSet101;
+  /** Moet een medespeler elke hand bevestigen voordat de volgende hand kan? Standaard nee. */
+  scoreConfirmationRequired?: boolean;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;

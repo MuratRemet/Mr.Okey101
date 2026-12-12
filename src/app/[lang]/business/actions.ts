@@ -17,6 +17,7 @@ import {
   createTables,
   replaceQrCode,
   setTableBlocked,
+  updateBusinessSettings,
 } from "@/server/business/service";
 import { TableError, releaseTable } from "@/server/table/service";
 
@@ -127,6 +128,30 @@ export async function itemAction(lang: string, businessId: string, _prev: FormSt
       default:
         return { status: "error", error: "unknown" };
     }
+    refresh();
+    return { status: "ok", message: "saved" };
+  } catch (e) {
+    return toState(e);
+  }
+}
+
+export async function updateSettingsAction(lang: string, businessId: string, _prev: FormState, fd: FormData): Promise<FormState> {
+  try {
+    const user = await requireUser(lang);
+    let rules: unknown = null;
+    try {
+      rules = JSON.parse(str(fd, "rules101"));
+    } catch {
+      rules = null;
+    }
+    await updateBusinessSettings(user.id, businessId, {
+      name: str(fd, "name"),
+      takeoverInactivityMinutes: str(fd, "takeoverInactivityMinutes"),
+      takeoverResponseMinutes: str(fd, "takeoverResponseMinutes"),
+      waitingSessionExpiryMinutes: str(fd, "waitingSessionExpiryMinutes"),
+      scoreConfirmationRequired: fd.get("scoreConfirmationRequired") === "on",
+      rules101: rules,
+    });
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {

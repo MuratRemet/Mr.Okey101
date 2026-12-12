@@ -24,6 +24,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Sla interne Next.js-paden en bestanden met een extensie over (iconen, manifest, prototype).
+  // Sla interne Next.js-paden en bestanden met een extensie over (iconen, manifest).
   matcher: ["/((?!_next|api|.*\\..*).*)"],
 };

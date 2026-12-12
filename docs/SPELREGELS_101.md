@@ -1,7 +1,7 @@
 # Spelregels 101 Okey in teams (regelset "101 Arena")
 
 **Status: voorlopig, wacht op bevestiging door Murat.**
-Bron: de Turkse toernooiregels in het 101 Arena-prototype (`index.html`, onderdeel "Eşli 101 Turnuva Kuralları").
+Bron: de Turkse toernooiregels in het 101 Arena-prototype (onderdeel "Eşli 101 Turnuva Kuralları"; verwijderd in 0.8.0, terug te vinden in de branch `archief-101-arena-prototype`).
 In de code staan deze regels als instellingen in `src/server/game-engine/rulesets/okey101-teams-arena.ts`.
 
 ## Opzet

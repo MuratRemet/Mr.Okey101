@@ -10,9 +10,8 @@
   "hero": {
     "title": "Okey. Anytime. Anywhere.",
     "lead": "Play Okey and 101 Okey at a real table with real tiles. OQTime handles the rest: connect to the table, keep score, and soon order and pay.",
-    "primary": "Scan a table",
-    "primaryNote": "Coming soon",
-    "secondary": "View the 101 Arena prototype",
+    "primary": "Scan the QR code on your table",
+    "primaryNote": "with your phone camera",
     "scoreboard": "101 Scoreboard (demo)"
   },
   "steps": {
@@ -100,7 +99,20 @@
     "sinceMin": "active {n} min ago",
     "release": "Release table",
     "releaseReason": "Reason (required)",
-    "releaseConfirm": "Release table {label}? The current game is closed and saved. Bills stay open."
+    "releaseConfirm": "Release table {label}? The current game is closed and saved. Bills stay open.",
+    "settings": "Settings",
+    "settingsTitle": "Settings – {business}",
+    "gameplay": "Playing at the table",
+    "takeoverInactivity": "Takeover possible after (minutes without activity)",
+    "takeoverResponse": "Response time for “We are still playing” (minutes)",
+    "waitingExpiry": "Waiting session expires after (minutes)",
+    "confirmRequired": "Another player must confirm each hand before the next hand",
+    "rulesSection": "101 rules (teams)",
+    "rulesNote": "New rules apply to new games. Running games keep the rules they started with.",
+    "saveSettings": "Save settings",
+    "readOnly": "Only the owner can change settings.",
+    "rulesStandard": "Standard rules",
+    "rulesCustom": "This venue's own rules"
   },
   "install": {
     "title": "Put OQTime on your phone",
@@ -343,8 +355,10 @@
       "tableNotFound": "This QR code is not (or no longer) valid.",
       "businessInactive": "This venue is temporarily inactive.",
       "unavailable": "Temporarily unavailable.",
-      "unknown": "Something went wrong. Please try again."
-    }
+      "unknown": "Something went wrong. Please try again.",
+      "confirmFirst": "Another player must confirm the previous hand first."
+    },
+    "confirmFirstNote": "Confirm the previous hand first (venue setting)."
   },
   "homeBusiness": {
     "title": "For cafés, tea houses and clubs",
