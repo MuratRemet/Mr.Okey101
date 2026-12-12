@@ -1,23 +1,19 @@
-// Voert openstaande databasemigraties uit (map drizzle/) bij het starten van de app.
-// Zonder DATABASE_URL wordt deze stap overgeslagen, zodat de site ook zonder database blijft werken.
+// Handmatig migraties uitvoeren: `npm run db:migrate` (met DATABASE_URL ingesteld).
+// Normaal gebeurt dit automatisch bij het starten van de server (src/instrumentation.ts).
+import path from "node:path";
 import { drizzle } from "drizzle-orm/mysql2";
 import { migrate } from "drizzle-orm/mysql2/migrator";
 import mysql from "mysql2/promise";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
-  console.log("[migrate] Geen DATABASE_URL ingesteld: migraties overgeslagen.");
-  process.exit(0);
+  console.error("[migrate] Stel eerst DATABASE_URL in.");
+  process.exit(1);
 }
-
-let connection;
+const connection = await mysql.createConnection({ uri: url, multipleStatements: true });
 try {
-  connection = await mysql.createConnection({ uri: url, multipleStatements: true });
-  await migrate(drizzle(connection), { migrationsFolder: new URL("../drizzle", import.meta.url).pathname });
+  await migrate(drizzle(connection), { migrationsFolder: path.join(process.cwd(), "drizzle") });
   console.log("[migrate] Database is bijgewerkt.");
-} catch (error) {
-  // De site start toch, zodat een verkeerde instelling niet de hele site platlegt. /api/health toont dan "error".
-  console.error("[migrate] Migratie mislukt:", error instanceof Error ? error.message : error);
 } finally {
-  await connection?.end();
+  await connection.end();
 }

@@ -23,7 +23,7 @@ export async function GET() {
     }
   }
   return Response.json(
-    { ok: database !== "error", app: "oqtime", version: process.env.npm_package_version ?? null, database, migrations },
+    { ok: database !== "error", app: "oqtime", version: process.env.OQTIME_VERSION ?? null, database, migrations },
     { status: database === "error" ? 503 : 200, headers: { "Cache-Control": "no-store" } },
   );
 }

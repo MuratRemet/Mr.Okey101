@@ -47,4 +47,4 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Wat:** de koppeling met de database gaat via Drizzle ORM met de `mysql2`-driver.
 - **Waarom:** Prisma 7 heeft een apart programma (schema-engine) nodig dat bij installatie wordt gedownload. Dat was in de ontwikkelomgeving geblokkeerd, en Hostinger blokkeerde eerder ook al iets tijdens de build. Drizzle is puur JavaScript, maakt leesbare SQL-migraties en heeft dit risico niet. Gekozen door Murat op 12-12-2026.
 - **Alternatieven:** Prisma (zoals in de Master Prompt), Kysely.
-- **Gevolgen:** schema in `src/server/db/schema.ts`, migraties in `drizzle/`, migraties lopen automatisch bij `npm start` (`scripts/migrate.mjs`). Lukt een migratie niet, dan start de site toch en meldt `/api/health` de fout.
+- **Gevolgen:** schema in `src/server/db/schema.ts`, migraties in `drizzle/`, migraties lopen automatisch bij het starten van de server (`src/instrumentation.ts`). Lukt een migratie niet, dan start de site toch en meldt `/api/health` de fout.

@@ -31,7 +31,7 @@ Je hebt Node.js 22 of nieuwer nodig.
 npm install      # eenmalig: installeert de onderdelen
 npm run dev      # start de site op http://localhost:3000
 npm run build    # maakt de productieversie (doet Hostinger ook)
-npm start        # voert databasemigraties uit (als DATABASE_URL bestaat) en draait de productieversie
+npm start        # draait de productieversie (voert bij het starten ook databasemigraties uit)
 npm test         # automatische tests
 ```
 

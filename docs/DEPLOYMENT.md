@@ -43,7 +43,7 @@ OQTime is een Node.js-app (Next.js). Hostinger bouwt hem rechtstreeks vanuit Git
 6. Controleer `https://oqtime.muratremet.com/api/health`. Goed is: `"database":"connected"` en `"migrations":1` (of hoger).
    - `"not_configured"`: de omgevingsvariabele ontbreekt of heeft een typfout in de naam.
    - `"error"`: gebruikersnaam, wachtwoord, host of databasenaam klopt niet. De site blijft wel gewoon werken.
-   - `"migrations":0`: de tabellen zijn niet aangemaakt. Het startcommando moet `npm start` zijn, niet `next start`.
+   - `"migrations":0`: de tabellen zijn niet aangemaakt. Kijk in de runtime-logs van Hostinger naar regels met `[migrate]`.
 
 ## 2. Android-app
 

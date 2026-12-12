@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 · 2026-12-12
+
+- Databasemigraties lopen nu bij het starten van de server zelf (`src/instrumentation.ts`), want Hostinger start de app met `next start` en niet met `npm start`. Daardoor werden de tabellen eerst niet aangemaakt (`/api/health` gaf `"migrations":0`).
+- `/api/health` toont nu ook het versienummer.
+
 ## 0.4.0 · 2026-12-12
 
 - Database voor Fase 1: **MySQL bij Hostinger** met **Drizzle ORM** (zie D-006 en D-007).
