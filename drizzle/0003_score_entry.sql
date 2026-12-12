@@ -1,0 +1,1 @@
+ALTER TABLE `game_sessions` ADD `score_entry` enum('everyone','host') DEFAULT 'everyone' NOT NULL;

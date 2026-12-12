@@ -32,6 +32,8 @@ const DEFAULTS: Required<Pick<BusinessSettings, "takeoverInactivityMinutes" | "t
 const TAKEOVER_COOLDOWN_MIN = 30;
 const ACTIVITY_WRITE_EVERY_MS = 60_000;
 const MIN = 60_000;
+/** Na zoveel tijd zonder teken van leven van de host mag een andere speler de hostrol (scores invoeren) overnemen. */
+const HOST_AWAY_MS = 3 * 60_000;
 
 type Db = ReturnType<typeof getDb>;
 type SessionRow = typeof tableSessions.$inferSelect;
@@ -214,12 +216,26 @@ export async function getTableState(code: string, v: Viewer): Promise<TableState
   // Spel: alleen zichtbaar voor deelnemers (scores zijn geen openbare informatie)
   if (session.status === "playing" && me?.status === "accepted") {
     const game = await activeGame(db, session.id);
-    if (game) state.game = { ...(await buildGameState(db, game, parts, me.id)), confirmationRequired: !!t.business.settings?.scoreConfirmationRequired };
+    if (game) {
+      const host = parts.find((p) => p.id === session.hostParticipantId);
+      state.game = {
+        ...(await buildGameState(db, game, parts, me.id)),
+        confirmationRequired: !!t.business.settings?.scoreConfirmationRequired,
+        scoreEntry: game.scoreEntry,
+        hostName: host?.displayName ?? null,
+        hostAway: !host || !host.lastSeenAt || Date.now() - host.lastSeenAt.getTime() > HOST_AWAY_MS,
+      };
+    }
   }
   return state;
 }
 
-async function buildGameState(db: Db, game: typeof gameSessions.$inferSelect, parts: ParticipantRow[], meId: string): Promise<Omit<NonNullable<TableState["game"]>, "confirmationRequired">> {
+async function buildGameState(
+  db: Db,
+  game: typeof gameSessions.$inferSelect,
+  parts: ParticipantRow[],
+  meId: string,
+): Promise<Omit<NonNullable<TableState["game"]>, "confirmationRequired" | "scoreEntry" | "hostName" | "hostAway">> {
   const rules = game.rules as RuleSet101;
   const players = await db.select().from(gamePlayers).where(eq(gamePlayers.gameSessionId, game.id)).orderBy(asc(gamePlayers.seat));
   const hands = await db.select().from(gameHands).where(eq(gameHands.gameSessionId, game.id)).orderBy(asc(gameHands.matchNo), asc(gameHands.handNo));
@@ -354,7 +370,7 @@ export async function leaveSession(code: string, v: Viewer) {
   await audit(db, t.business.id, v.userId, "session.leave", "table_session", session.id);
 }
 
-export async function startGame(code: string, v: Viewer, requestedMode: GameMode = "teams") {
+export async function startGame(code: string, v: Viewer, requestedMode: GameMode = "teams", scoreEntry: "everyone" | "host" = "everyone") {
   const { db, t, session, parts, me } = await loadSessionForViewer(code, v);
   if (!me || session.hostParticipantId !== me.id) throw new TableError("notHost");
   if (session.status !== "waiting") throw new TableError("gameStarted");
@@ -380,6 +396,7 @@ export async function startGame(code: string, v: Viewer, requestedMode: GameMode
       tableSessionId: session.id,
       gameType: "okey101",
       mode,
+      scoreEntry,
       ruleSetId: rules.id,
       ruleSetVersion: rules.version,
       rules,
@@ -389,7 +406,7 @@ export async function startGame(code: string, v: Viewer, requestedMode: GameMode
       await tx.insert(gamePlayers).values({ id: randomUUID(), gameSessionId: gameId, participantId: p.id, teamId: teamIds[i], seat: i + 1 });
     }
   });
-  await audit(db, t.business.id, v.userId, "game.start", "game_session", gameId, { mode, players: accepted.length });
+  await audit(db, t.business.id, v.userId, "game.start", "game_session", gameId, { mode, players: accepted.length, scoreEntry });
 }
 
 /** Teams wisselen vóór de start: zet een speler op een andere stoel (host). */
@@ -422,6 +439,7 @@ async function requirePlaying(code: string, v: Viewer) {
 
 export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
   const { db, t, session, me, game } = await requirePlaying(code, v);
+  if (game.scoreEntry === "host" && session.hostParticipantId !== me.id) throw new TableError("hostOnly");
   const rules = game.rules as RuleSet101;
   const players = await db.select().from(gamePlayers).where(eq(gamePlayers.gameSessionId, game.id));
   const ids = new Set(players.map((p) => p.participantId));
@@ -479,6 +497,16 @@ export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
   });
   await touch(db, session, me, true);
   await audit(db, t.business.id, v.userId, sub.handId ? "hand.edit" : "hand.add", "game_session", game.id);
+}
+
+/** De host is weg (telefoon leeg, vertrokken): een andere speler neemt de hostrol over, zodat het spel niet vastloopt. */
+export async function claimHost(code: string, v: Viewer) {
+  const { db, t, session, parts, me } = await requirePlaying(code, v);
+  if (session.hostParticipantId === me.id) return;
+  const host = parts.find((p) => p.id === session.hostParticipantId);
+  if (host && host.status === "accepted" && host.lastSeenAt && Date.now() - host.lastSeenAt.getTime() <= HOST_AWAY_MS) throw new TableError("hostActive");
+  await db.update(tableSessions).set({ hostParticipantId: me.id, lastActivityAt: new Date() }).where(eq(tableSessions.id, session.id));
+  await audit(db, t.business.id, v.userId, "session.host_takeover", "table_session", session.id, { from: host?.id ?? null, to: me.id });
 }
 
 export async function confirmHand(code: string, v: Viewer, handId: string) {

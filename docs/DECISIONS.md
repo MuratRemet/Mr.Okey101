@@ -74,3 +74,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Waarom:** Prisma 7 heeft een apart programma (schema-engine) nodig dat bij installatie wordt gedownload. Dat was in de ontwikkelomgeving geblokkeerd, en Hostinger blokkeerde eerder ook al iets tijdens de build. Drizzle is puur JavaScript, maakt leesbare SQL-migraties en heeft dit risico niet. Gekozen door Murat op 12-12-2026.
 - **Alternatieven:** Prisma (zoals in de Master Prompt), Kysely.
 - **Gevolgen:** schema in `src/server/db/schema.ts`, migraties in `drizzle/`, migraties lopen automatisch bij het starten van de server (`src/instrumentation.ts`). Lukt een migratie niet, dan start de site toch en meldt `/api/health` de fout.
+
+## D-012 – Score-invoer door host en rekenhulp (12-12-2026)
+
+- Per spel kiest de host: iedereen voert in (standaard) of alleen de host. Server controleert dit (`hostOnly`). Host 3 minuten weg → andere speler mag overnemen.
+- Rekenhulp rekent alleen in de browser met de eigen stenen van de speler; niets wordt opgeslagen op de server (wel lokaal op het toestel).
+- Camera-herkenning van stenen: uitgesteld naar Fase 5 (AI Vision). De rekenhulp krijgt dan dezelfde stenenlijst van de camera.
+- Later: instelling per zaak om de rekenhulp uit te zetten (bijv. bij toernooien).

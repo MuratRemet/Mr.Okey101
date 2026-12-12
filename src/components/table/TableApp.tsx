@@ -5,6 +5,7 @@ import { scoreHand, type ExtraPenaltyKind, type FinishType, type HandInput, type
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { HandSubmission, TableState } from "@/server/table/types";
 import * as actions from "@/app/[lang]/t/[code]/actions";
+import { Calculator } from "@/components/calc/Calculator";
 
 type T = Dictionary["table"];
 type S = Dictionary["score"];
@@ -17,7 +18,7 @@ const primary = `${btn} bg-orange text-navy`;
 const secondary = `${btn} bg-white text-ink ring-1 ring-black/10`;
 const card = "rounded-3xl bg-white p-5 ring-1 ring-black/5";
 
-export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: T; s: S }) {
+export function TableApp({ code, lang, t, s, c }: { code: string; lang: string; t: T; s: S; c: Dictionary["calc"] }) {
   const [state, setState] = useState<TableState | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -25,6 +26,7 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
   const [busy, setBusy] = useState(false);
   const [wasParticipant, setWasParticipant] = useState(false);
   const [mode, setMode] = useState<"teams" | "solo">("teams");
+  const [scoreEntry, setScoreEntry] = useState<"everyone" | "host">("everyone");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async () => {
@@ -222,9 +224,22 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
               </ul>
             </div>
           )}
+          {me.isHost && (
+            <fieldset>
+              <legend className="mb-1 text-sm font-bold">{t.entryTitle}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(["everyone", "host"] as const).map((e) => (
+                  <label key={e} className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-bold ring-1 ${scoreEntry === e ? "bg-navy text-white ring-navy" : "bg-white ring-black/10"}`}>
+                    <input type="radio" name="scoreEntry" value={e} checked={scoreEntry === e} onChange={() => setScoreEntry(e)} className="sr-only" />
+                    {e === "everyone" ? t.entryEveryone : t.entryHost}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <div className="flex flex-wrap gap-2">
             {me.isHost && (
-              <button className={primary} disabled={busy || count < session.minPlayers} onClick={() => act(() => actions.startGameAction(code, effectiveMode))}>
+              <button className={primary} disabled={busy || count < session.minPlayers} onClick={() => act(() => actions.startGameAction(code, effectiveMode, scoreEntry))}>
                 {t.startGame}
               </button>
             )}
@@ -249,7 +264,7 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
             <button className="min-h-12 rounded-2xl bg-purple px-5 font-bold text-white" disabled={busy} onClick={() => act(() => actions.stillPlayingAction(code))}>{t.stillPlaying}</button>
           </div>
         )}
-        <LiveScoreboard code={code} game={state.game} t={t} s={s} busy={busy} act={act} />
+        <LiveScoreboard code={code} game={state.game} isHost={me.isHost} t={t} s={s} c={c} busy={busy} act={act} />
       </>
     );
   }
@@ -366,18 +381,24 @@ type Game = NonNullable<TableState["game"]>;
 function LiveScoreboard({
   code,
   game,
+  isHost,
   t,
   s,
+  c,
   busy,
   act,
 }: {
   code: string;
   game: Game;
+  isHost: boolean;
   t: T;
   s: S;
+  c: Dictionary["calc"];
   busy: boolean;
   act: (fn: () => Promise<actions.TableActionResult>) => Promise<boolean>;
 }) {
+  const canEdit = game.scoreEntry === "everyone" || isHost;
+  const [calcOpen, setCalcOpen] = useState(false);
   const [editing, setEditing] = useState<{ handId: string | null; revision: number | null; input: HandInput | null; label: string } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const nameOf = (id: string) => game.players.find((p) => p.id === id)?.name ?? "?";
@@ -391,6 +412,18 @@ function LiveScoreboard({
   const current = game.hands.filter((h) => h.matchNo === game.currentMatch);
   const waitingForConfirm = game.confirmationRequired && game.hands.some((h) => !h.confirmedBy);
   const canAdd = !game.seriesComplete;
+
+  if (calcOpen) {
+    return (
+      <section aria-labelledby="calc-h" className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 id="calc-h" className="text-xl font-extrabold">{c.title}</h3>
+          <button className={secondary} onClick={() => setCalcOpen(false)}>{c.close}</button>
+        </div>
+        <Calculator t={c} openingMinimum={game.rules.openingMinimum} pairsToOpen={game.rules.pairsToOpen} />
+      </section>
+    );
+  }
 
   if (editing) {
     return (
@@ -454,9 +487,11 @@ function LiveScoreboard({
                         {t.confirm}
                       </button>
                     )}
-                    <button className="min-h-10 rounded-xl px-3 text-sm font-semibold text-purple ring-1 ring-black/10" disabled={busy} onClick={() => setEditing({ handId: h.id, revision: h.revision, input: h.input, label: fill(t.editHand, { n: h.handNo }) })}>
-                      {t.edit}
-                    </button>
+                    {canEdit && (
+                      <button className="min-h-10 rounded-xl px-3 text-sm font-semibold text-purple ring-1 ring-black/10" disabled={busy} onClick={() => setEditing({ handId: h.id, revision: h.revision, input: h.input, label: fill(t.editHand, { n: h.handNo }) })}>
+                        {t.edit}
+                      </button>
+                    )}
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-muted">
@@ -478,12 +513,26 @@ function LiveScoreboard({
         )}
       </div>
 
+      {game.scoreEntry === "host" && (
+        <div className="rounded-2xl bg-purple/10 px-4 py-3 text-sm">
+          <p className="font-semibold text-purple">{isHost ? t.youEnter : fill(t.hostEnters, { name: game.hostName ?? "?" })}</p>
+          {!isHost && game.hostAway && (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span>{fill(t.hostAway, { name: game.hostName ?? "?" })}</span>
+              <button className="min-h-11 rounded-xl bg-purple px-4 font-bold text-white" disabled={busy} onClick={() => act(() => actions.claimHostAction(code))}>{t.claimHost}</button>
+            </div>
+          )}
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
-        {canAdd && (
+        {canAdd && canEdit && (
           <button className={primary} disabled={busy || waitingForConfirm} onClick={() => setEditing({ handId: null, revision: null, input: null, label: t.enterHand })}>
             {t.enterHand}
           </button>
         )}
+        <button className={secondary} onClick={() => setCalcOpen(true)}>
+          🧮 {c.open}
+        </button>
         <button
           className={secondary}
           disabled={busy}

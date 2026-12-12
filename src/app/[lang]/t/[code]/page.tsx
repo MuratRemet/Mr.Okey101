@@ -21,7 +21,7 @@ async function Page({ params }: { params: Promise<{ lang: string; code: string }
   const dict = await getDictionary(lang);
   return (
     <PageShell lang={lang} title="OQTime">
-      <TableApp code={code} lang={lang} t={dict.table} s={dict.score} />
+      <TableApp code={code} lang={lang} t={dict.table} s={dict.score} c={dict.calc} />
     </PageShell>
   );
 }

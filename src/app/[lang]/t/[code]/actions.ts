@@ -39,8 +39,11 @@ export async function leaveSessionAction(code: string) {
 export async function moveSeatAction(code: string, participantId: string, direction: -1 | 1) {
   return run("seat", (v) => table.moveSeat(code, v, participantId, direction));
 }
-export async function startGameAction(code: string, mode: "teams" | "solo") {
-  return run("startGame", (v) => table.startGame(code, v, mode === "solo" ? "solo" : "teams"));
+export async function startGameAction(code: string, mode: "teams" | "solo", scoreEntry: "everyone" | "host" = "everyone") {
+  return run("startGame", (v) => table.startGame(code, v, mode === "solo" ? "solo" : "teams", scoreEntry === "host" ? "host" : "everyone"));
+}
+export async function claimHostAction(code: string) {
+  return run("claimHost", (v) => table.claimHost(code, v));
 }
 export async function saveHandAction(code: string, hand: HandSubmission) {
   return run("hand", (v) => table.saveHand(code, v, hand));

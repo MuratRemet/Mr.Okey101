@@ -46,6 +46,11 @@ export interface TableState {
     seriesWinner: string | null;
     /** Moet elke hand door een medespeler bevestigd worden voordat de volgende kan? (instelling van de zaak) */
     confirmationRequired: boolean;
+    /** "host": alleen de host voert handen in; de anderen kijken live mee. */
+    scoreEntry: "everyone" | "host";
+    hostName: string | null;
+    /** Host al een paar minuten niet gezien: een andere speler mag de hostrol overnemen. */
+    hostAway: boolean;
   };
   takeover: null | { status: "open" | "still_playing"; respondBy: string; mine: boolean; canClaim: boolean; requesterName: string };
   canRequestTakeover: boolean;

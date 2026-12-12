@@ -68,6 +68,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               >
                 {dict.hero.scoreboard}
               </Link>
+              <Link
+                href={`/${lang}/calculator`}
+                className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/30 px-7 font-bold text-white hover:bg-white/10"
+              >
+                {dict.hero.calculator}
+              </Link>
             </div>
           </div>
         </section>

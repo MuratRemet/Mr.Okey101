@@ -12,3 +12,4 @@ import type { RuleSet101 } from "./types";
 export const ruleSets: Record<string, RuleSet101> = {
   [okey101TeamsArena.id]: okey101TeamsArena,
 };
+export { analyzeHand, countPairs, COLORS, type Tile, type TileColor, type Meld, type HandAnalysis } from "./tiles";

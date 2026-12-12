@@ -12,7 +12,8 @@
     "lead": "Gerçek masada, gerçek taşlarla Okey ve 101 Okey oyna. Gerisini OQTime halleder: masaya bağlan, skorları tut, yakında sipariş ver ve hesabı öde.",
     "primary": "Masandaki QR kodunu okut",
     "primaryNote": "telefonunun kamerasıyla",
-    "scoreboard": "101 Skor Tablosu (demo)"
+    "scoreboard": "101 Skor Tablosu (demo)",
+    "calculator": "Hesap yardımcısı: açabilir miyim?"
   },
   "steps": {
     "title": "Nasıl çalışır",
@@ -357,7 +358,9 @@
       "businessInactive": "Bu işletme şu anda aktif değil.",
       "unavailable": "Şu anda kullanılamıyor.",
       "unknown": "Bir şeyler ters gitti. Tekrar dene.",
-      "confirmFirst": "Önce başka bir oyuncu önceki eli onaylamalı."
+      "confirmFirst": "Önce başka bir oyuncu önceki eli onaylamalı.",
+      "hostOnly": "Bu oyunda skorları sadece ev sahibi girer.",
+      "hostActive": "Ev sahibi hâlâ aktif."
     },
     "confirmFirstNote": "Önce önceki eli onaylayın (işletme ayarı).",
     "playersRange": "{n} / 3–4",
@@ -367,7 +370,14 @@
     "canStart3": "3 oyuncuyla herkes kendi için oynar. Şimdi başlatabilir veya 4. oyuncuyu bekleyebilirsin.",
     "needMore": "{n} oyuncu daha gerekli (en az 3).",
     "seat": "Oyuncu {n}",
-    "soloHint": "Tekli: herkes kendi puanını sayar, en düşük toplam kazanır."
+    "soloHint": "Tekli: herkes kendi puanını sayar, en düşük toplam kazanır.",
+    "entryTitle": "Skorları kim girer?",
+    "entryEveryone": "Her oyuncu",
+    "entryHost": "Sadece ev sahibi",
+    "hostEnters": "Skorları {name} giriyor. Her şeyi canlı takip edersin.",
+    "hostAway": "{name} bir süredir aktif değil.",
+    "claimHost": "Skor girişini ben devralıyorum",
+    "youEnter": "Skorları sen giriyorsun."
   },
   "homeBusiness": {
     "title": "Kahvehaneler, çay evleri ve dernekler için",
@@ -398,5 +408,35 @@
     "unverified": "doğrulanmamış",
     "none": "Henüz yok.",
     "twofaNote": "Yöneticiler için iki adımlı doğrulama daha sonra gelecek. O zamana kadar güçlü ve benzersiz bir şifre kullan."
+  },
+  "calc": {
+    "title": "Hesap yardımcısı",
+    "lead": "Taşlarını gir. Yardımcı en iyi dizilimi bulur ve açıp açamayacağını gösterir.",
+    "okey": "Okey",
+    "okeyHint": "Elindeki her okey için ★ Okey'e dokun. Sahte okeyi temsil ettiği taş olarak gir.",
+    "clear": "Temizle",
+    "yourTiles": "Taşların ({n})",
+    "empty": "Henüz taş yok. Aşağıdan taşlarına dokun.",
+    "points": "En iyi açılıştaki puan",
+    "needed": "Gerekli: {n}",
+    "canOpen": "✓ Seri/grup ile açabilirsin",
+    "short": "{n} puan daha gerekli",
+    "pairs": "Çiftler",
+    "pairsOk": "✓ Çift ile açabilirsin",
+    "pairsShort": "{n} çift daha gerekli",
+    "best": "En iyi dizilim",
+    "run": "Seri",
+    "set": "Grup",
+    "notUsed": "Kullanılmayan",
+    "fair": "Sadece kendi taşların için. Oyuncular birbirinin taşlarına bakamaz.",
+    "open": "Hesap yardımcısı",
+    "close": "Kapat",
+    "remove": "Silmek için dokun",
+    "colors": {
+      "red": "Kırmızı",
+      "yellow": "Sarı",
+      "blue": "Mavi",
+      "black": "Siyah"
+    }
   }
 }

@@ -12,7 +12,8 @@
     "lead": "Play Okey and 101 Okey at a real table with real tiles. OQTime handles the rest: connect to the table, keep score, and soon order and pay.",
     "primary": "Scan the QR code on your table",
     "primaryNote": "with your phone camera",
-    "scoreboard": "101 Scoreboard (demo)"
+    "scoreboard": "101 Scoreboard (demo)",
+    "calculator": "Calculator: can I open?"
   },
   "steps": {
     "title": "How it works",
@@ -357,7 +358,9 @@
       "businessInactive": "This venue is temporarily inactive.",
       "unavailable": "Temporarily unavailable.",
       "unknown": "Something went wrong. Please try again.",
-      "confirmFirst": "Another player must confirm the previous hand first."
+      "confirmFirst": "Another player must confirm the previous hand first.",
+      "hostOnly": "In this game only the host enters scores.",
+      "hostActive": "The host is still active."
     },
     "confirmFirstNote": "Confirm the previous hand first (venue setting).",
     "playersRange": "{n} of 3–4",
@@ -367,7 +370,14 @@
     "canStart3": "With 3 players everyone plays for themselves. You can start now or wait for a 4th player.",
     "needMore": "{n} more player(s) needed (at least 3).",
     "seat": "Player {n}",
-    "soloHint": "Solo: everyone counts their own points; the lowest total wins."
+    "soloHint": "Solo: everyone counts their own points; the lowest total wins.",
+    "entryTitle": "Who enters the scores?",
+    "entryEveryone": "Every player",
+    "entryHost": "Only the host",
+    "hostEnters": "{name} enters the scores. You follow everything live.",
+    "hostAway": "{name} has not been active for a while.",
+    "claimHost": "I'll take over entering scores",
+    "youEnter": "You enter the scores."
   },
   "homeBusiness": {
     "title": "For cafés, tea houses and clubs",
@@ -398,5 +408,35 @@
     "unverified": "not verified",
     "none": "Nothing yet.",
     "twofaNote": "Two-factor authentication for admins is coming. Until then, use a strong, unique password."
+  },
+  "calc": {
+    "title": "Calculator",
+    "lead": "Tap in your tiles. The calculator finds the best arrangement and shows whether you can open.",
+    "okey": "Okey",
+    "okeyHint": "Tap ★ Okey for each okey in your hand. Enter a false okey as the tile it represents.",
+    "clear": "Clear",
+    "yourTiles": "Your tiles ({n})",
+    "empty": "No tiles yet. Tap your tiles below.",
+    "points": "Points in the best opening",
+    "needed": "Needed: {n}",
+    "canOpen": "✓ You can open with runs/sets",
+    "short": "{n} more points needed",
+    "pairs": "Pairs",
+    "pairsOk": "✓ You can open with pairs",
+    "pairsShort": "{n} more pair(s) needed",
+    "best": "Best arrangement",
+    "run": "Run",
+    "set": "Set",
+    "notUsed": "Not used",
+    "fair": "Only for your own tiles. Players may not look at each other's tiles.",
+    "open": "Calculator",
+    "close": "Close",
+    "remove": "Tap to remove",
+    "colors": {
+      "red": "Red",
+      "yellow": "Yellow",
+      "blue": "Blue",
+      "black": "Black"
+    }
   }
 }

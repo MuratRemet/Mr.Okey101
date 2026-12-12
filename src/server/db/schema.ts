@@ -254,6 +254,8 @@ export const gameSessions = mysqlTable(
     ruleSetVersion: int("rule_set_version").notNull(),
     rules: json("rules").$type<RuleSet101>().notNull(),
     status: mysqlEnum("status", ["active", "finished", "abandoned"]).notNull().default("active"),
+    /** Wie mag handen invoeren en wijzigen: iedere speler, of alleen de host (de rest kijkt live mee). */
+    scoreEntry: mysqlEnum("score_entry", ["everyone", "host"]).notNull().default("everyone"),
     startedAt: createdAt(),
     endedAt: at("ended_at"),
   },

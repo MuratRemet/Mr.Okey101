@@ -12,7 +12,8 @@
     "lead": "Speel Okey en 101 Okey aan een echte tafel met echte stenen. OQTime regelt de rest: tafel verbinden, scores bijhouden en straks ook bestellen en afrekenen.",
     "primary": "Scan de QR-code op je tafel",
     "primaryNote": "met de camera van je telefoon",
-    "scoreboard": "Scorebord 101 (demo)"
+    "scoreboard": "Scorebord 101 (demo)",
+    "calculator": "Rekenhulp: kan ik openen?"
   },
   "steps": {
     "title": "Zo werkt het",
@@ -357,7 +358,9 @@
       "businessInactive": "Deze zaak is tijdelijk niet actief.",
       "unavailable": "Tijdelijk niet beschikbaar.",
       "unknown": "Er ging iets mis. Probeer het opnieuw.",
-      "confirmFirst": "Eerst moet een medespeler de vorige hand bevestigen."
+      "confirmFirst": "Eerst moet een medespeler de vorige hand bevestigen.",
+      "hostOnly": "Alleen de host voert in dit spel de scores in.",
+      "hostActive": "De host is nog actief."
     },
     "confirmFirstNote": "Bevestig eerst de vorige hand (instelling van deze zaak).",
     "playersRange": "{n} van 3–4",
@@ -367,7 +370,14 @@
     "canStart3": "Met 3 spelers speelt ieder voor zich. Je kunt nu starten of wachten op een 4e speler.",
     "needMore": "Nog {n} speler(s) nodig (minimaal 3).",
     "seat": "Speler {n}",
-    "soloHint": "Ieder voor zich: iedereen telt zijn eigen punten, de laagste totaalscore wint."
+    "soloHint": "Ieder voor zich: iedereen telt zijn eigen punten, de laagste totaalscore wint.",
+    "entryTitle": "Wie voert de scores in?",
+    "entryEveryone": "Iedere speler",
+    "entryHost": "Alleen de host",
+    "hostEnters": "{name} voert de scores in. Je ziet alles live mee.",
+    "hostAway": "{name} is al even niet actief.",
+    "claimHost": "Ik neem het invoeren over",
+    "youEnter": "Jij voert de scores in."
   },
   "homeBusiness": {
     "title": "Voor cafés, theehuizen en verenigingen",
@@ -398,5 +408,35 @@
     "unverified": "niet bevestigd",
     "none": "Nog niets.",
     "twofaNote": "Tweestapsverificatie voor beheerders volgt nog. Gebruik tot die tijd een sterk, uniek wachtwoord."
+  },
+  "calc": {
+    "title": "Rekenhulp",
+    "lead": "Tik je stenen in. De rekenhulp zoekt de beste indeling en laat zien of je kunt openen.",
+    "okey": "Okey",
+    "okeyHint": "Tik op ★ Okey voor elke okey in je hand. Een sahte okey tik je in als de steen die hij voorstelt.",
+    "clear": "Leegmaken",
+    "yourTiles": "Jouw stenen ({n})",
+    "empty": "Nog geen stenen. Tik hieronder op je stenen.",
+    "points": "Punten in de beste opening",
+    "needed": "Nodig: {n}",
+    "canOpen": "✓ Je kunt openen met series/sets",
+    "short": "Nog {n} punten nodig",
+    "pairs": "Paren",
+    "pairsOk": "✓ Je kunt openen met paren",
+    "pairsShort": "Nog {n} paar/paren nodig",
+    "best": "Beste indeling",
+    "run": "Serie",
+    "set": "Set",
+    "notUsed": "Niet gebruikt",
+    "fair": "Alleen voor je eigen stenen. Spelers mogen elkaars stenen niet bekijken.",
+    "open": "Rekenhulp",
+    "close": "Sluiten",
+    "remove": "Tik om te verwijderen",
+    "colors": {
+      "red": "Rood",
+      "yellow": "Geel",
+      "blue": "Blauw",
+      "black": "Zwart"
+    }
   }
 }

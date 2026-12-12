@@ -37,3 +37,6 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 1. Pas `src/server/db/schema.ts` aan.
 2. Voer `npm run db:generate` uit. Er komt een nieuw bestand in `drizzle/`.
 3. Commit en push. Bij de volgende start voert de server de migratie automatisch uit (`src/instrumentation.ts` → `src/server/db/migrate.ts`). Handmatig kan ook: `npm run db:migrate`.
+
+## Aanvulling 0.11.0
+- `game_sessions.score_entry` (`everyone` | `host`, standaard `everyone`): wie handen mag invoeren.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.0] – 2026-12-12
+
+### Toegevoegd
+- **Alleen de host voert scores in** (keuze in de wachtkamer): de andere spelers volgen het scorebord live en kunnen handen nog wel bevestigen. Is de host 3 minuten weg, dan kan een andere speler het invoeren overnemen (vastgelegd in de auditlog). Kolom `game_sessions.score_entry`, migratie `0003_score_entry`.
+- **Rekenhulp** (`/[lang]/calculator` en knop '🧮 Rekenhulp' tijdens het spel): tik je stenen in, de app zoekt de beste indeling in series en sets (met okey als joker) en laat zien of je de openingsgrens haalt en hoeveel paren je hebt. Gebruikt de regels van het spel. Rekenhart: `src/server/game-engine/tiles.ts` (12 tests).
+
 ## 0.10.0 · 2026-12-12
 
 - **Spelen met 3 of 4 spelers** (op verzoek van Murat):
