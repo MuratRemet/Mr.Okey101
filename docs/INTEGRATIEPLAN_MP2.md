@@ -34,7 +34,7 @@ Legenda: ✅ aanwezig en werkend · 🔧 aanwezig, verbeteren · ◐ gedeeltelij
 | §10 | Centrale, aanpasbare spelregels | ✅ | `game-engine` + instellingen per zaak. |
 | §11 | Moderne, responsieve UI, touchscreen | 🔧 | Doorlopend; huisstijl behouden. |
 | §12 | Navigatie (home, nieuw spel, scorebord, geschiedenis, statistieken, regels, instellingen) | ◐ | Later: vaste onderste navigatiebalk. |
-| §13 | Spelersbeheer (avatar, kleur, statistieken) | ◐ | Accounts + 'Mijn spellen' bestaan; kleur/avatar en vaste spelers in het vrije scorebord: later. |
+| §13 | Spelersbeheer (avatar, kleur, statistieken) | ✓ | 0.22.0: vaste spelers (naam, kleur, avatar), geschiedenis, statistieken, onderling, per periode, back-up. Op het toestel; koppeling met account later. |
 | §14 | Spelgeschiedenis, spel hervatten | ✅/◐ | Aan tafel: ja (0.14.0). Vrij scorebord: automatisch hervatten (0.20.0). |
 | §15 | Statistieken | ✅/◐ | Speler en zaak aanwezig; per week/maand en onderlinge resultaten: later. |
 | §16 | Eén centrale database, migraties, back-ups | ✅/◐ | MySQL + Drizzle-migraties. Back-ups: via Hostinger (dagelijks); exporteren leerdata bestaat. |

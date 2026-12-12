@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.22.0 – 12-12-2026
+
+Spelersbeheer en statistieken voor het vrije scorebord (MP2 §13–16).
+
+- Vrij scorebord heeft drie tabbladen: **Spel**, **Spelers**, **Geschiedenis**.
+- Spelers worden vanzelf bewaard bij het starten van een spel (naam, kleur, avatar) en zijn bij een nieuw spel met één tik te kiezen.
+- Knop **🏁 Spel afronden** bewaart het spel in de geschiedenis op dit toestel (max. 300 spellen); 'Weggooien' bewaart niets.
+- Geschiedenis: uitslag, winnaar, rondes en duur; rondetabel openklappen, **verder spelen** of verwijderen.
+- Statistieken per speler: gespeeld, gewonnen, winst-%, gemiddelde, beste score; **onderling** (head-to-head) en **spellen per week/maand/jaar**.
+- **Back-up downloaden / terugzetten** (JSON-bestand), bijvoorbeeld voor een nieuwe telefoon. Terugzetten voegt samen.
+- Nieuw: `src/lib/free-stats.ts` (+ tests), `src/components/scoreboard/FreeExtras.tsx`.
+- Getest: Vitest 194 geslaagd; Playwright: 2 spellen afronden, statistieken, onderling, back-up, hervatten, terugzetten op een tweede 'toestel'.
+
 ## [0.21.0] – 2026-12-12
 
 ### Toegevoegd (MP2 §10/§12)

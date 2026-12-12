@@ -49,3 +49,6 @@
 - [ ] Camera: eigen model trainen (Colab-notebook) met openbare fotosets (licentie checken) + Murats foto's met bounding boxes.
 - [ ] Camera leren: Murat labelt foto's tot elk getal en elke kleur ±10 voorbeelden heeft (witte én gele set, sahte okeys).
 - [ ] Daarna: drempel voor 'te onzeker' (maxDistance) afstellen met de gelabelde foto's.
+
+- [ ] Vrij scorebord: spelers/geschiedenis synchroniseren met het account (nu alleen op het toestel + back-upbestand).
+- [ ] Vrij scorebord: export als PNG en Excel.

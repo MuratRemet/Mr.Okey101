@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { tryEvaluate } from "@/lib/calc-expr";
+import { result, teamOf, type FreeGameRecord } from "@/lib/free-stats";
+import { FreePlayers, FreeHistory, loadPlayers, savePlayers, loadHistory, saveHistory, type SavedPlayer } from "./FreeExtras";
 
 // Vrij scorebord (MP2 §7–9, §18): 2, 3 of 4 spelers of 2 teams van 2, vrije puntentelling per ronde,
 // rekenmachine bij elke cel met Okey-sneltoetsen, ongedaan maken, automatisch opslaan op het toestel, exporteren en delen.
@@ -24,16 +26,36 @@ const COLORS = ["#7c3aed", "#f08c00", "#0f8b8d", "#d62828"];
 const DEFAULT_SHORTCUTS = ["+10", "+20", "+50", "+100", "+101", "+202", "-101", "×2", "×4"];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
-/** In paren: speler 1+3 = team A, 2+4 = team B (zoals ze tegenover elkaar zitten). */
-const teamOf = (i: number) => (i % 2 === 0 ? 0 : 1);
-
-export function totals(g: Game) {
-  const perPlayer = g.players.map((_, p) => g.rounds.reduce((s, r) => s + (r[p] ?? 0), 0));
-  const perTeam = g.mode === "pairs" ? [0, 1].map((t) => perPlayer.reduce((s, v, p) => s + (teamOf(p) === t ? v : 0), 0)) : [];
-  return { perPlayer, perTeam };
-}
+// In paren: speler 1+3 = team A, 2+4 = team B (zoals ze tegenover elkaar zitten); zie teamOf in free-stats.
 
 export function FreeScoreboard({ t }: { t: T }) {
+  const [tab, setTab] = useState<"game" | "players" | "history">("game");
+  const [resume, setResume] = useState<FreeGameRecord | null>(null);
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-black/5 p-1 print:hidden" role="tablist">
+        {(["game", "players", "history"] as const).map((k) => (
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`min-h-11 rounded-xl text-sm font-bold ${tab === k ? "bg-white shadow-sm" : "text-muted"}`}>
+            {t.tabs[k]}
+          </button>
+        ))}
+      </div>
+      {tab === "game" && <FreeGame t={t} resume={resume} onResumed={() => setResume(null)} />}
+      {tab === "players" && <FreePlayers t={t} />}
+      {tab === "history" && (
+        <FreeHistory
+          t={t}
+          onResume={(g) => {
+            setResume(g);
+            setTab("game");
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function FreeGame({ t, resume, onResumed }: { t: T; resume: FreeGameRecord | null; onResumed: () => void }) {
   const [game, setGame] = useState<Game | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [history, setHistory] = useState<Game[]>([]);
@@ -47,11 +69,19 @@ export function FreeScoreboard({ t }: { t: T }) {
       const g = JSON.parse(localStorage.getItem(STORE) ?? "null");
       const sc = JSON.parse(localStorage.getItem(SHORTCUTS_STORE) ?? "null");
       /* eslint-disable react-hooks/set-state-in-effect -- eenmalig laden uit localStorage */
-      if (g?.players?.length) setGame(g);
+      if (resume) {
+        const { id: _id, finishedAt: _f, ...rest } = resume;
+        void _id;
+        void _f;
+        setGame(rest);
+        saveHistory(loadHistory().filter((h) => h.id !== resume.id)); // verder spelen = weer een lopend spel
+        onResumed();
+      } else if (g?.players?.length) setGame(g);
       if (Array.isArray(sc) && sc.length) setShortcuts(sc);
       /* eslint-enable react-hooks/set-state-in-effect */
     } catch {}
     setLoaded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- alleen bij openen
   }, []);
   useEffect(() => {
     if (!loaded) return;
@@ -75,9 +105,22 @@ export function FreeScoreboard({ t }: { t: T }) {
   };
 
   if (!loaded) return null;
-  if (!game) return <Setup t={t} onStart={(g) => { setHistory([]); setGame(g); }} />;
+  if (!game)
+    return (
+      <Setup
+        t={t}
+        onStart={(g) => {
+          // spelers onthouden voor de volgende keer (zelfde naam = zelfde speler)
+          const saved = loadPlayers();
+          for (const p of g.players) if (!saved.some((x) => x.name.trim().toLowerCase() === p.name.trim().toLowerCase())) saved.push({ name: p.name.trim(), color: p.color, avatar: "🙂" });
+          savePlayers(saved);
+          setHistory([]);
+          setGame(g);
+        }}
+      />
+    );
 
-  const { perPlayer, perTeam } = totals(game);
+  const { perPlayer, perTeam } = result(game);
   const scores = game.mode === "pairs" ? perTeam : perPlayer;
   const anyScore = game.rounds.some((r) => r.some((v) => v !== null));
   const best = anyScore ? (game.lowestWins ? Math.min(...scores) : Math.max(...scores)) : null;
@@ -206,7 +249,19 @@ export function FreeScoreboard({ t }: { t: T }) {
         <button type="button" onClick={() => void share()} className={`${btn} ring-1 ring-black/10`}>📤 {t.share}</button>
         <button type="button" onClick={download} className={`${btn} ring-1 ring-black/10`}>⬇ CSV / Excel</button>
         <button type="button" onClick={() => window.print()} className={`${btn} ring-1 ring-black/10`}>🖨 {t.print}</button>
-        <button type="button" onClick={() => window.confirm(t.newGameConfirm) && setGame(null)} className={`${btn} text-red-700 ring-1 ring-red-200`}>{t.newGame}</button>
+        <button
+          type="button"
+          disabled={!anyScore}
+          onClick={() => {
+            if (!window.confirm(t.finishConfirm)) return;
+            saveHistory([{ ...game, id: crypto.randomUUID(), finishedAt: new Date().toISOString() }, ...loadHistory()].slice(0, 300));
+            setGame(null);
+          }}
+          className={`${btn} bg-navy text-white disabled:opacity-40`}
+        >
+          🏁 {t.finish}
+        </button>
+        <button type="button" onClick={() => window.confirm(t.newGameConfirm) && setGame(null)} className={`${btn} text-red-700 ring-1 ring-red-200`}>{t.discard}</button>
       </div>
       <ShortcutSettings t={t} value={shortcuts} onChange={(v) => { setShortcuts(v); try { localStorage.setItem(SHORTCUTS_STORE, JSON.stringify(v)); } catch {} }} />
 
@@ -228,6 +283,7 @@ export function FreeScoreboard({ t }: { t: T }) {
 }
 
 function Setup({ t, onStart }: { t: T; onStart: (g: Game) => void }) {
+  const [saved] = useState<SavedPlayer[]>(() => (typeof window === "undefined" ? [] : loadPlayers()));
   const [count, setCount] = useState<2 | 3 | 4>(4);
   const [mode, setMode] = useState<Mode>("solo");
   const [names, setNames] = useState<string[]>(["", "", "", ""]);
@@ -242,7 +298,11 @@ function Setup({ t, onStart }: { t: T; onStart: (g: Game) => void }) {
         e.preventDefault();
         onStart({
           mode,
-          players: Array.from({ length: n }, (_, i) => ({ name: names[i].trim() || fill(t.playerN, { n: i + 1 }), color: COLORS[i] })),
+          players: Array.from({ length: n }, (_, i) => {
+            const name = names[i].trim() || fill(t.playerN, { n: i + 1 });
+            const known = saved.find((x) => x.name.toLowerCase() === name.toLowerCase());
+            return { name, color: known?.color ?? COLORS[i] };
+          }),
           teams: [teams[0].trim() || `${t.team} A`, teams[1].trim() || `${t.team} B`],
           rounds: [],
           lowestWins,
@@ -263,6 +323,35 @@ function Setup({ t, onStart }: { t: T; onStart: (g: Game) => void }) {
         </button>
       </div>
       {mode === "pairs" && <p className="text-xs text-muted">{t.pairsHint}</p>}
+      {saved.length > 0 && (
+        <div>
+          <p className="mb-1 text-sm font-bold">{t.pickPlayers}</p>
+          <div className="flex flex-wrap gap-2">
+            {saved.map((p) => {
+              const seat = names.findIndex((x) => x.trim().toLowerCase() === p.name.toLowerCase());
+              return (
+                <button
+                  key={p.name}
+                  type="button"
+                  aria-pressed={seat >= 0 && seat < n}
+                  onClick={() => {
+                    if (seat >= 0) setNames(names.map((x, j) => (j === seat ? "" : x)));
+                    else {
+                      const free = names.findIndex((x, j) => j < n && !x.trim());
+                      if (free >= 0) setNames(names.map((x, j) => (j === free ? p.name : x)));
+                    }
+                  }}
+                  className={`min-h-11 rounded-full px-3 text-sm font-bold ring-1 ${seat >= 0 && seat < n ? "bg-navy text-white ring-navy" : "ring-black/10"}`}
+                >
+                  <span className="mr-1">{p.avatar}</span>
+                  <span className="mr-1 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: p.color }} />
+                  {p.name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         {Array.from({ length: n }, (_, i) => (
           <label key={i} className="block text-sm font-bold">

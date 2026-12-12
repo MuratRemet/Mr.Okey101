@@ -2,7 +2,7 @@
 
 > Centraal statusbestand (MP2 §23). Wie verder werkt (een andere chat of Claude Code): lees dit bestand, `CLAUDE.md` en `CHANGELOG.md`.
 
-**Actuele versie:** 0.21.0 · **Datum:** 12-12-2026 · **Live:** https://oqtime.muratremet.com (`/api/health` toont versie en database)
+**Actuele versie:** 0.22.0 · **Datum:** 12-12-2026 · **Live:** https://oqtime.muratremet.com (`/api/health` toont versie en database)
 **Broncode:** GitHub `MuratRemet/Mr.Okey101`, branch `main` (Hostinger deployt automatisch).
 **Techniek:** Next.js 16 + React 19 + TypeScript + Tailwind 4, MySQL (Hostinger) via Drizzle, PWA (installeerbaar op Android, iPhone en Windows).
 
@@ -40,7 +40,7 @@ Zie `docs/SPELREGELS_101.md` (D-013). Klassiek Okey: wacht op regels van Murat.
 ## Openstaand / volgende stappen
 Zie `docs/INTEGRATIEPLAN_MP2.md` (volgorde) en `docs/TODO.md`:
 1. ~~Vaste navigatiebalk~~ en spelregelpagina: klaar (0.21.0).
-2. Spelersbeheer (vaste spelers met kleur/avatar) en statistieken per periode / onderling.
+2. ~~Spelersbeheer~~, geschiedenis, statistieken (per periode, onderling) en back-up bij het vrije scorebord: klaar (0.22.0). Nog niet: per team-statistieken over meerdere spellen, PNG/Excel-export, synchroniseren met het account.
 3. Klassiek Okey (regels van Murat nodig).
 4. Play Store (TWA), 2FA beheerders, online betalen.
 
