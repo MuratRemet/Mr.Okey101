@@ -74,3 +74,9 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 | `loyalty_rewards` | Beloningen per zaak: naam, aantal punten, actief ja/nee. |
 | `loyalty_ledger` | Puntenregels per zaak en gebruiker: plus of min, reden (`game`, `win`, `order`, `tournament`, `redeem`, `adjust`), bron-id, notitie, wie het deed. Saldo = som. Instellingen in `businesses.settings.loyalty`. |
 
+## Foto's (0.35.0)
+
+| Tabel | Wat staat erin |
+| --- | --- |
+| `venue_photos` | Logo of foto van een zaak: type, mime, breedte, hoogte, grootte, de afbeelding zelf (MEDIUMBLOB), volgorde. |
+

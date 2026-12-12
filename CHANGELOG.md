@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.35.0 – 12-12-2026
+
+Foto's en logo bij het zaakprofiel (D-031).
+
+- Dashboard → 🏪 Profiel → **📷 Foto's en logo**: logo kiezen en tot 8 sfeerfoto's toevoegen (meerdere tegelijk), volgorde wijzigen (← →), verwijderen.
+- Foto's worden **in de browser verkleind** (foto's max. 1600 px JPEG, logo max. 512 px) voordat ze worden verstuurd: snel uploaden, weinig opslag (± 25 kB per foto in de test).
+- Profielpagina: fotostrook bovenaan (veegbaar) en logo naast de naam. Gids 'Zaak zoeken': eerste foto als kaartfoto en logo naast de naam.
+- Veiligheid: de server controleert de eerste bytes (alleen echte JPEG/PNG/WebP, 64–4000 px, max. 900 kB), weigert alles anders (bijv. een SVG met script); afbeeldingen worden geserveerd met `nosniff` en een strikte CSP; beheren alleen met `business.edit`.
+- Opslag in de database (tabel `venue_photos`, migratie `0013_venue_photos`), zodat foto's een nieuwe deploy bij Hostinger overleven.
+- Nieuw: `src/server/venues/image.ts` (+ tests), `src/server/venues/photos.ts`, `/api/business/[id]/photos`, `/api/img/[id]`, `components/venues/PhotoManager.tsx`.
+- Getest: Vitest (JPEG/PNG/WebP herkennen met afmetingen, nepbestanden weigeren); Playwright (logo + 2 foto's uploaden en verkleinen, nepfoto geweigerd, volgorde, profielpagina en gids tonen de foto's, cacheheaders, zonder login 401).
+
 ## 0.34.0 – 12-12-2026
 
 Meldingen voor het personeel.

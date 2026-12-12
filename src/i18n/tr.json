@@ -1332,7 +1332,28 @@
     "hoursHint": "Gece yarısından sonra kapanış olabilir (örn. 14:00–02:00).",
     "showMenu": "Fiyatlı menüyü herkese göster",
     "save": "Kaydet",
-    "saved": "Kaydedildi."
+    "saved": "Kaydedildi.",
+    "photosTitle": "Fotoğraflar ve logo",
+    "ph": {
+      "logo": "Logo",
+      "photos": "Fotoğraflar",
+      "addLogo": "Logo seç",
+      "addPhotos": "+ Fotoğraf ekle",
+      "uploading": "Yükleniyor…",
+      "remove": "Sil",
+      "removeConfirm": "Bu görsel silinsin mi?",
+      "left": "Sola",
+      "right": "Sağa",
+      "hint": "Bir logo ve en fazla 8 atmosfer fotoğrafı (masalar, iç mekân, teras). Fotoğraflar telefonunda küçültülür. İlk fotoğraf rehberde görünür. İzinleri olmadan tanınabilir misafirlerin fotoğraflarını koyma.",
+      "errors": {
+        "tooLarge": "Bu görsel çok büyük.",
+        "badImage": "Bu dosya (uygun) bir fotoğraf değil. JPG, PNG veya WebP kullan.",
+        "tooMany": "En fazla 8 fotoğraf.",
+        "rateLimited": "Çok fazla yükleme. Daha sonra tekrar dene.",
+        "accessDenied": "Erişim yok.",
+        "unknown": "Yükleme başarısız. Tekrar dene."
+      }
+    }
   },
   "stats2": {
     "title": "Ciro ve işletme",

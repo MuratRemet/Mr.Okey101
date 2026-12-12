@@ -76,6 +76,6 @@
 
 ## Zaken vinden (na 0.30.0)
 - [ ] Kaartweergave en 'in de buurt' (alleen met toestemming voor locatie)
-- [ ] Foto's van de zaak (upload, opslag bij Hostinger)
+- [x] Foto's en logo van de zaak (0.35.0)
 - [ ] Vertaalde beschrijving per taal
 - [ ] Duitse vertaling laten nalezen door een moedertaalspreker

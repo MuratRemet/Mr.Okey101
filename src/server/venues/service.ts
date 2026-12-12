@@ -9,6 +9,7 @@ import { upcomingByTable } from "@/server/reservations/service";
 import { listPublicTournaments } from "@/server/tournaments/service";
 import { sanitizeLoyalty } from "@/server/loyalty/rules";
 import { isOpenNow, sanitizeProfile, type VenueProfile } from "./profile";
+import { listPhotos } from "./photos";
 
 // Openbare gids 'Zaken vinden' en het profiel per zaak. Alleen zaken die zelf 'zichtbaar' aanzetten.
 // Geeft nooit namen van spelers of gasten prijs: alleen aantallen vrije/bezette tafels.
@@ -51,6 +52,8 @@ export interface VenueCard {
   openNow: boolean;
   tables: { total: number; free: number; playing: number };
   reservations: boolean;
+  logo: string | null;
+  cover: string | null;
 }
 
 /** Zoeken in de gids op naam of plaats (hoofdletterongevoelig). Max. 60 resultaten. */
@@ -62,6 +65,14 @@ export async function listVenues(rawQuery: string): Promise<VenueCard[]> {
     .filter(({ b, p }) => p.listed && (!q || b.name.toLowerCase().includes(q) || p.city.toLowerCase().includes(q) || p.postalCode.toLowerCase().replace(/\s/g, "").startsWith(q.replace(/\s/g, ""))))
     .slice(0, 60);
   const counts = await liveCounts(listed.map(({ b }) => b.id));
+  const ids = listed.map(({ b }) => b.id);
+  const pics = ids.length
+    ? await getDb()
+        .select({ id: schema.venuePhotos.id, businessId: schema.venuePhotos.businessId, kind: schema.venuePhotos.kind, sort: schema.venuePhotos.sort })
+        .from(schema.venuePhotos)
+        .where(inArray(schema.venuePhotos.businessId, ids))
+    : [];
+  const pick = (bid: string, kind: "logo" | "photo") => pics.filter((p) => p.businessId === bid && p.kind === kind).sort((a, c) => a.sort - c.sort)[0]?.id ?? null;
   return listed
     .map(({ b, p }) => ({
       id: b.id,
@@ -71,6 +82,8 @@ export async function listVenues(rawQuery: string): Promise<VenueCard[]> {
       openNow: isOpenNow(p.hours, b.timezone),
       tables: counts.get(b.id) ?? { total: 0, free: 0, playing: 0 },
       reservations: sanitizeReservationSettings(b.settings?.reservations).enabled,
+      logo: pick(b.id, "logo"),
+      cover: pick(b.id, "photo"),
     }))
     .sort((x, y) => Number(y.openNow) - Number(x.openNow) || y.tables.free - x.tables.free || x.name.localeCompare(y.name));
 }
@@ -91,9 +104,12 @@ export async function getVenue(id: string) {
   }
   const loyalty = sanitizeLoyalty(b.settings?.loyalty);
   const rewards = loyalty.enabled ? await db.select({ name: loyaltyRewards.name, cost: loyaltyRewards.pointsCost }).from(loyaltyRewards).where(and(eq(loyaltyRewards.businessId, b.id), eq(loyaltyRewards.active, true))).orderBy(asc(loyaltyRewards.pointsCost)) : [];
+  const photos = await listPhotos(b.id);
   return {
     id: b.id,
     name: b.name,
+    logo: photos.find((x) => x.kind === "logo")?.id ?? null,
+    photos: photos.filter((x) => x.kind === "photo").map((x) => x.id),
     currency: b.currency,
     timezone: b.timezone,
     profile: p,

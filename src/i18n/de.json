@@ -1332,7 +1332,28 @@
     "hoursHint": "Schließen nach Mitternacht ist möglich (z. B. 14:00–02:00).",
     "showMenu": "Speisekarte mit Preisen öffentlich zeigen",
     "save": "Speichern",
-    "saved": "Gespeichert."
+    "saved": "Gespeichert.",
+    "photosTitle": "Fotos und Logo",
+    "ph": {
+      "logo": "Logo",
+      "photos": "Fotos",
+      "addLogo": "Logo wählen",
+      "addPhotos": "+ Fotos hinzufügen",
+      "uploading": "Wird hochgeladen…",
+      "remove": "Entfernen",
+      "removeConfirm": "Dieses Bild entfernen?",
+      "left": "Nach links",
+      "right": "Nach rechts",
+      "hint": "Ein Logo und bis zu 8 Fotos (Tische, Innenraum, Terrasse). Fotos werden auf deinem Handy verkleinert. Das erste Foto erscheint im Verzeichnis. Keine Fotos erkennbarer Gäste ohne deren Zustimmung.",
+      "errors": {
+        "tooLarge": "Dieses Bild ist zu groß.",
+        "badImage": "Diese Datei ist kein (geeignetes) Foto. Verwende JPG, PNG oder WebP.",
+        "tooMany": "Maximal 8 Fotos.",
+        "rateLimited": "Zu viele Uploads. Versuche es später erneut.",
+        "accessDenied": "Kein Zugriff.",
+        "unknown": "Hochladen fehlgeschlagen. Bitte versuche es erneut."
+      }
+    }
   },
   "stats2": {
     "title": "Umsatz und Lokal",

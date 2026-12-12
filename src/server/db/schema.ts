@@ -9,6 +9,7 @@
 
 import { sql } from "drizzle-orm";
 import {
+  customType,
   longtext,
   boolean,
   datetime,
@@ -631,5 +632,30 @@ export const loyaltyLedger = mysqlTable(
     index("loyalty_ledger_user_idx").on(t.businessId, t.userId, t.createdAt),
     uniqueIndex("loyalty_ledger_earn_uq").on(t.businessId, t.userId, t.reason, t.refId),
   ],
+);
+
+// ── Foto's van een zaak (profiel) ──────────────────────────────────────
+
+/** Binaire afbeelding in de database (MEDIUMBLOB, max. 16 MB; wij houden het onder 1 MB). Zo overleven foto's een nieuwe deploy. */
+const mediumBlob = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => "mediumblob",
+});
+
+export const venuePhotos = mysqlTable(
+  "venue_photos",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    kind: mysqlEnum("kind", ["logo", "photo"]).notNull(),
+    mime: varchar("mime", { length: 20 }).notNull(),
+    width: int("width").notNull(),
+    height: int("height").notNull(),
+    bytes: int("bytes").notNull(),
+    data: mediumBlob("data").notNull(),
+    sort: int("sort").notNull().default(0),
+    createdBy: ref("created_by").references(() => users.id),
+    createdAt: createdAt(),
+  },
+  (t) => [index("venue_photos_business_idx").on(t.businessId, t.kind, t.sort)],
 );
 

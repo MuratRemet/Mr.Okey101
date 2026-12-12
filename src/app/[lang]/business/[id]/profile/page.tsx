@@ -5,6 +5,8 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { ProfileForm } from "@/components/venues/ProfileForm";
+import { PhotoManager } from "@/components/venues/PhotoManager";
+import { listPhotos } from "@/server/venues/photos";
 import { getCurrentUser } from "@/server/auth/session";
 import { AccessDenied } from "@/server/business/service";
 import { getProfileForEdit } from "@/server/venues/service";
@@ -49,6 +51,10 @@ async function Edit({ params, dict }: { params: Promise<{ lang: string; id: stri
       {data.profile.listed && (
         <a href={`/${lang}/v/${id}`} className="inline-block font-bold text-purple underline">↗ {t.viewPublic}</a>
       )}
+      <section className="rounded-3xl bg-white p-5 ring-1 ring-black/5" aria-labelledby="ph-h">
+        <h3 id="ph-h" className="mb-2 text-xl font-extrabold">📷 {t.photosTitle}</h3>
+        <PhotoManager businessId={id} initial={await listPhotos(id)} t={t.ph} />
+      </section>
       <div className="rounded-3xl bg-white p-5 ring-1 ring-black/5">
         <ProfileForm action={profileAction.bind(null, lang, id)} p={data.profile} t={t} days={dict.res.settings.days} errors={dict.business.errors} />
       </div>

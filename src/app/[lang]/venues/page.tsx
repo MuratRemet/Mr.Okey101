@@ -40,9 +40,16 @@ async function Results({ lang, t, searchParams }: { lang: string; t: Dictionary[
         <ul className="grid gap-3 sm:grid-cols-2">
           {list.map((v) => (
             <li key={v.id}>
-              <Link href={`/${lang}/v/${v.id}`} className="block h-full space-y-2 rounded-3xl bg-white p-5 ring-1 ring-black/5 hover:ring-purple">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-lg font-extrabold">{v.name}</span>
+              <Link href={`/${lang}/v/${v.id}`} className="block h-full overflow-hidden rounded-3xl bg-white ring-1 ring-black/5 hover:ring-purple">
+                {/* eslint-disable-next-line @next/next/no-img-element -- eigen afbeeldings-API */}
+                {v.cover && <img src={`/api/img/${v.cover}`} alt="" loading="lazy" className="aspect-[16/7] w-full object-cover" />}
+                <div className="space-y-2 p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-lg font-extrabold">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- eigen afbeeldings-API */}
+                    {v.logo && <img src={`/api/img/${v.logo}`} alt="" className="h-9 w-9 rounded-xl object-contain ring-1 ring-black/5" />}
+                    {v.name}
+                  </span>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold ${v.openNow ? "bg-green-100 text-green-900" : "bg-black/5 text-muted"}`}>{v.openNow ? t.openNow : t.closedNow}</span>
                 </div>
                 {v.city && <p className="text-sm text-muted">📍 {v.city}</p>}
@@ -51,6 +58,7 @@ async function Results({ lang, t, searchParams }: { lang: string; t: Dictionary[
                   {v.tables.total > 0 && (v.openNow ? `🟢 ${t.freeTables.replace("{free}", String(v.tables.free)).replace("{total}", String(v.tables.total))}` : `🎲 ${t.tablesN.replace("{n}", String(v.tables.total))}`)}
                   {v.reservations && ` · 📅 ${t.canBook}`}
                 </p>
+                </div>
               </Link>
             </li>
           ))}

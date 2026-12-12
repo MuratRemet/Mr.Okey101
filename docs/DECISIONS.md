@@ -191,3 +191,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - In-memory bus binnen één Node-proces. Bij meerdere serverprocessen (opschalen) is een gedeelde bus nodig (bijv. Redis); tot die tijd vangt het verversen gemiste seintjes op.
 - Verbinding sluit na 30 minuten en de browser maakt vanzelf een nieuwe (tegen hangende verbindingen); hartslag elke 25 s.
 
+## D-031 – Foto's in de database, verkleind in de browser (12-12-2026)
+
+- Bij Hostinger wordt de app-map bij elke deploy vervangen; bestanden op schijf zouden dan verdwijnen. Daarom staan foto's als MEDIUMBLOB in MySQL. Door het verkleinen in de browser blijven ze klein (tientallen kB).
+- Geen externe opslagdienst nodig. Bij veel zaken/foto's later eventueel naar objectopslag (S3-compatibel) verhuizen.
+- Foto-id's zijn willekeurig en nieuw bij elke upload, dus lang cachen is veilig.
+

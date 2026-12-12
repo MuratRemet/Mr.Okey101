@@ -42,8 +42,18 @@ function Venue({ v, lang, dict }: { v: V; lang: string; dict: Dictionary }) {
   const todayIdx = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(today);
   return (
     <div className="space-y-5">
+      {v.photos.length > 0 && (
+        <div className="-mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0" aria-label={t.photosTitle}>
+          {v.photos.map((id, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- eigen afbeeldings-API
+            <img key={id} src={`/api/img/${id}`} alt={`${v.name} ${i + 1}`} loading={i ? "lazy" : "eager"} className="aspect-[4/3] w-[85%] shrink-0 snap-center rounded-3xl object-cover sm:w-[48%]" />
+          ))}
+        </div>
+      )}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element -- eigen afbeeldings-API */}
+          {v.logo && <img src={`/api/img/${v.logo}`} alt="" className="h-14 w-14 rounded-2xl bg-white object-contain ring-1 ring-black/5" />}
           <h2 className="text-3xl font-extrabold">{v.name}</h2>
           <span className={`rounded-full px-3 py-1 text-sm font-bold ${v.openNow ? "bg-green-100 text-green-900" : "bg-black/5 text-muted"}`}>{v.openNow ? t.openNow : t.closedNow}</span>
         </div>

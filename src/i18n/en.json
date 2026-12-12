@@ -1332,7 +1332,28 @@
     "hoursHint": "Closing after midnight is fine (e.g. 14:00–02:00).",
     "showMenu": "Show menu with prices publicly",
     "save": "Save",
-    "saved": "Saved."
+    "saved": "Saved.",
+    "photosTitle": "Photos and logo",
+    "ph": {
+      "logo": "Logo",
+      "photos": "Photos",
+      "addLogo": "Choose logo",
+      "addPhotos": "+ Add photos",
+      "uploading": "Uploading…",
+      "remove": "Remove",
+      "removeConfirm": "Remove this image?",
+      "left": "Move left",
+      "right": "Move right",
+      "hint": "A logo and up to 8 photos (tables, interior, terrace). Photos are resized on your phone. The first photo appears in the guide. No photos of recognisable guests without their consent.",
+      "errors": {
+        "tooLarge": "This image is too large.",
+        "badImage": "This file is not a (suitable) photo. Use JPG, PNG or WebP.",
+        "tooMany": "Maximum 8 photos.",
+        "rateLimited": "Too many uploads. Try again later.",
+        "accessDenied": "No access.",
+        "unknown": "Upload failed. Please try again."
+      }
+    }
   },
   "stats2": {
     "title": "Revenue and venue",

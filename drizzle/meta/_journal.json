@@ -92,6 +92,13 @@
       "when": 1797112380149,
       "tag": "0012_loyalty",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1797114530516,
+      "tag": "0013_venue_photos",
+      "breakpoints": true
     }
   ]
 }

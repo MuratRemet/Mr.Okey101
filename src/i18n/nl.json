@@ -1332,7 +1332,28 @@
     "hoursHint": "Sluiten na middernacht kan (bijv. 14:00–02:00).",
     "showMenu": "Menukaart met prijzen openbaar tonen",
     "save": "Opslaan",
-    "saved": "Opgeslagen."
+    "saved": "Opgeslagen.",
+    "photosTitle": "Foto's en logo",
+    "ph": {
+      "logo": "Logo",
+      "photos": "Foto's",
+      "addLogo": "Logo kiezen",
+      "addPhotos": "+ Foto's toevoegen",
+      "uploading": "Uploaden…",
+      "remove": "Verwijderen",
+      "removeConfirm": "Deze afbeelding verwijderen?",
+      "left": "Naar links",
+      "right": "Naar rechts",
+      "hint": "Een logo en maximaal 8 sfeerfoto's (tafels, interieur, terras). Foto's worden op je telefoon verkleind. De eerste foto verschijnt in de gids. Geen foto's van herkenbare gasten zonder hun toestemming.",
+      "errors": {
+        "tooLarge": "Deze afbeelding is te groot.",
+        "badImage": "Dit bestand is geen (geschikte) foto. Gebruik JPG, PNG of WebP.",
+        "tooMany": "Maximaal 8 foto's.",
+        "rateLimited": "Te veel uploads. Probeer het later opnieuw.",
+        "accessDenied": "Geen toegang.",
+        "unknown": "Uploaden mislukt. Probeer het opnieuw."
+      }
+    }
   },
   "stats2": {
     "title": "Omzet en zaak",
