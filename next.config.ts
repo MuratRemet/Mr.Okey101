@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    // Hostinger blokkeert lokale netwerkverbindingen tijdens de build.
+    // Met worker threads draaien Tailwind/PostCSS binnen het Next.js-proces zelf.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
