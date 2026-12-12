@@ -4,6 +4,7 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { TableApp } from "@/components/table/TableApp";
+import { OrderPanel } from "@/components/orders/OrderPanel";
 
 // Tafelpagina na het scannen van de QR-code (oqtime.muratremet.com/t/<code> → /<taal>/t/<code>).
 // De tafelapp haalt de actuele stand zelf op via /api/t/<code> en ververst elke paar seconden.
@@ -22,6 +23,7 @@ async function Page({ params }: { params: Promise<{ lang: string; code: string }
   return (
     <PageShell lang={lang} title="OQTime">
       <TableApp code={code} lang={lang} t={dict.table} s={dict.score} c={dict.calc} />
+      <OrderPanel code={code} lang={lang} t={dict.orders} />
     </PageShell>
   );
 }

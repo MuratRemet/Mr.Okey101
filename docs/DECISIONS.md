@@ -123,3 +123,8 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 ## D-019 – Leren van gedeelde beelden, met controle (12-12-2026)
 
 - Murat wil dat het systeem blijft leren van echt gebruik. Spelers kunnen een beeld delen; Murat controleert het in de leer-tool voordat het meetelt. Zo komt er geen foute leerdata in en blijft het binnen de AVG (bewuste keuze, doelbinding, geen automatische opslag).
+
+## D-020 – Fase 2 begint met bestellen en afrekenen aan de kassa (12-12-2026)
+
+- Murat koos 'het meest handige': bestellen aan tafel. Online betalen nog niet (geen provider/kosten); afrekenen bij kassa of bediening, vastgelegd als rekening (`bills.method = counter`). Online betalen (Mollie/Stripe) kan later als extra methode.
+- Bestellen alleen met bevestigd account (D-009). Bestellingen worden gekoppeld aan de tafel en, als die er is, de lopende tafelsessie.

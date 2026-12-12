@@ -46,3 +46,9 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 
 ## Aanvulling 0.16.0
 - `vision_samples`: leerdata voor de camera. `image` (verkleinde JPEG, base64), `width`, `height`, `labels` (JSON: per steen vak, soort tile/fake/none, kleur, getal, vormkenmerk `feat`, inktkleur `rgb`), `created_by`.
+
+## Aanvulling 0.19.0 (Fase 2)
+- `menu_categories` (naam, volgorde, archived_at) en `menu_items` (categorie, naam, omschrijving, `price_cents`, `available`, archived_at).
+- `orders`: tafel, optioneel tafelsessie, `user_id`, `customer_name`, status (placed/preparing/served/cancelled), opmerking, `total_cents`, `bill_id` (leeg = nog niet afgerekend).
+- `order_items`: momentopname van naam en `unit_price_cents`, aantal.
+- `bills`: één afrekening per tafel-moment: `total_cents`, valuta, methode (`counter`), `settled_by`.

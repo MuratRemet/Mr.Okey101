@@ -111,6 +111,8 @@ export interface BusinessSettings {
   calculatorEnabled?: boolean;
   /** Camera-herkenning in de rekenhulp toestaan? Standaard ja (werkt alleen als de beeldherkenning is ingesteld). */
   cameraEnabled?: boolean;
+  /** Bestellen aan tafel aan? Standaard uit: de zaak zet het zelf aan zodra de menukaart klaar is. */
+  ordersEnabled?: boolean;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;
@@ -389,4 +391,88 @@ export const visionSamples = mysqlTable(
     createdAt: createdAt(),
   },
   (t) => [index("vision_samples_created_idx").on(t.createdAt)],
+);
+
+// ── Fase 2: menukaart, bestellingen en rekeningen ──────────────────────
+// Strikt gescheiden (Master Prompt): tafel ≠ tafelsessie ≠ bestelling ≠ rekening.
+
+export const menuCategories = mysqlTable(
+  "menu_categories",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    name: varchar("name", { length: 60 }).notNull(),
+    sort: int("sort").notNull().default(0),
+    createdAt: createdAt(),
+    archivedAt: at("archived_at"),
+  },
+  (t) => [index("menu_categories_business_idx").on(t.businessId)],
+);
+
+export const menuItems = mysqlTable(
+  "menu_items",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    categoryId: ref("category_id").notNull().references(() => menuCategories.id),
+    name: varchar("name", { length: 80 }).notNull(),
+    description: varchar("description", { length: 200 }),
+    /** Prijs in centen (geen afrondingsfouten). */
+    priceCents: int("price_cents").notNull(),
+    available: boolean("available").notNull().default(true),
+    sort: int("sort").notNull().default(0),
+    createdAt: createdAt(),
+    archivedAt: at("archived_at"),
+  },
+  (t) => [index("menu_items_business_idx").on(t.businessId), index("menu_items_category_idx").on(t.categoryId)],
+);
+
+export const bills = mysqlTable(
+  "bills",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableId: ref("table_id").notNull().references(() => venueTables.id),
+    totalCents: int("total_cents").notNull(),
+    currency: varchar("currency", { length: 3 }).notNull(),
+    /** Voorlopig alleen afrekenen bij de kassa/bediening; online betalen volgt later. */
+    method: mysqlEnum("method", ["counter"]).notNull().default("counter"),
+    settledBy: ref("settled_by").notNull().references(() => users.id),
+    createdAt: createdAt(),
+  },
+  (t) => [index("bills_business_idx").on(t.businessId, t.createdAt)],
+);
+
+export const orders = mysqlTable(
+  "orders",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableId: ref("table_id").notNull().references(() => venueTables.id),
+    /** De tafelsessie op het moment van bestellen (mag leeg zijn: je kunt ook bestellen zonder spel). */
+    tableSessionId: ref("table_session_id").references(() => tableSessions.id),
+    userId: ref("user_id").notNull().references(() => users.id),
+    customerName: varchar("customer_name", { length: 40 }).notNull(),
+    status: mysqlEnum("status", ["placed", "preparing", "served", "cancelled"]).notNull().default("placed"),
+    note: varchar("note", { length: 200 }),
+    totalCents: int("total_cents").notNull(),
+    billId: ref("bill_id").references(() => bills.id),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("orders_business_idx").on(t.businessId, t.createdAt), index("orders_table_idx").on(t.tableId, t.billId), index("orders_user_idx").on(t.userId)],
+);
+
+export const orderItems = mysqlTable(
+  "order_items",
+  {
+    id: id(),
+    orderId: ref("order_id").notNull().references(() => orders.id),
+    menuItemId: ref("menu_item_id").notNull().references(() => menuItems.id),
+    /** Naam en prijs zoals ze waren bij het bestellen (latere prijswijzigingen veranderen oude bestellingen niet). */
+    name: varchar("name", { length: 80 }).notNull(),
+    unitPriceCents: int("unit_price_cents").notNull(),
+    quantity: int("quantity").notNull(),
+  },
+  (t) => [index("order_items_order_idx").on(t.orderId)],
 );

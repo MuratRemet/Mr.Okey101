@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.19.0] – 2026-12-12
+
+### Toegevoegd – Fase 2: bestellen aan tafel
+- **Menukaart per zaak** (`/[lang]/business/[id]/menu`): categorieën, producten met prijs (in centen opgeslagen), omschrijving, 'op' (tijdelijk) en verwijderen. Bestellen aan/uit per zaak (standaard uit).
+- **Bestellen via de tafel-QR** (blok '🍵 Bestellen' op de tafelpagina): alleen met een bevestigd account (D-009); winkelmandje, opmerking, status van je bestellingen en wat nog te betalen is. Prijzen komen altijd uit de database; naam en prijs worden bij het bestellen vastgelegd.
+- **Bestelscherm voor de bediening** (`/[lang]/business/[id]/orders`, ververst elke 5 s): nieuwe bestellingen per tafel, 'Klaarmaken', 'Geserveerd', 'Annuleren'; openstaande rekeningen per tafel met 'Afgerekend' (maakt één rekening en koppelt de bestellingen); afgerekend in de laatste 24 uur.
+- Nieuwe rechten: `menu.manage` (eigenaar, manager), `orders.handle` (+ bediening, keuken, kassa), `bills.settle` (+ bediening, kassa).
+- Tabellen `menu_categories`, `menu_items`, `orders`, `order_items`, `bills` (migratie `0007_orders`). Tafel, tafelsessie, bestelling en rekening blijven gescheiden.
+
 ## [0.18.0] – 2026-12-12
 
 ### Toegevoegd
