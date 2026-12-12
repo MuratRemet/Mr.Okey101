@@ -274,7 +274,7 @@
     "startTitle": "Oyun başlat",
     "gameType": "Oyun",
     "gameTypes": {
-      "okey101teams": "101 Okey · eşli (2'ye 2)",
+      "okey101teams": "101 Okey (3 veya 4 oyuncu)",
       "okey101solo": "101 Okey · tekli (yakında)",
       "okey": "Okey (yakında)"
     },
@@ -339,7 +339,7 @@
       "notHost": "Bunu sadece ev sahibi yapabilir.",
       "tableFull": "Masa dolu.",
       "requestGone": "Bu istek artık yok.",
-      "wrongPlayerCount": "Eşli 101 için tam 4 oyuncu gerekir.",
+      "wrongPlayerCount": "101 için 3 veya 4 oyuncu gerekir.",
       "notParticipant": "Bu masada oynamıyorsun.",
       "noGame": "Devam eden oyun yok.",
       "invalidHand": "Bu el hatalı. Kimin bittiğini ve kimin açtığını kontrol et.",
@@ -359,7 +359,15 @@
       "unknown": "Bir şeyler ters gitti. Tekrar dene.",
       "confirmFirst": "Önce başka bir oyuncu önceki eli onaylamalı."
     },
-    "confirmFirstNote": "Önce önceki eli onaylayın (işletme ayarı)."
+    "confirmFirstNote": "Önce önceki eli onaylayın (işletme ayarı).",
+    "playersRange": "{n} / 3–4",
+    "modeTitle": "Oyun şekli",
+    "modeTeams": "Eşli (2'ye 2)",
+    "modeSolo": "Tekli (herkes kendine)",
+    "canStart3": "3 oyuncuyla herkes kendi için oynar. Şimdi başlatabilir veya 4. oyuncuyu bekleyebilirsin.",
+    "needMore": "{n} oyuncu daha gerekli (en az 3).",
+    "seat": "Oyuncu {n}",
+    "soloHint": "Tekli: herkes kendi puanını sayar, en düşük toplam kazanır."
   },
   "homeBusiness": {
     "title": "Kahvehaneler, çay evleri ve dernekler için",

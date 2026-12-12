@@ -274,7 +274,7 @@
     "startTitle": "Spel starten",
     "gameType": "Spel",
     "gameTypes": {
-      "okey101teams": "101 Okey · 2 tegen 2",
+      "okey101teams": "101 Okey (3 of 4 spelers)",
       "okey101solo": "101 Okey · individueel (binnenkort)",
       "okey": "Okey (binnenkort)"
     },
@@ -339,7 +339,7 @@
       "notHost": "Alleen de host kan dit doen.",
       "tableFull": "De tafel is vol.",
       "requestGone": "Dit verzoek bestaat niet meer.",
-      "wrongPlayerCount": "Voor 101 in teams zijn precies 4 spelers nodig.",
+      "wrongPlayerCount": "Voor 101 zijn 3 of 4 spelers nodig.",
       "notParticipant": "Je speelt niet mee aan deze tafel.",
       "noGame": "Er loopt geen spel.",
       "invalidHand": "Deze hand klopt niet. Controleer wie uitging en wie geopend heeft.",
@@ -359,7 +359,15 @@
       "unknown": "Er ging iets mis. Probeer het opnieuw.",
       "confirmFirst": "Eerst moet een medespeler de vorige hand bevestigen."
     },
-    "confirmFirstNote": "Bevestig eerst de vorige hand (instelling van deze zaak)."
+    "confirmFirstNote": "Bevestig eerst de vorige hand (instelling van deze zaak).",
+    "playersRange": "{n} van 3–4",
+    "modeTitle": "Spelvorm",
+    "modeTeams": "2 tegen 2",
+    "modeSolo": "Ieder voor zich",
+    "canStart3": "Met 3 spelers speelt ieder voor zich. Je kunt nu starten of wachten op een 4e speler.",
+    "needMore": "Nog {n} speler(s) nodig (minimaal 3).",
+    "seat": "Speler {n}",
+    "soloHint": "Ieder voor zich: iedereen telt zijn eigen punten, de laagste totaalscore wint."
   },
   "homeBusiness": {
     "title": "Voor cafés, theehuizen en verenigingen",

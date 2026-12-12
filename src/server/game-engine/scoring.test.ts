@@ -240,3 +240,43 @@ describe("regels per zaak (sanitize)", () => {
     expect(r.playersPerTeam).toBe(2);
   });
 });
+
+import { allowedModes, rulesForPlayers, teamIdsForSeats } from "./players";
+describe("spelen met 3 of 4 spelers", () => {
+  it("spelvormen per aantal", () => {
+    expect(allowedModes(3)).toEqual(["solo"]);
+    expect(allowedModes(4)).toEqual(["teams", "solo"]);
+    expect(allowedModes(2)).toEqual([]);
+    expect(() => rulesForPlayers(rules, "teams", 3)).toThrow();
+  });
+  it("team-id's per stoel", () => {
+    expect(teamIdsForSeats("teams", 4)).toEqual(["A", "B", "A", "B"]);
+    expect(teamIdsForSeats("solo", 3)).toEqual(["P1", "P2", "P3"]);
+  });
+  it("3 spelers ieder voor zich: niemand wordt gewist, laagste wint", () => {
+    const r3 = rulesForPlayers(rules, "solo", 3);
+    const hand: HandInput = {
+      players: [
+        { playerId: "a", teamId: "P1", state: "opened", handSum: 0, okeyLeft: false },
+        { playerId: "b", teamId: "P2", state: "opened", handSum: 30, okeyLeft: false },
+        { playerId: "c", teamId: "P3", state: "closed", handSum: 0, okeyLeft: false },
+      ],
+      finisherId: "a",
+      finishType: "okey",
+    };
+    const h = scoreHand(r3, hand);
+    expect(h.teamTotals).toEqual({ P1: -202, P2: 60, P3: 404 });
+    const m = scoreMatch(r3, Array(11).fill(hand));
+    expect(m.winnerTeamId).toBe("P1");
+    expect(scoreSeries(r3, [m, m], ["P1", "P2", "P3"])).toEqual({ matchWins: { P1: 2, P2: 0, P3: 0 }, complete: true, winnerTeamId: "P1" });
+  });
+  it("4 spelers ieder voor zich: teamgenoot-regel speelt geen rol", () => {
+    const r4 = rulesForPlayers(rules, "solo", 4);
+    const h = scoreHand(r4, {
+      players: ["a", "b", "c", "d"].map((id, i) => ({ playerId: id, teamId: `P${i + 1}`, state: "opened" as const, handSum: 10, okeyLeft: false })),
+      finisherId: "a",
+      finishType: "normal",
+    });
+    expect(h.teamTotals).toEqual({ P1: -101, P2: 10, P3: 10, P4: 10 });
+  });
+});

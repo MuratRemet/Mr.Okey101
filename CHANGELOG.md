@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0 · 2026-12-12
+
+- **Spelen met 3 of 4 spelers** (op verzoek van Murat):
+  - Met **3 spelers** kan de host meteen starten: **ieder voor zich**.
+  - Met **4 spelers** kiest de host: **2 tegen 2** of **ieder voor zich**.
+  - Bij ieder voor zich toont het scorebord een totaal per speler; de laagste totaalscore wint de wedstrijd. Alle regels en zaakinstellingen gelden ook hier (zonder teamgenoot wordt niets gewist).
+- Engine: `rulesForPlayers`, `allowedModes`, `teamIdsForSeats` (`src/server/game-engine/players.ts`).
+- Getest: 158 automatische tests en browsertests met 3 spelers (ieder voor zich), 4 spelers ieder voor zich en 4 spelers in teams.
+
 ## 0.9.0 · 2026-12-12
 
 - **Platformbeheerder (Super Admin), eerste versie** (`/nl/admin`, knop "Beheer (platform)" op Mijn account):

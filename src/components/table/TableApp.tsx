@@ -24,6 +24,7 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [wasParticipant, setWasParticipant] = useState(false);
+  const [mode, setMode] = useState<"teams" | "solo">("teams");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const load = useCallback(async () => {
@@ -153,7 +154,9 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
         </>
       );
     }
-    const missing = session.playersNeeded - accepted.length;
+    const count = accepted.length;
+    const effectiveMode = count === 4 ? mode : "solo";
+    const label = (i: number) => (count === 4 && effectiveMode === "teams" ? (i % 2 === 0 ? t.teamA : t.teamB) : fill(t.seat, { n: i + 1 }));
     return (
       <>
         {header}
@@ -165,13 +168,13 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
           </div>
           <div>
             <h4 className="mb-2 font-bold">
-              {t.players} · {fill(t.playersCount, { n: accepted.length, total: session.playersNeeded })}
+              {t.players} · {fill(t.playersRange, { n: count })}
             </h4>
             <ol className="space-y-2">
               {accepted.map((p, i) => (
                 <li key={p.id} className="flex items-center justify-between gap-2 rounded-2xl bg-surface px-3 py-2">
                   <span>
-                    <span className="mr-2 inline-block w-14 rounded-full bg-purple/10 px-2 text-center text-xs font-bold text-purple">{i % 2 === 0 ? t.teamA : t.teamB}</span>
+                    <span className="mr-2 inline-block min-w-14 rounded-full bg-purple/10 px-2 text-center text-xs font-bold text-purple">{label(i)}</span>
                     <span className="font-semibold">{p.name}</span>{" "}
                     <span className="text-xs text-muted">
                       {[p.isHost && t.host, p.guest && t.guest, p.isMe && t.you].filter(Boolean).join(" · ")}
@@ -186,8 +189,21 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
                 </li>
               ))}
             </ol>
-            <p className="mt-2 text-xs text-muted">{t.teamsHint}</p>
+            {count === 4 && effectiveMode === "teams" && <p className="mt-2 text-xs text-muted">{t.teamsHint}</p>}
           </div>
+          {me.isHost && count === 4 && (
+            <fieldset>
+              <legend className="mb-1 text-sm font-bold">{t.modeTitle}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(["teams", "solo"] as const).map((m) => (
+                  <label key={m} className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-bold ring-1 ${mode === m ? "bg-navy text-white ring-navy" : "bg-white ring-black/10"}`}>
+                    <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="sr-only" />
+                    {m === "teams" ? t.modeTeams : t.modeSolo}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {me.isHost && pending.length > 0 && (
             <div>
               <h4 className="mb-2 font-bold">{t.pending}</h4>
@@ -198,7 +214,7 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
                       {p.name} {p.guest && <span className="text-xs font-normal text-muted">· {t.guest}</span>}
                     </span>
                     <span className="flex gap-2">
-                      <button className="min-h-11 rounded-xl bg-navy px-4 font-bold text-white disabled:opacity-50" disabled={busy || missing <= 0} onClick={() => act(() => actions.decideJoinAction(code, p.id, true))}>{t.accept}</button>
+                      <button className="min-h-11 rounded-xl bg-navy px-4 font-bold text-white disabled:opacity-50" disabled={busy || count >= session.maxPlayers} onClick={() => act(() => actions.decideJoinAction(code, p.id, true))}>{t.accept}</button>
                       <button className="min-h-11 rounded-xl px-4 font-semibold ring-1 ring-black/10" disabled={busy} onClick={() => act(() => actions.decideJoinAction(code, p.id, false))}>{t.reject}</button>
                     </span>
                   </li>
@@ -208,13 +224,14 @@ export function TableApp({ code, lang, t, s }: { code: string; lang: string; t: 
           )}
           <div className="flex flex-wrap gap-2">
             {me.isHost && (
-              <button className={primary} disabled={busy || missing !== 0} onClick={() => act(() => actions.startGameAction(code))}>
+              <button className={primary} disabled={busy || count < session.minPlayers} onClick={() => act(() => actions.startGameAction(code, effectiveMode))}>
                 {t.startGame}
               </button>
             )}
             <button className={secondary} disabled={busy} onClick={() => act(() => actions.leaveSessionAction(code))}>{t.leave}</button>
           </div>
-          {missing > 0 && <p className="text-sm text-muted">{fill(t.needPlayers, { n: missing })}</p>}
+          {count < session.minPlayers && <p className="text-sm text-muted">{fill(t.needMore, { n: session.minPlayers - count })}</p>}
+          {count === 3 && <p className="text-sm text-muted">{t.canStart3}</p>}
         </section>
       </>
     );
@@ -364,9 +381,12 @@ function LiveScoreboard({
   const [editing, setEditing] = useState<{ handId: string | null; revision: number | null; input: HandInput | null; label: string } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const nameOf = (id: string) => game.players.find((p) => p.id === id)?.name ?? "?";
+  const solo = game.mode === "solo";
+  const shortName = (team: string) => (solo ? game.players.find((p) => p.team === team)?.name ?? team : team === "A" ? t.teamA : t.teamB);
   const teamName = (team: string) => {
+    if (solo) return shortName(team);
     const names = game.players.filter((p) => p.team === team).map((p) => p.name).join(" & ");
-    return `${team === "A" ? t.teamA : t.teamB} · ${names}`;
+    return `${shortName(team)} · ${names}`;
   };
   const current = game.hands.filter((h) => h.matchNo === game.currentMatch);
   const waitingForConfirm = game.confirmationRequired && game.hands.some((h) => !h.confirmedBy);
@@ -393,8 +413,8 @@ function LiveScoreboard({
   return (
     <section aria-labelledby="sb-h" className="space-y-4">
       <h3 id="sb-h" className="sr-only">{t.scoreboard}</h3>
-      <div className="grid grid-cols-2 gap-3">
-        {(["A", "B"] as const).map((team) => (
+      <div className={`grid gap-3 ${game.teamIds.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+        {game.teamIds.map((team) => (
           <div key={team} className="rounded-3xl bg-navy p-4 text-white">
             <div className="truncate text-xs font-semibold text-white/75">{teamName(team)}</div>
             <div className="mt-1 text-4xl font-extrabold tabular-nums">{game.matchTotals[team] ?? 0}</div>
@@ -406,10 +426,11 @@ function LiveScoreboard({
         {fill(t.match, { n: game.currentMatch })} · {fill(t.handOf, { n: game.handsInCurrentMatch, total: game.rules.handsPerMatch })} · {t.lowestWins}
       </p>
       {game.seriesComplete && game.seriesWinner ? (
-        <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.seriesWon, { team: game.seriesWinner === "A" ? t.teamA : t.teamB })}</p>
+        <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.seriesWon, { team: shortName(game.seriesWinner) })}</p>
       ) : game.matchComplete && game.matchWinner ? (
-        <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.matchWon, { team: game.matchWinner === "A" ? t.teamA : t.teamB, n: game.currentMatch })}</p>
+        <p className="rounded-2xl bg-purple/10 px-4 py-3 font-bold text-purple">{fill(t.matchWon, { team: shortName(game.matchWinner), n: game.currentMatch })}</p>
       ) : null}
+      {solo && <p className="text-xs text-muted">{t.soloHint}</p>}
 
       <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-black/5">
         {current.length === 0 ? (
@@ -422,8 +443,11 @@ function LiveScoreboard({
                   <button className="font-semibold text-muted underline decoration-dotted underline-offset-4" aria-expanded={open === h.id} onClick={() => setOpen(open === h.id ? null : h.id)}>
                     #{h.handNo}
                   </button>
-                  <span className="text-lg font-bold tabular-nums">{h.result.teamTotals.A}</span>
-                  <span className="text-lg font-bold tabular-nums">{h.result.teamTotals.B}</span>
+                  {game.teamIds.map((team) => (
+                    <span key={team} className="text-lg font-bold tabular-nums" title={shortName(team)}>
+                      {h.result.teamTotals[team] ?? 0}
+                    </span>
+                  ))}
                   <span className="flex gap-1">
                     {!h.confirmedBy && !h.enteredByMe && (
                       <button className="min-h-10 rounded-xl bg-green-50 px-3 text-sm font-bold text-green-900 ring-1 ring-green-200" disabled={busy} onClick={() => act(() => actions.confirmHandAction(code, h.id))}>
@@ -550,7 +574,7 @@ function HandEditor({
           className="mt-1 min-h-12 w-full rounded-xl border border-black/10 bg-white px-3"
         >
           {game.players.map((p) => (
-            <option key={p.id} value={p.id}>{p.name} ({p.team === "A" ? t.teamA : t.teamB})</option>
+            <option key={p.id} value={p.id}>{game.mode === "solo" ? p.name : `${p.name} (${p.team === "A" ? t.teamA : t.teamB})`}</option>
           ))}
           <option value="none">{s.nobody}</option>
         </select>
@@ -577,7 +601,7 @@ function HandEditor({
             <fieldset key={p.id} className={`rounded-3xl bg-white p-4 ring-1 ${isF ? "ring-2 ring-purple" : "ring-black/5"}`}>
               <legend className="sr-only">{p.name}</legend>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate font-bold">{p.name} <span className="text-xs font-normal text-muted">{p.team === "A" ? t.teamA : t.teamB}</span></span>
+                <span className="truncate font-bold">{p.name} {game.mode !== "solo" && <span className="text-xs font-normal text-muted">{p.team === "A" ? t.teamA : t.teamB}</span>}</span>
                 <span className="text-lg font-extrabold tabular-nums" aria-live="polite">{pts ?? "–"}</span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-1" role="radiogroup" aria-label={p.name}>
@@ -615,7 +639,10 @@ function HandEditor({
 
       <div className="sticky bottom-0 -mx-4 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur">
         <p className="mb-2 text-sm font-semibold">
-          {s.preview}: {t.teamA} {preview?.teamTotals.A ?? "–"} · {t.teamB} {preview?.teamTotals.B ?? "–"}
+          {s.preview}:{" "}
+          {game.teamIds
+            .map((team) => `${game.mode === "solo" ? game.players.find((p) => p.team === team)?.name : team === "A" ? t.teamA : t.teamB} ${preview?.teamTotals[team] ?? "–"}`)
+            .join(" · ")}
         </p>
         <div className="flex gap-2">
           <button className={`${primary} flex-1 text-lg`} disabled={busy || !preview} onClick={() => onSave(submission)}>{t.save}</button>

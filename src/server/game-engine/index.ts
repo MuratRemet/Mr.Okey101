@@ -3,6 +3,7 @@ export * from "./types";
 export { scoreHand, scoreMatch, scoreSeries, GameInputError } from "./scoring";
 export { okey101TeamsArena } from "./rulesets/okey101-teams-arena";
 export { sanitizeRuleSet101 } from "./sanitize";
+export { allowedModes, rulesForPlayers, teamIdsForSeats, MIN_PLAYERS, MAX_PLAYERS, type GameMode } from "./players";
 
 import { okey101TeamsArena } from "./rulesets/okey101-teams-arena";
 import type { RuleSet101 } from "./types";

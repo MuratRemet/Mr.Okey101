@@ -274,7 +274,7 @@
     "startTitle": "Start a game",
     "gameType": "Game",
     "gameTypes": {
-      "okey101teams": "101 Okey · 2 vs 2",
+      "okey101teams": "101 Okey (3 or 4 players)",
       "okey101solo": "101 Okey · solo (coming soon)",
       "okey": "Okey (coming soon)"
     },
@@ -339,7 +339,7 @@
       "notHost": "Only the host can do this.",
       "tableFull": "The table is full.",
       "requestGone": "This request no longer exists.",
-      "wrongPlayerCount": "101 in teams needs exactly 4 players.",
+      "wrongPlayerCount": "101 needs 3 or 4 players.",
       "notParticipant": "You are not playing at this table.",
       "noGame": "No game in progress.",
       "invalidHand": "This hand is not valid. Check who went out and who opened.",
@@ -359,7 +359,15 @@
       "unknown": "Something went wrong. Please try again.",
       "confirmFirst": "Another player must confirm the previous hand first."
     },
-    "confirmFirstNote": "Confirm the previous hand first (venue setting)."
+    "confirmFirstNote": "Confirm the previous hand first (venue setting).",
+    "playersRange": "{n} of 3–4",
+    "modeTitle": "Game mode",
+    "modeTeams": "2 vs 2",
+    "modeSolo": "Every player for themselves",
+    "canStart3": "With 3 players everyone plays for themselves. You can start now or wait for a 4th player.",
+    "needMore": "{n} more player(s) needed (at least 3).",
+    "seat": "Player {n}",
+    "soloHint": "Solo: everyone counts their own points; the lowest total wins."
   },
   "homeBusiness": {
     "title": "For cafés, tea houses and clubs",

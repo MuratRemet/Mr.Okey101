@@ -42,6 +42,12 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Alternatieven:** Supabase (PostgreSQL met ingebouwde live updates), Neon met Ably.
 - **Gevolgen:** live updates voor het scorebord moeten we zelf regelen. Eerste versie: de app vraagt elke paar seconden de stand op (polling); later eventueel een realtime-dienst. Overstappen naar PostgreSQL blijft mogelijk, omdat Drizzle beide ondersteunt; het schema moet dan wel worden omgezet.
 
+## D-011 · 101 met 3 of 4 spelers (besloten door Murat, 12-12-2026)
+
+- **Wat:** een spel kan starten vanaf 3 spelers. Met 3 spelers is het ieder voor zich; met 4 kiest de host tussen 2 tegen 2 en ieder voor zich.
+- **Hoe:** de regels van de zaak worden bij de start aangepast aan het aantal spelers (`rulesForPlayers`): teams = 2×2, solo = elke speler een eigen "team" (P1…P4).
+- **Gevolgen:** het scorebord en de uitslag werken met een wisselend aantal teams. Klassiek Okey en spellen met 2 spelers zijn nog niet mogelijk.
+
 ## D-010 · Regels en speltijden zijn instelbaar per zaak (besloten, 12-12-2026)
 
 - **Wat:** elke zaak kan de 101-regels, de overnametijden en verplichte score-bevestiging zelf instellen. Een spel bewaart een kopie van de regels bij de start.

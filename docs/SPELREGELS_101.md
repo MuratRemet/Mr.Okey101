@@ -16,6 +16,15 @@ In de code staan deze regels als instellingen in `src/server/game-engine/ruleset
 | Serie | 3 wedstrijden; wie er 2 wint, wint de serie |
 | Winnaar van een wedstrijd | Het team met de **laagste** totaalscore (scores zijn strafpunten) |
 
+## Aantal spelers en spelvorm
+
+| Spelers | Spelvorm |
+| --- | --- |
+| 3 | Ieder voor zich |
+| 4 | 2 tegen 2 (teamgenoten tegenover elkaar) of ieder voor zich, naar keuze van de host |
+
+Bij ieder voor zich telt iedereen zijn eigen punten; er is geen teamgenoot, dus de regel "teamgenoot van wie uitgaat krijgt 0" speelt geen rol.
+
 ## Openen
 
 - Openen met series of groepen: samen minimaal **101 punten**.

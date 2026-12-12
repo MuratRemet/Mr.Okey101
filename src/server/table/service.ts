@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/server/db";
 import type { BusinessSettings } from "@/server/db/schema";
-import { okey101TeamsArena, scoreHand, scoreMatch, scoreSeries, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
+import { MAX_PLAYERS, MIN_PLAYERS, allowedModes, rulesForPlayers, scoreHand, scoreMatch, scoreSeries, teamIdsForSeats, type GameMode, type HandInput, type HandResult, type RuleSet101 } from "@/server/game-engine";
 import { requirePermission, rulesForBusiness } from "@/server/business/service";
 import { cleanText } from "@/server/business/labels";
 import type { Viewer } from "./identity";
@@ -174,11 +174,11 @@ export async function getTableState(code: string, v: Viewer): Promise<TableState
   };
   if (!session) return state;
 
-  const rules = okey101TeamsArena;
   const isHost = state.me.isHost;
   state.session = {
     status: session.status as "waiting" | "playing",
-    playersNeeded: rules.teams * rules.playersPerTeam,
+    minPlayers: MIN_PLAYERS,
+    maxPlayers: MAX_PLAYERS,
     participants: parts
       .filter((p) => p.status === "accepted" || (p.status === "pending" && (isHost || p.id === me?.id)))
       .map((p) => ({
@@ -227,12 +227,15 @@ async function buildGameState(db: Db, game: typeof gameSessions.$inferSelect, pa
 
   const matchNos = [...new Set(hands.map((h) => h.matchNo))];
   const matches = matchNos.map((m) => scoreMatch(rules, hands.filter((h) => h.matchNo === m).map((h) => h.input as HandInput)));
-  const series = scoreSeries(rules, matches, ["A", "B"]);
+  const teamIds = [...new Set(players.map((p) => p.teamId))];
+  const series = scoreSeries(rules, matches, teamIds);
   const last = matches.at(-1);
   const currentMatch = Math.max(1, matchNos.at(-1) ?? 1);
 
   return {
     rules,
+    mode: game.mode,
+    teamIds,
     players: players.map((p) => ({ id: p.participantId, name: nameOf(p.participantId)!, team: p.teamId, seat: p.seat })),
     hands: hands.map((h) => ({
       id: h.id,
@@ -247,7 +250,7 @@ async function buildGameState(db: Db, game: typeof gameSessions.$inferSelect, pa
     })),
     currentMatch,
     handsInCurrentMatch: last?.handsPlayed ?? 0,
-    matchTotals: last?.teamTotals ?? { A: 0, B: 0 },
+    matchTotals: last?.teamTotals ?? Object.fromEntries(teamIds.map((t) => [t, 0])),
     matchComplete: last?.complete ?? false,
     matchWinner: last?.winnerTeamId ?? null,
     seriesWins: series.matchWins,
@@ -328,8 +331,7 @@ export async function decideJoin(code: string, v: Viewer, participantId: string,
   if (session.status !== "waiting") throw new TableError("gameStarted");
   const target = parts.find((p) => p.id === participantId && p.status === "pending");
   if (!target) throw new TableError("requestGone");
-  const needed = okey101TeamsArena.teams * okey101TeamsArena.playersPerTeam;
-  if (accept && parts.filter((p) => p.status === "accepted").length >= needed) throw new TableError("tableFull");
+  if (accept && parts.filter((p) => p.status === "accepted").length >= MAX_PLAYERS) throw new TableError("tableFull");
   await db
     .update(sessionParticipants)
     .set({ status: accept ? "accepted" : "rejected", decidedAt: new Date(), decidedBy: me.id })
@@ -352,15 +354,18 @@ export async function leaveSession(code: string, v: Viewer) {
   await audit(db, t.business.id, v.userId, "session.leave", "table_session", session.id);
 }
 
-export async function startGame(code: string, v: Viewer) {
+export async function startGame(code: string, v: Viewer, requestedMode: GameMode = "teams") {
   const { db, t, session, parts, me } = await loadSessionForViewer(code, v);
   if (!me || session.hostParticipantId !== me.id) throw new TableError("notHost");
   if (session.status !== "waiting") throw new TableError("gameStarted");
-  // Het spel krijgt een kopie van de regels van de zaak; latere wijzigingen raken dit spel niet.
-  const rules = rulesForBusiness(t.business.settings);
   const accepted = parts.filter((p) => p.status === "accepted");
-  const needed = rules.teams * rules.playersPerTeam;
-  if (accepted.length !== needed) throw new TableError("wrongPlayerCount");
+  const modes = allowedModes(accepted.length);
+  if (!modes.length) throw new TableError("wrongPlayerCount");
+  // Met 3 spelers kan alleen "ieder voor zich"; met 4 kiest de host.
+  const mode: GameMode = modes.includes(requestedMode) ? requestedMode : modes[0];
+  // Het spel krijgt een kopie van de regels van de zaak, aangepast aan het aantal spelers; latere wijzigingen raken dit spel niet.
+  const rules = rulesForPlayers(rulesForBusiness(t.business.settings), mode, accepted.length);
+  const teamIds = teamIdsForSeats(mode, accepted.length);
   const gameId = randomUUID();
   await db.transaction(async (tx) => {
     await tx.update(tableSessions).set({ status: "playing", startedAt: new Date(), lastActivityAt: new Date() }).where(eq(tableSessions.id, session.id));
@@ -374,17 +379,17 @@ export async function startGame(code: string, v: Viewer) {
       businessId: t.business.id,
       tableSessionId: session.id,
       gameType: "okey101",
-      mode: "teams",
+      mode,
       ruleSetId: rules.id,
       ruleSetVersion: rules.version,
       rules,
     });
-    // Teamgenoten zitten tegenover elkaar: stoel 1 en 3 = team A, stoel 2 en 4 = team B.
+    // Teams: teamgenoten tegenover elkaar (stoel 1+3 en 2+4). Solo: ieder een eigen "team".
     for (const [i, p] of accepted.entries()) {
-      await tx.insert(gamePlayers).values({ id: randomUUID(), gameSessionId: gameId, participantId: p.id, teamId: i % 2 === 0 ? "A" : "B", seat: i + 1 });
+      await tx.insert(gamePlayers).values({ id: randomUUID(), gameSessionId: gameId, participantId: p.id, teamId: teamIds[i], seat: i + 1 });
     }
   });
-  await audit(db, t.business.id, v.userId, "game.start", "game_session", gameId);
+  await audit(db, t.business.id, v.userId, "game.start", "game_session", gameId, { mode, players: accepted.length });
 }
 
 /** Teams wisselen vóór de start: zet een speler op een andere stoel (host). */
@@ -464,7 +469,7 @@ export async function saveHand(code: string, v: Viewer, sub: HandSubmission) {
         // Vorige wedstrijd is vol: is de serie al beslist? Dan geen nieuwe handen meer.
         const all = await tx.select({ matchNo: gameHands.matchNo, input: gameHands.input }).from(gameHands).where(eq(gameHands.gameSessionId, game.id));
         const nos = [...new Set(all.map((h) => h.matchNo))];
-        const series = scoreSeries(rules, nos.map((m) => scoreMatch(rules, all.filter((h) => h.matchNo === m).map((h) => h.input as HandInput))), ["A", "B"]);
+        const series = scoreSeries(rules, nos.map((m) => scoreMatch(rules, all.filter((h) => h.matchNo === m).map((h) => h.input as HandInput))), [...new Set(players.map((p) => p.teamId))]);
         if (series.complete) throw new TableError("seriesComplete");
       }
       const matchNo = inLast >= rules.handsPerMatch ? lastMatch + 1 : lastMatch;
@@ -498,9 +503,11 @@ async function finishGame(db: Db, game: typeof gameSessions.$inferSelect, status
   const hands = await db.select().from(gameHands).where(eq(gameHands.gameSessionId, game.id));
   const matchNos = [...new Set(hands.map((h) => h.matchNo))].sort((a, b) => a - b);
   const matches = matchNos.map((m) => scoreMatch(rules, hands.filter((h) => h.matchNo === m).map((h) => h.input as HandInput)));
-  const totals: Record<string, number> = { A: 0, B: 0 };
+  const players = await db.select({ teamId: gamePlayers.teamId }).from(gamePlayers).where(eq(gamePlayers.gameSessionId, game.id));
+  const teamIds = [...new Set(players.map((p) => p.teamId))];
+  const totals: Record<string, number> = Object.fromEntries(teamIds.map((t) => [t, 0]));
   for (const m of matches) for (const [k, n] of Object.entries(m.teamTotals)) totals[k] = (totals[k] ?? 0) + n;
-  const series = scoreSeries(rules, matches, ["A", "B"]);
+  const series = scoreSeries(rules, matches, teamIds);
   let winner = series.winnerTeamId;
   if (!winner && hands.length) {
     const sorted = Object.entries(totals).sort((a, b) => a[1] - b[1]);

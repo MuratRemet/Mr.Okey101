@@ -15,11 +15,15 @@ export interface TableState {
   };
   session: null | {
     status: "waiting" | "playing";
-    playersNeeded: number;
+    minPlayers: number;
+    maxPlayers: number;
     participants: { id: string; name: string; status: ParticipantStatus; isHost: boolean; isMe: boolean; guest: boolean }[];
   };
   game: null | {
     rules: RuleSet101;
+    mode: "teams" | "solo";
+    /** Teams ("A", "B") of, bij ieder voor zich, één id per speler ("P1"…). */
+    teamIds: string[];
     players: { id: string; name: string; team: string; seat: number }[];
     hands: {
       id: string;
