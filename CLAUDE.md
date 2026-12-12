@@ -1,0 +1,67 @@
+# OQTime – instructies voor Claude Code
+
+@AGENTS.md
+
+Lees dit bestand eerst helemaal. Het is de overdracht van het project vanuit een eerdere Claude-chat (12 december 2026).
+
+## Project in één alinea
+
+OQTime ("Okey. Anytime. Anywhere.") is een platform voor **fysiek** Okey en 101 Okey spelen aan echte tafels in horecazaken.
+Spelers verbinden met een tafel via een QR-code en houden de scores digitaal bij. Later volgen bestellen, afrekenen, reserveringen,
+toernooien en loyaliteit. De technologie ondersteunt het fysieke spel en vervangt het niet. Doelmarkten: NL, BE, DE, TR.
+Talen: Nederlands, Turks, Engels; Duits later.
+
+## Belangrijkste documenten
+
+| Bestand | Inhoud |
+| --- | --- |
+| `docs/MASTER_PROJECT_SPEC.md` | **Master Prompt V1.0**: de volledige specificatie en werkafspraken van de eigenaar. Leidend. |
+| `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-004). |
+| `docs/TODO.md` | Openstaande taken. |
+| `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
+| `CHANGELOG.md` | Wijzigingen per versie. |
+| `index.html` | Origineel **101 Arena-prototype** (Turks: scoretabel, strafcalculator, 101-regels voor teams, steencamera met Tesseract.js). Wordt via GitHub Pages getoond: **niet wijzigen of verplaatsen**. |
+
+De schema's uit de analyse staan alleen in het origineel: https://claude.ai/artifact/78v5Q9ke9DntytMtQo29PY
+
+## Over de eigenaar
+
+- Murat heeft **beperkte programmeerkennis**. Leg alles begrijpelijk uit, in het **Nederlands**.
+- Geef altijd: exacte bestandsnamen en paden, de commando's die hij zelf moet uitvoeren, en wat hij daarna moet zien.
+- Vraag toestemming voor ingrijpende architectuurwijzigingen en onomkeerbare handelingen (zoals mergen naar `main`, data verwijderen of hosting wijzigen).
+- Behoud werkende functionaliteit en begin niet opnieuw zonder toestemming.
+
+## Werkafspraken (Master Prompt, sectie 35 en 36)
+
+1. Analyseer eerst wat er al is. 2. Ontwikkel modulair, zonder onnodige complexiteit of microservices.
+3. Test voordat iets "af" is (build, lint, en later Vitest en Playwright). 4. Houd `CHANGELOG.md`, `docs/TODO.md` en `docs/DECISIONS.md` bij.
+5. Maak onderscheid tussen demo, prototype en productie. 6. Beveiliging en privacy (AVG) vanaf het begin; autorisatie altijd server-side.
+7. Houd fysieke tafel, tafelsessie, spelsessie, bezoek, bestelling en rekening strikt gescheiden in het datamodel.
+
+## Huidige status (12-12-2026)
+
+- **Branch `oqtime-start`**: versie 0.1.0. Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
+  Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
+  service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
+  `npm run build` en `npm run lint` slagen.
+- **Branch `main`**: alleen het 101 Arena-prototype. Nog niet samengevoegd; dat gebeurt pas na akkoord van Murat.
+- **Hostinger**: subdomein `oqtime.muratremet.com` bestaat, maar toonde op 12-12 om 11:45 nog de Hostinger-pagina "Binnenkort beschikbaar".
+  De Node.js-app was dus nog niet gedeployed of niet gekoppeld. Controleer eerst: Node.js-app (geen gewone website), branch `oqtime-start`,
+  framework Next.js, Node 22.x, `npm run build` / `npm start`, SSL aan. Les uit een eerder project: `package.json` moet in de hoofdmap staan.
+- Let op: dit is Next.js 16. Middleware heet hier `proxy.ts`. Lees de docs in `node_modules/next/dist/docs/` voordat je Next-code schrijft.
+
+## Open beslissingen van Murat (blokkeren Fase 1)
+
+1. Welke Okey- en 101 Okey-regels de standaard worden. Het 101 Arena-prototype bevat al uitgebreide 101-regels voor teams: gebruik die als startpunt en laat Murat bevestigen.
+2. Wie scores invoert. Voorstel: iedereen voert in, een andere speler bevestigt.
+3. Of gasten zonder account mogen meedoen. Voorstel: ja, alleen met een naam.
+4. Welke pilotzaak, met hoeveel tafels.
+5. Hosting voor database en realtime. Hostinger voor de website; voor PostgreSQL en realtime is nog een keuze nodig.
+
+## Volgende stappen
+
+1. Hostinger-deploy van `oqtime-start` werkend krijgen en controleren (`/nl`, `/manifest.webmanifest`, installeren op Android).
+2. Met Murat de 101-regels uit `index.html` vastleggen als eerste regelset (`src/server/game-engine/`).
+3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
+4. MVP-backlog volgen vanaf A4: PostgreSQL + Prisma, daarna B1 (accounts) enzovoort. Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.
