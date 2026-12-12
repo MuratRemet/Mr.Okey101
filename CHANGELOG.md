@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.1] – 2026-12-12
+
+### Gewijzigd
+- Camera-herkenning afgestemd op echte foto's van Murat (elektrische tafel, witte en gele sets): turquoise/groen = blauw, oranje = geel (groen werd eerder ten onrechte zwart), kuiltje onder het getal om 6/9 en gedraaide stenen te lezen, omgekeerde (lege) stenen negeren, sahte okey met beker/ster/klaver/logo, indicator op de middenschijf en stapels negeren.
+
+### Toegevoegd
+- Testset `vision-data/labels.json` (4 foto's, 75 stenen, handmatig gecontroleerd) en meetscript `node scripts/vision-eval.mjs <adres>`. De foto's zelf staan niet in git (openbare repository).
+
 ## [0.15.0] – 2026-12-12
 
 ### Toegevoegd

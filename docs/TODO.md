@@ -45,3 +45,5 @@
 - [x] Instelling per zaak: rekenhulp en camera aan/uit (0.15.0).
 - [x] Camera-herkenning via algemene AI (0.15.0). Later: eigen model op openbare fotosets + eigen foto's (licenties checken).
 - [x] Rekenhulp: opengedraaide steen → okey en sahte okey (0.11.1).
+- [ ] Camera: herkenning meten met `scripts/vision-eval.mjs` zodra `ANTHROPIC_API_KEY` staat; prompt bijstellen op de fouten.
+- [ ] Camera: eigen model trainen (Colab-notebook) met openbare fotosets (licentie checken) + Murats foto's met bounding boxes.

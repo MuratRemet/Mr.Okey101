@@ -13,11 +13,12 @@ export interface Recognition {
 
 const MAX_TILES = 22;
 
+// Op echte stenen is "blauw" vaak turquoise/groen en "geel" vaak oranje (zie de foto's van Murat, 12-12-2026).
 const COLOR_ALIASES: Record<string, TileColor> = {
   red: "red", kirmizi: "red", "kırmızı": "red", rood: "red",
-  yellow: "yellow", orange: "yellow", sari: "yellow", "sarı": "yellow", geel: "yellow", oranje: "yellow",
-  blue: "blue", mavi: "blue", blauw: "blue",
-  black: "black", siyah: "black", zwart: "black", green: "black",
+  yellow: "yellow", orange: "yellow", sari: "yellow", "sarı": "yellow", geel: "yellow", oranje: "yellow", turuncu: "yellow",
+  blue: "blue", mavi: "blue", blauw: "blue", teal: "blue", turquoise: "blue", green: "blue", "yeşil": "blue", yesil: "blue", groen: "blue", cyan: "blue",
+  black: "black", siyah: "black", zwart: "black",
 };
 
 /** Haalt het eerste JSON-object uit een tekst (de AI zet er soms uitleg omheen). */

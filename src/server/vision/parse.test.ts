@@ -30,6 +30,10 @@ describe("herkenning omzetten", () => {
     const many = parseRecognition({ tiles: Array.from({ length: 40 }, (_, i) => ({ color: ["red", "yellow", "blue", "black"][i % 4], number: (i % 13) + 1 })) });
     expect(many.tiles).toHaveLength(22);
   });
+  it("turquoise/groen = blauw, oranje = geel (zoals op echte sets)", () => {
+    const r = parseRecognition({ tiles: [{ color: "teal", number: 6 }, { color: "green", number: 9 }, { color: "orange", number: 13 }] });
+    expect(r.tiles).toEqual([{ color: "blue", number: 6 }, { color: "blue", number: 9 }, { color: "yellow", number: 13 }]);
+  });
   it("onzin geeft een lege lijst", () => {
     expect(parseRecognition(null)).toEqual({ tiles: [], uncertain: 0 });
   });

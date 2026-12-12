@@ -11,11 +11,23 @@ export function isVisionConfigured(): boolean {
   return Boolean(process.env.ANTHROPIC_API_KEY?.trim());
 }
 
-const PROMPT = `You are looking at a photo of a player's rack in the Turkish tile game Okey (101 Okey).
-List every tile that stands on the rack, row by row from left to right (top row first).
-Each normal tile has a number from 1 to 13 printed in one of four colours: red, yellow (can look orange), blue or black.
-A "false okey" (sahte okey) tile has no number but a symbol (often a star, clover, heart or logo): report it as {"fake": true}.
-Ignore tiles that lie on the table, the discard pile, hands and other objects. Do not guess tiles you cannot see.
+const PROMPT = `You are looking at a photo of one player's tiles in the Turkish tile game Okey (101 Okey),
+often on an electric Okey table. The tiles stand on a rack or lie on the table in a group.
+List every tile of the player's group, row by row from left to right (top row first).
+
+How the tiles look:
+- The tile body is white or yellow. Each tile has a number from 1 to 13 and a small round dimple.
+- There are exactly four number colours: "red", "black", "blue" and "yellow".
+  On many sets "blue" looks turquoise/teal/green and "yellow" looks orange. Report teal/green as "blue" and orange as "yellow".
+  On yellow tiles the orange numbers are "yellow", not red.
+- Tiles may be rotated or upside down. The dimple is BELOW the number when the tile is upright:
+  use it to tell 6 from 9 and to read rotated tiles.
+- A "false okey" (sahte okey) has no number but a symbol (for example a cup/trophy, star, clover, heart or logo): report it as {"fake": true}.
+- A plain tile with no number and no symbol is lying face down: ignore it.
+
+Ignore: the indicator tile on the round centre disc, stacks/piles of tiles, tiles in other players' areas,
+tiles that are only partly visible, hands and other objects. Never guess a tile you cannot read.
+
 Answer with JSON only, no other text, in exactly this shape:
 {"tiles":[{"color":"red","number":7},{"fake":true}],"uncertain":0}
 "uncertain" is how many tiles you were unsure about.`;

@@ -98,3 +98,8 @@ GitHub Pages heeft daardoor niets meer te tonen. Uitzetten: GitHub → repositor
 2. Zet in Hostinger bij de omgevingsvariabelen van de Node.js-app: `ANTHROPIC_API_KEY` = die sleutel. Optioneel: `ANTHROPIC_VISION_MODEL` (standaard `claude-sonnet-5-5`).
 3. Opnieuw deployen. `/api/health` toont daarna `"camera":"configured"` en in de rekenhulp verschijnt '📷 Foto van mijn stenen'.
 Deel de sleutel nooit in een chat of in de code. Stel in de Anthropic-console eventueel een maandlimiet in.
+
+### Herkenning meten
+Zet de testfoto's in `vision-data/photos/` (namen zoals in `vision-data/labels.json`) en voer uit:
+`node scripts/vision-eval.mjs https://oqtime.muratremet.com`
+Je ziet per foto hoeveel stenen goed zijn, welke gemist zijn en welke verzonnen.

@@ -1,0 +1,311 @@
+{
+ "_uitleg": "Juiste stenen per testfoto (handmatig gecontroleerd). Kleuren: red, black, blue (turquoise), yellow (oranje). Foto's staan in vision-data/photos/ en NIET in git.",
+ "rek-wit-01.jpg": [
+  {
+   "color": "black",
+   "number": 3
+  },
+  {
+   "color": "black",
+   "number": 4
+  },
+  {
+   "color": "black",
+   "number": 5
+  },
+  {
+   "color": "black",
+   "number": 11
+  },
+  {
+   "color": "red",
+   "number": 11
+  },
+  {
+   "color": "yellow",
+   "number": 3
+  },
+  {
+   "color": "red",
+   "number": 4
+  },
+  {
+   "color": "red",
+   "number": 5
+  },
+  {
+   "color": "red",
+   "number": 7
+  },
+  {
+   "color": "blue",
+   "number": 9
+  },
+  {
+   "color": "yellow",
+   "number": 13
+  },
+  {
+   "color": "red",
+   "number": 13
+  },
+  {
+   "color": "blue",
+   "number": 13
+  },
+  {
+   "color": "black",
+   "number": 12
+  },
+  {
+   "color": "red",
+   "number": 12
+  },
+  {
+   "color": "blue",
+   "number": 12
+  },
+  {
+   "color": "black",
+   "number": 8
+  },
+  {
+   "color": "red",
+   "number": 1
+  },
+  {
+   "color": "black",
+   "number": 1
+  },
+  {
+   "color": "yellow",
+   "number": 2
+  },
+  {
+   "color": "yellow",
+   "number": 5
+  }
+ ],
+ "rek-geel-01.jpg": [
+  {
+   "color": "blue",
+   "number": 4
+  },
+  {
+   "color": "blue",
+   "number": 5
+  },
+  {
+   "color": "blue",
+   "number": 6
+  },
+  {
+   "color": "red",
+   "number": 5
+  },
+  {
+   "color": "yellow",
+   "number": 5
+  },
+  {
+   "color": "black",
+   "number": 5
+  },
+  {
+   "color": "red",
+   "number": 6
+  },
+  {
+   "color": "blue",
+   "number": 6
+  },
+  {
+   "color": "black",
+   "number": 9
+  },
+  {
+   "color": "black",
+   "number": 7
+  },
+  {
+   "color": "red",
+   "number": 8
+  },
+  {
+   "color": "black",
+   "number": 11
+  },
+  {
+   "color": "black",
+   "number": 12
+  },
+  {
+   "color": "black",
+   "number": 13
+  },
+  {
+   "color": "yellow",
+   "number": 7
+  },
+  {
+   "color": "yellow",
+   "number": 8
+  },
+  {
+   "color": "yellow",
+   "number": 9
+  },
+  {
+   "color": "yellow",
+   "number": 10
+  },
+  {
+   "color": "black",
+   "number": 11
+  },
+  {
+   "color": "blue",
+   "number": 12
+  },
+  {
+   "color": "red",
+   "number": 13
+  }
+ ],
+ "rek-geel-02.jpg": [
+  {
+   "color": "black",
+   "number": 6
+  },
+  {
+   "color": "red",
+   "number": 7
+  },
+  {
+   "color": "red",
+   "number": 7
+  },
+  {
+   "color": "black",
+   "number": 8
+  },
+  {
+   "color": "red",
+   "number": 11
+  },
+  {
+   "color": "black",
+   "number": 12
+  },
+  {
+   "color": "blue",
+   "number": 13
+  },
+  {
+   "color": "yellow",
+   "number": 13
+  },
+  {
+   "color": "black",
+   "number": 3
+  },
+  {
+   "color": "red",
+   "number": 3
+  },
+  {
+   "color": "blue",
+   "number": 3
+  },
+  {
+   "color": "yellow",
+   "number": 8
+  },
+  {
+   "color": "black",
+   "number": 8
+  },
+  {
+   "color": "blue",
+   "number": 8
+  },
+  {
+   "color": "red",
+   "number": 9
+  },
+  {
+   "color": "yellow",
+   "number": 9
+  },
+  {
+   "color": "blue",
+   "number": 9
+  },
+  {
+   "color": "blue",
+   "number": 10
+  },
+  {
+   "color": "black",
+   "number": 10
+  },
+  {
+   "color": "red",
+   "number": 10
+  },
+  {
+   "color": "yellow",
+   "number": 10
+  }
+ ],
+ "tafel-wit-01.jpg": [
+  {
+   "color": "blue",
+   "number": 8
+  },
+  {
+   "color": "blue",
+   "number": 8
+  },
+  {
+   "color": "black",
+   "number": 13
+  },
+  {
+   "color": "black",
+   "number": 13
+  },
+  {
+   "color": "red",
+   "number": 1
+  },
+  {
+   "color": "red",
+   "number": 1
+  },
+  {
+   "color": "black",
+   "number": 2
+  },
+  {
+   "color": "black",
+   "number": 2
+  },
+  {
+   "color": "blue",
+   "number": 6
+  },
+  {
+   "color": "blue",
+   "number": 6
+  },
+  {
+   "color": "red",
+   "number": 8
+  },
+  {
+   "color": "red",
+   "number": 8
+  }
+ ]
+}

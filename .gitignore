@@ -42,3 +42,6 @@ next-env.d.ts
 
 # voorbeeldbestand mag wel in git
 !.env.example
+
+# Foto's voor beeldherkenning: niet in de (openbare) repository. Alleen labels.json staat in git.
+/vision-data/photos/
