@@ -12,7 +12,8 @@
     "lead": "Play Okey and 101 Okey at a real table with real tiles. OQTime handles the rest: connect to the table, keep score, and soon order and pay.",
     "primary": "Scan a table",
     "primaryNote": "Coming soon",
-    "secondary": "View the 101 Arena prototype"
+    "secondary": "View the 101 Arena prototype",
+    "scoreboard": "101 Scoreboard (demo)"
   },
   "steps": {
     "title": "How it works",
@@ -40,5 +41,94 @@
     "android": "Android (Chrome): menu ⋮ → Install app.",
     "ios": "iPhone (Safari): Share → Add to Home Screen."
   },
-  "footer": "© OQTime. Branding and name are provisional."
+  "footer": "© OQTime. Branding and name are provisional.",
+  "score": {
+    "title": "101 Scoreboard",
+    "demo": "Demo: scores are only saved on this device.",
+    "back": "Back",
+    "tabs": {
+      "board": "Scoreboard",
+      "hand": "Enter hand",
+      "rules": "Rules",
+      "setup": "Players"
+    },
+    "teamA": "Team 1",
+    "teamB": "Team 2",
+    "total": "Total",
+    "match": "Match",
+    "handOf": "Hand {n} of {total}",
+    "seriesWins": "Matches won",
+    "noHands": "No hands yet. Tap ‘Enter hand’.",
+    "edit": "Edit",
+    "delete": "Delete",
+    "details": "Details",
+    "matchWon": "{team} wins this match",
+    "matchDraw": "Draw",
+    "seriesWon": "{team} wins the series",
+    "nextMatch": "Next match",
+    "newGame": "New game",
+    "newGameConfirm": "Erase all scores of this game?",
+    "lowestWins": "Scores are penalty points: the lowest total wins.",
+    "handTitle": "Hand {n}",
+    "editingHand": "Editing hand {n}",
+    "state": {
+      "opened": "Opened",
+      "pairs": "Pairs",
+      "closed": "Not opened"
+    },
+    "handSum": "Tiles in hand",
+    "okeyLeft": "Okey in hand",
+    "extra": "Extra penalty",
+    "addExtra": "+ Extra penalty",
+    "remove": "Remove",
+    "finisher": "Who went out?",
+    "nobody": "Nobody (pile empty)",
+    "finishType": "Finish type",
+    "finishTypes": {
+      "normal": "Normal",
+      "okey": "Okey",
+      "devam": "Devam",
+      "elden": "Elden",
+      "eldenOkey": "Elden okey",
+      "eldenDevam": "Elden devam"
+    },
+    "extraKinds": {
+      "invalidOpening": "Invalid opening",
+      "sideTileReturned": "Side tile put back",
+      "playableTileDiscarded": "Playable (işlek) tile discarded",
+      "okeyDiscarded": "Okey discarded"
+    },
+    "preview": "Calculation",
+    "save": "Save hand",
+    "saveEdit": "Save changes",
+    "cancel": "Cancel",
+    "finisherTag": "out",
+    "points": "points",
+    "matchFull": "This match is complete. Start the next match.",
+    "setupTitle": "Players and teams",
+    "teamName": "Team name",
+    "playerName": "Player",
+    "rulesTitle": "Adjust rules",
+    "rulesIntro": "Set the rules the way you play. All hands of this game are recalculated immediately.",
+    "rulesReset": "Restore standard rules",
+    "rulesCustom": "Custom rules",
+    "rulesStandard": "Standard rules (101 Arena)",
+    "rules": {
+      "unopenedPenalty": "Penalty for not opening",
+      "okeyLeftPenalty": "Extra penalty: okey in hand",
+      "pairsOpenerMultiplier": "Multiplier: opened with pairs",
+      "finishBonusBase": "Bonus for going out (base)",
+      "pairsFinisherBonusMultiplier": "Bonus multiplier: going out with pairs",
+      "handsPerMatch": "Hands per match",
+      "matchesToWinSeries": "Matches needed to win the series",
+      "finishMultipliers": "Multiplier per finish type",
+      "extraPenalties": "Extra penalties (points)",
+      "multiplyUnopenedPenalty": "Also multiply the not-opened penalty by the finish type",
+      "pairsFinisherMultipliesPenalties": "Going out with pairs also doubles the others' penalties",
+      "clearFinisherPartner": "Partner of the player going out gets 0",
+      "multiplyExtraPenalties": "Also multiply extra penalties by the finish type",
+      "clearExtraPenaltiesOfPartner": "Also clear the partner's extra penalties"
+    },
+    "error": "Cannot calculate: {msg}"
+  }
 }

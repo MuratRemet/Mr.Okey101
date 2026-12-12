@@ -12,7 +12,8 @@
     "lead": "Speel Okey en 101 Okey aan een echte tafel met echte stenen. OQTime regelt de rest: tafel verbinden, scores bijhouden en straks ook bestellen en afrekenen.",
     "primary": "Tafel scannen",
     "primaryNote": "Binnenkort beschikbaar",
-    "secondary": "Bekijk het 101 Arena-prototype"
+    "secondary": "Bekijk het 101 Arena-prototype",
+    "scoreboard": "Scorebord 101 (demo)"
   },
   "steps": {
     "title": "Zo werkt het",
@@ -40,5 +41,94 @@
     "android": "Android (Chrome): menu ⋮ → App installeren.",
     "ios": "iPhone (Safari): Deel-knop → Zet op beginscherm."
   },
-  "footer": "© OQTime. Huisstijl en naam zijn voorlopig."
+  "footer": "© OQTime. Huisstijl en naam zijn voorlopig.",
+  "score": {
+    "title": "Scorebord 101",
+    "demo": "Demo: de scores worden alleen op dit toestel bewaard.",
+    "back": "Terug",
+    "tabs": {
+      "board": "Scorebord",
+      "hand": "Hand invoeren",
+      "rules": "Regels",
+      "setup": "Spelers"
+    },
+    "teamA": "Team 1",
+    "teamB": "Team 2",
+    "total": "Totaal",
+    "match": "Wedstrijd",
+    "handOf": "Hand {n} van {total}",
+    "seriesWins": "Gewonnen wedstrijden",
+    "noHands": "Nog geen handen. Tik op ‘Hand invoeren’.",
+    "edit": "Wijzig",
+    "delete": "Verwijder",
+    "details": "Uitleg",
+    "matchWon": "{team} wint deze wedstrijd",
+    "matchDraw": "Gelijkspel",
+    "seriesWon": "{team} wint de serie",
+    "nextMatch": "Volgende wedstrijd",
+    "newGame": "Nieuw spel",
+    "newGameConfirm": "Alle scores van dit spel wissen?",
+    "lowestWins": "Scores zijn strafpunten: het laagste totaal wint.",
+    "handTitle": "Hand {n}",
+    "editingHand": "Hand {n} wijzigen",
+    "state": {
+      "opened": "Geopend",
+      "pairs": "Paren",
+      "closed": "Niet geopend"
+    },
+    "handSum": "Stenen in de hand",
+    "okeyLeft": "Okey in de hand",
+    "extra": "Extra straf",
+    "addExtra": "+ Extra straf",
+    "remove": "Weg",
+    "finisher": "Wie ging uit?",
+    "nobody": "Niemand (stapel op)",
+    "finishType": "Bitsoort",
+    "finishTypes": {
+      "normal": "Normaal",
+      "okey": "Okey",
+      "devam": "Devam",
+      "elden": "Elden",
+      "eldenOkey": "Elden okey",
+      "eldenDevam": "Elden devam"
+    },
+    "extraKinds": {
+      "invalidOpening": "Verkeerd geopend",
+      "sideTileReturned": "Zijsteen teruggelegd",
+      "playableTileDiscarded": "İşlek steen weggegooid",
+      "okeyDiscarded": "Okey weggegooid"
+    },
+    "preview": "Berekening",
+    "save": "Hand opslaan",
+    "saveEdit": "Wijziging opslaan",
+    "cancel": "Annuleren",
+    "finisherTag": "uit",
+    "points": "punten",
+    "matchFull": "Deze wedstrijd is vol. Start de volgende wedstrijd.",
+    "setupTitle": "Spelers en teams",
+    "teamName": "Teamnaam",
+    "playerName": "Speler",
+    "rulesTitle": "Regels aanpassen",
+    "rulesIntro": "Pas de regels aan zoals jullie spelen. Alle handen van dit spel worden direct opnieuw berekend.",
+    "rulesReset": "Standaardregels herstellen",
+    "rulesCustom": "Aangepaste regels",
+    "rulesStandard": "Standaardregels (101 Arena)",
+    "rules": {
+      "unopenedPenalty": "Straf als je niet opent",
+      "okeyLeftPenalty": "Extra straf: okey in de hand",
+      "pairsOpenerMultiplier": "Vermenigvuldiger: met paren geopend",
+      "finishBonusBase": "Bonus voor wie uitgaat (basis)",
+      "pairsFinisherBonusMultiplier": "Vermenigvuldiger bonus: uitgaan met paren",
+      "handsPerMatch": "Handen per wedstrijd",
+      "matchesToWinSeries": "Wedstrijden nodig om de serie te winnen",
+      "finishMultipliers": "Vermenigvuldiger per bitsoort",
+      "extraPenalties": "Extra straffen (punten)",
+      "multiplyUnopenedPenalty": "Straf voor niet openen ook vermenigvuldigen met de bitsoort",
+      "pairsFinisherMultipliesPenalties": "Uitgaan met paren verdubbelt ook de straf van de anderen",
+      "clearFinisherPartner": "Teamgenoot van wie uitgaat krijgt 0",
+      "multiplyExtraPenalties": "Extra straffen ook vermenigvuldigen met de bitsoort",
+      "clearExtraPenaltiesOfPartner": "Extra straffen van de teamgenoot ook wissen"
+    },
+    "error": "Kan niet berekenen: {msg}"
+  }
 }

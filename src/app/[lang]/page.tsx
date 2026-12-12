@@ -58,6 +58,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <span id="scan-note" className="text-sm text-white/70 sm:mr-4">
                 {dict.hero.primaryNote}
               </span>
+              <Link
+                href={`/${lang}/score`}
+                className="inline-flex min-h-14 items-center justify-center rounded-2xl bg-white px-7 font-bold text-navy hover:bg-white/90"
+              >
+                {dict.hero.scoreboard}
+              </Link>
               <a
                 href="/prototype/101-arena.html"
                 className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/30 px-7 font-semibold hover:bg-white/10"

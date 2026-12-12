@@ -28,6 +28,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Over de eigenaar
 
+- Murat wil dat regels en instellingen **altijd achteraf aanpasbaar** blijven; hij zoekt zelf nog andere/lokale regels uit. Leg nooit één variant hard vast in code.
+
 - Murat heeft **beperkte programmeerkennis**. Leg alles begrijpelijk uit, in het **Nederlands**.
 - Geef altijd: exacte bestandsnamen en paden, de commando's die hij zelf moet uitvoeren, en wat hij daarna moet zien.
 - Vraag toestemming voor ingrijpende architectuurwijzigingen en onomkeerbare handelingen (zoals mergen naar `main`, data verwijderen of hosting wijzigen).
@@ -42,7 +44,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Branch `oqtime-start`**: versie 0.2.0. Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
+- **Branch `oqtime-start`**: versie 0.3.0. Scorebord-demo op `/[lang]/score` (`src/components/scoreboard/`, opslag in localStorage, regels aanpasbaar in de app). Versie 0.2.0: Game Engine met regelset 101 teams in `src/server/game-engine/` (tests: `npm test`; regels en open vragen: `docs/SPELREGELS_101.md`). Basis uit 0.1.0: Next.js 16 + React 19 + TypeScript + Tailwind 4 in de hoofdmap.
   Meertalige startpagina (`src/app/[lang]/`, vertalingen in `src/i18n/*.json`), `src/proxy.ts` voor taalkeuze, PWA-manifest (`src/app/manifest.ts`),
   service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
   `npm run build` en `npm run lint` slagen.

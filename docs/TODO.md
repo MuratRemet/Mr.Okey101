@@ -14,6 +14,9 @@
 - [x] Spelregels uit het 101 Arena-prototype vastleggen als eerste regelset voor de Game Engine
 - [ ] Murat: open vragen 1 t/m 6 in `docs/SPELREGELS_101.md` beantwoorden
 - [ ] Regelset voor klassiek Okey
+- [x] Scorebord-demo met aanpasbare regels (0.3.0)
+- [ ] Uitleg per hand (breakdown) ook in het Turks en Engels; nu altijd Nederlands
+- [ ] Murat: andere/lokale regels uitzoeken; die worden extra regelsets of instellingen
 - [ ] Wireframes van de 6 kernschermen
 - [ ] Database (PostgreSQL + Prisma) en het MVP-schema
 - [ ] Inloggen en registreren

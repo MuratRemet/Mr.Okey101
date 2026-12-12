@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 · 2026-12-12
+
+- **Scorebord 101 (demo)** op `/nl/score`, `/tr/score` en `/en/score`, met een knop op de startpagina.
+  - Per hand invoeren: wie ging uit, bitsoort, per speler geopend/paren/niet geopend, stenen in de hand, okey in de hand en extra straffen. De punten worden direct berekend.
+  - Handen achteraf wijzigen of verwijderen; uitleg per hand.
+  - Wedstrijd van 11 handen, daarna "Volgende wedstrijd"; de serie wordt bijgehouden.
+  - **Regels aanpassen in de app**: alle waarden en de 5 keuzes uit de open vragen. Alle handen worden direct opnieuw berekend; "Standaardregels herstellen" zet alles terug.
+  - Team- en spelersnamen aanpasbaar.
+- Demo: alles wordt alleen in de browser van dit toestel bewaard (localStorage). In Fase 1 komt de database.
+
 ## 0.2.0 · 2026-12-12
 
 - Game Engine (`src/server/game-engine/`): eerste regelset "101 Okey – teams (101 Arena)", gebaseerd op de toernooiregels in het prototype.

@@ -12,7 +12,8 @@
     "lead": "Gerçek masada, gerçek taşlarla Okey ve 101 Okey oyna. Gerisini OQTime halleder: masaya bağlan, skorları tut, yakında sipariş ver ve hesabı öde.",
     "primary": "Masayı tara",
     "primaryNote": "Yakında",
-    "secondary": "101 Arena prototipini gör"
+    "secondary": "101 Arena prototipini gör",
+    "scoreboard": "101 Skor Tablosu (demo)"
   },
   "steps": {
     "title": "Nasıl çalışır",
@@ -40,5 +41,94 @@
     "android": "Android (Chrome): menü ⋮ → Uygulamayı yükle.",
     "ios": "iPhone (Safari): Paylaş → Ana Ekrana Ekle."
   },
-  "footer": "© OQTime. Marka ve isim geçicidir."
+  "footer": "© OQTime. Marka ve isim geçicidir.",
+  "score": {
+    "title": "101 Skor Tablosu",
+    "demo": "Demo: skorlar yalnızca bu cihazda saklanır.",
+    "back": "Geri",
+    "tabs": {
+      "board": "Skor",
+      "hand": "El gir",
+      "rules": "Kurallar",
+      "setup": "Oyuncular"
+    },
+    "teamA": "Takım 1",
+    "teamB": "Takım 2",
+    "total": "Toplam",
+    "match": "Maç",
+    "handOf": "El {n} / {total}",
+    "seriesWins": "Kazanılan maçlar",
+    "noHands": "Henüz el yok. ‘El gir’e dokun.",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "details": "Açıklama",
+    "matchWon": "{team} bu maçı kazandı",
+    "matchDraw": "Berabere",
+    "seriesWon": "{team} seriyi kazandı",
+    "nextMatch": "Sonraki maç",
+    "newGame": "Yeni oyun",
+    "newGameConfirm": "Bu oyunun tüm skorları silinsin mi?",
+    "lowestWins": "Skorlar ceza puanıdır: en düşük toplam kazanır.",
+    "handTitle": "El {n}",
+    "editingHand": "El {n} düzenleniyor",
+    "state": {
+      "opened": "Seri açtı",
+      "pairs": "Çift açtı",
+      "closed": "Açmadı"
+    },
+    "handSum": "Eldeki taşlar",
+    "okeyLeft": "Elde okey kaldı",
+    "extra": "Ek ceza",
+    "addExtra": "+ Ek ceza",
+    "remove": "Kaldır",
+    "finisher": "Kim bitti?",
+    "nobody": "Kimse (taş bitti)",
+    "finishType": "Bitiş türü",
+    "finishTypes": {
+      "normal": "Normal",
+      "okey": "Okey",
+      "devam": "Devam",
+      "elden": "Elden",
+      "eldenOkey": "Elden okey",
+      "eldenDevam": "Elden devam"
+    },
+    "extraKinds": {
+      "invalidOpening": "Yanlış açma",
+      "sideTileReturned": "Yandan taşı geri bıraktı",
+      "playableTileDiscarded": "İşlek taş attı",
+      "okeyDiscarded": "Okey attı"
+    },
+    "preview": "Hesaplama",
+    "save": "Eli kaydet",
+    "saveEdit": "Değişikliği kaydet",
+    "cancel": "Vazgeç",
+    "finisherTag": "bitti",
+    "points": "puan",
+    "matchFull": "Bu maç tamamlandı. Sonraki maça başla.",
+    "setupTitle": "Oyuncular ve takımlar",
+    "teamName": "Takım adı",
+    "playerName": "Oyuncu",
+    "rulesTitle": "Kuralları düzenle",
+    "rulesIntro": "Kuralları kendi oyununuza göre ayarlayın. Bu oyundaki tüm eller hemen yeniden hesaplanır.",
+    "rulesReset": "Varsayılan kurallara dön",
+    "rulesCustom": "Özel kurallar",
+    "rulesStandard": "Varsayılan kurallar (101 Arena)",
+    "rules": {
+      "unopenedPenalty": "Açmayan oyuncu cezası",
+      "okeyLeftPenalty": "Ek ceza: elde okey",
+      "pairsOpenerMultiplier": "Çarpan: çift açan",
+      "finishBonusBase": "Biten oyuncuya bonus (taban)",
+      "pairsFinisherBonusMultiplier": "Bonus çarpanı: çiftten bitiş",
+      "handsPerMatch": "Maç başına el",
+      "matchesToWinSeries": "Seriyi kazanmak için gereken maç",
+      "finishMultipliers": "Bitiş türüne göre çarpan",
+      "extraPenalties": "Ek cezalar (puan)",
+      "multiplyUnopenedPenalty": "Açmama cezası da bitiş türüyle çarpılsın",
+      "pairsFinisherMultipliesPenalties": "Çiftten bitiş diğerlerinin cezasını da katlasın",
+      "clearFinisherPartner": "Bitenin eşinin cezası silinsin",
+      "multiplyExtraPenalties": "Ek cezalar da bitiş türüyle çarpılsın",
+      "clearExtraPenaltiesOfPartner": "Eşin ek cezaları da silinsin"
+    },
+    "error": "Hesaplanamadı: {msg}"
+  }
 }
