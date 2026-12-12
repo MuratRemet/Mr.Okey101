@@ -407,7 +407,22 @@
     "verified": "bevestigd",
     "unverified": "niet bevestigd",
     "none": "Nog niets.",
-    "twofaNote": "Tweestapsverificatie voor beheerders volgt nog. Gebruik tot die tijd een sterk, uniek wachtwoord."
+    "twofaNote": "Tweestapsverificatie voor beheerders volgt nog. Gebruik tot die tijd een sterk, uniek wachtwoord.",
+    "mail": {
+      "title": "E-mail testen",
+      "lead": "Stuurt een testmail naar je eigen adres en laat de fout direct hier zien.",
+      "send": "Testmail versturen",
+      "sending": "Bezig…",
+      "ok": "✓ Testmail verstuurd naar {email}. Kijk ook in je spam.",
+      "passLength": "Een Gmail-app-wachtwoord heeft 16 letters. Dit wachtwoord heeft een andere lengte: controleer SMTP_PASS.",
+      "errors": {
+        "auth": "Gmail weigert de inlog. Het app-wachtwoord klopt niet of hoort bij een ander Gmail-account dan SMTP_USER. Maak een nieuw app-wachtwoord aan bij oqtime.app@gmail.com.",
+        "connection": "Geen verbinding met de mailserver. Probeer SMTP_PORT 587 in plaats van 465.",
+        "notConfigured": "Mail is niet ingesteld: vul SMTP_HOST, SMTP_USER en SMTP_PASS in bij Hostinger.",
+        "other": "Versturen mislukt. Zie de melding hieronder.",
+        "accessDenied": "Geen toegang."
+      }
+    }
   },
   "calc": {
     "title": "Rekenhulp",

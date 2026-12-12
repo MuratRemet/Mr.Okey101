@@ -407,7 +407,22 @@
     "verified": "doğrulanmış",
     "unverified": "doğrulanmamış",
     "none": "Henüz yok.",
-    "twofaNote": "Yöneticiler için iki adımlı doğrulama daha sonra gelecek. O zamana kadar güçlü ve benzersiz bir şifre kullan."
+    "twofaNote": "Yöneticiler için iki adımlı doğrulama daha sonra gelecek. O zamana kadar güçlü ve benzersiz bir şifre kullan.",
+    "mail": {
+      "title": "E-posta testi",
+      "lead": "Kendi adresine bir test e-postası gönderir ve hatayı burada gösterir.",
+      "send": "Test e-postası gönder",
+      "sending": "Gönderiliyor…",
+      "ok": "✓ Test e-postası {email} adresine gönderildi. Spam klasörünü de kontrol et.",
+      "passLength": "Gmail uygulama şifresi 16 harftir. Bu şifrenin uzunluğu farklı: SMTP_PASS'i kontrol et.",
+      "errors": {
+        "auth": "Gmail girişi reddetti. Uygulama şifresi yanlış veya SMTP_USER'dan farklı bir hesaba ait. oqtime.app@gmail.com için yeni bir uygulama şifresi oluştur.",
+        "connection": "Posta sunucusuna bağlanılamadı. SMTP_PORT olarak 465 yerine 587 dene.",
+        "notConfigured": "E-posta ayarlı değil: Hostinger'da SMTP_HOST, SMTP_USER ve SMTP_PASS gir.",
+        "other": "Gönderilemedi. Aşağıdaki mesaja bak.",
+        "accessDenied": "Erişim yok."
+      }
+    }
   },
   "calc": {
     "title": "Hesap yardımcısı",

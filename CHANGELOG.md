@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.2] – 2026-12-12
+
+### Gewijzigd
+- Mail via **oqtime.app@gmail.com**. Spaties in het app-wachtwoord worden automatisch weggehaald; time-out na 15 s.
+
+### Toegevoegd
+- Beheerpagina: blok **E-mail testen** met de huidige instellingen (wachtwoord verborgen, alleen de lengte) en knop **Testmail versturen**, die de fout direct op het scherm toont met uitleg.
+
 ## [0.11.1] – 2026-12-12
 
 ### Toegevoegd

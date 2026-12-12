@@ -4,6 +4,17 @@ import { refresh } from "next/cache";
 import { getCurrentUser } from "@/server/auth/session";
 import { NotAdmin, setBusinessStatus } from "@/server/admin/service";
 import type { FormState } from "@/app/[lang]/business/actions";
+import { sendTestMail, type MailErrorKind } from "@/server/mail";
+
+export type TestMailState = { status: "idle" } | { status: "ok"; to: string } | { status: "error"; kind: MailErrorKind | "accessDenied"; message: string };
+
+/** Alleen platformbeheerders: stuurt een testmail naar het eigen adres en toont de fout op het scherm. */
+export async function testMailAction(): Promise<TestMailState> {
+  const user = await getCurrentUser();
+  if (!user?.isPlatformAdmin) return { status: "error", kind: "accessDenied", message: "" };
+  const r = await sendTestMail(user.email);
+  return r.ok ? { status: "ok", to: user.email } : { status: "error", kind: r.kind, message: r.message };
+}
 
 export async function businessStatusAction(_prev: FormState, fd: FormData): Promise<FormState> {
   try {

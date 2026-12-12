@@ -46,7 +46,7 @@ OQTime is een Node.js-app (Next.js). Hostinger bouwt hem rechtstreeks vanuit Git
 
 ## 1c. E-mail (Gmail) voor bevestigings- en herstelmails
 
-OQTime verstuurt mail via het Gmail-account **muratremet@gmail.com**. Gmail staat dat alleen toe met een **app-wachtwoord**.
+OQTime verstuurt mail via het Gmail-account **oqtime.app@gmail.com**. Gmail staat dat alleen toe met een **app-wachtwoord**.
 
 1. Ga naar https://myaccount.google.com/security en zet **Verificatie in 2 stappen** aan (als dat nog niet zo is).
 2. Ga naar https://myaccount.google.com/apppasswords, maak een app-wachtwoord met de naam "OQTime" en kopieer de 16 letters (zonder spaties).
@@ -56,9 +56,9 @@ OQTime verstuurt mail via het Gmail-account **muratremet@gmail.com**. Gmail staa
    | --- | --- |
    | `SMTP_HOST` | `smtp.gmail.com` |
    | `SMTP_PORT` | `465` |
-   | `SMTP_USER` | `muratremet@gmail.com` |
+   | `SMTP_USER` | `oqtime.app@gmail.com` |
    | `SMTP_PASS` | het app-wachtwoord (16 letters, zonder spaties) |
-   | `MAIL_FROM` | `OQTime <muratremet@gmail.com>` |
+   | `MAIL_FROM` | `OQTime <oqtime.app@gmail.com>` |
    | `APP_URL` | `https://oqtime.muratremet.com` |
 
 4. Implementeer opnieuw. `/api/health` toont dan `"mail":"configured"`.
@@ -68,6 +68,8 @@ OQTime verstuurt mail via het Gmail-account **muratremet@gmail.com**. Gmail staa
 Voeg ook toe: `PLATFORM_ADMIN_EMAILS` = het e-mailadres van je eigen OQTime-account (meerdere adressen met komma's).
 Na inloggen met een **bevestigd** e-mailadres verschijnt op "Mijn account" de knop **Beheer (platform)**.
 5. Test: maak een account aan op `/nl/account/register` en kijk of de bevestigingsmail aankomt (ook bij spam).
+
+Controle: log in als beheerder, ga naar **Beheer** (`/nl/admin`) en klik op **Testmail versturen**. Een fout verschijnt dan direct op het scherm (bijv. verkeerd app-wachtwoord of poort geblokkeerd → probeer 587). Spaties in het app-wachtwoord worden automatisch weggehaald.
 
 Let op: Gmail is prima voor de pilot, maar heeft een daglimiet en mails komen sneller in spam. Voor de echte lancering is een eigen afzender (bijv. noreply@oqtime.com via een maildienst) beter.
 

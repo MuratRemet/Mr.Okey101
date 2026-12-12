@@ -407,7 +407,22 @@
     "verified": "verified",
     "unverified": "not verified",
     "none": "Nothing yet.",
-    "twofaNote": "Two-factor authentication for admins is coming. Until then, use a strong, unique password."
+    "twofaNote": "Two-factor authentication for admins is coming. Until then, use a strong, unique password.",
+    "mail": {
+      "title": "Test e-mail",
+      "lead": "Sends a test e-mail to your own address and shows any error right here.",
+      "send": "Send test e-mail",
+      "sending": "Sending…",
+      "ok": "✓ Test e-mail sent to {email}. Check your spam folder too.",
+      "passLength": "A Gmail app password has 16 letters. This password has a different length: check SMTP_PASS.",
+      "errors": {
+        "auth": "Gmail rejected the login. The app password is wrong or belongs to a different account than SMTP_USER. Create a new app password for oqtime.app@gmail.com.",
+        "connection": "Could not connect to the mail server. Try SMTP_PORT 587 instead of 465.",
+        "notConfigured": "Mail is not set up: fill in SMTP_HOST, SMTP_USER and SMTP_PASS in Hostinger.",
+        "other": "Sending failed. See the message below.",
+        "accessDenied": "No access."
+      }
+    }
   },
   "calc": {
     "title": "Calculator",

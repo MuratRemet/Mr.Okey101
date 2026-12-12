@@ -7,6 +7,8 @@ import { ItemButton } from "@/components/business/ActionForm";
 import { getCurrentUser } from "@/server/auth/session";
 import { getAdminOverview } from "@/server/admin/service";
 import { businessStatusAction } from "./actions";
+import { MailTest } from "@/components/admin/MailTest";
+import { mailSettingsSummary } from "@/server/mail";
 
 export default async function AdminPage({ params }: PageProps<"/[lang]/admin">) {
   const { lang } = await params;
@@ -43,6 +45,12 @@ async function Admin({ lang, dict }: { lang: string; dict: Dictionary }) {
           </li>
         ))}
       </ul>
+
+      <section className={card} aria-labelledby="mail-h">
+        <h2 id="mail-h" className="text-xl font-extrabold">{t.mail.title}</h2>
+        <p className="mb-3 text-sm text-muted">{t.mail.lead}</p>
+        <MailTest t={t.mail} summary={mailSettingsSummary()} />
+      </section>
 
       <section className={card} aria-labelledby="biz-h">
         <h2 id="biz-h" className="mb-3 text-xl font-extrabold">{t.businesses}</h2>
