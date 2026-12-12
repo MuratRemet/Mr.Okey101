@@ -29,6 +29,14 @@ const T: Record<Locale, Record<ReservationMailKind, { subject: string; body: str
     button: "My reservations",
     footer: "Can't make it? Cancel via My reservations so someone else can use the table.",
   },
+  de: {
+    confirmed: { subject: "Reservierung bestätigt: {business}, {date} {time}", body: "Hallo {name}, deine Reservierung bei {business} ist bestätigt: {date} um {time}, {party} Personen. Bis dann!" },
+    requested: { subject: "Reservierung angefragt: {business}, {date} {time}", body: "Hallo {name}, wir haben deine Anfrage bei {business} erhalten: {date} um {time}, {party} Personen. Das Lokal bestätigt so schnell wie möglich; dann bekommst du eine weitere E-Mail." },
+    declined: { subject: "Reservierung nicht möglich: {business}, {date} {time}", body: "Hallo {name}, leider kann {business} deine Reservierung am {date} um {time} nicht annehmen. Wähle gern eine andere Zeit." },
+    cancelled: { subject: "Reservierung storniert: {business}, {date} {time}", body: "Hallo {name}, {business} hat deine Reservierung am {date} um {time} storniert. Bei Fragen wende dich an das Lokal." },
+    button: "Meine Reservierungen",
+    footer: "Du kannst nicht kommen? Storniere über Meine Reservierungen, damit jemand anderes den Tisch nutzen kann.",
+  },
 };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

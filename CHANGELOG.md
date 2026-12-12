@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.32.0 – 12-12-2026
+
+Duits als vierde taal (DE/AT/CH en Duitstalig België).
+
+- Volledige Duitse vertaling van de app: `src/i18n/de.json` (alle schermen: tafel, scorebord, rekenhulp, bestellen, reserveren, toernooien, sparen, gids, beheer, 2FA, privacy).
+- Duitse e-mails: bevestigen, wachtwoord herstellen, uitnodiging en alle reserveringsmails.
+- Taalkeuze: `/de/...`; browsers met Duits als voorkeurstaal komen automatisch op `/de`. Taalknop DE op de startpagina.
+- Controle: alle sleutels aanwezig en alle invulvelden (`{name}` enz.) gelijk aan de andere talen (script). Getest: 8 belangrijke pagina's in het Duits, automatische taalkeuze.
+- Let op: de vertaling is door Claude gemaakt; laat een moedertaalspreker de belangrijkste schermen nog nalezen.
+
 ## 0.31.0 – 12-12-2026
 
 Bedrijfscijfers voor de zaak (Analytics, D-029).

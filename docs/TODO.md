@@ -78,4 +78,4 @@
 - [ ] Kaartweergave en 'in de buurt' (alleen met toestemming voor locatie)
 - [ ] Foto's van de zaak (upload, opslag bij Hostinger)
 - [ ] Vertaalde beschrijving per taal
-
+- [ ] Duitse vertaling laten nalezen door een moedertaalspreker

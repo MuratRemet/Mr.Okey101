@@ -13,7 +13,7 @@ export type TwofaState =
 
 const safeNext = (lang: string, n: unknown) => {
   const s = typeof n === "string" ? n : "";
-  return /^\/(nl|tr|en)\/[A-Za-z0-9/_-]{0,200}$/.test(s) && !s.includes("//") ? s : `/${["nl", "tr", "en"].includes(lang) ? lang : "nl"}/account`;
+  return /^\/(nl|tr|en|de)\/[A-Za-z0-9/_-]{0,200}$/.test(s) && !s.includes("//") ? s : `/${["nl", "tr", "en", "de"].includes(lang) ? lang : "nl"}/account`;
 };
 
 async function ctx(op: string) {

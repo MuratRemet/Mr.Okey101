@@ -30,7 +30,7 @@ const loc = (lang: string): Locale => (hasLocale(lang) ? lang : defaultLocale);
 /** Terug naar de pagina waar je vandaan kwam (bijv. een uitnodiging). Alleen eigen paden, nooit een andere site. */
 function nextPath(lang: string, fd: FormData, fallback: string): string {
   const n = str(fd, "next");
-  return /^\/(nl|tr|en)\/[A-Za-z0-9/_-]{0,200}$/.test(n) && !n.includes("//") ? n : `/${loc(lang)}${fallback}`;
+  return /^\/(nl|tr|en|de)\/[A-Za-z0-9/_-]{0,200}$/.test(n) && !n.includes("//") ? n : `/${loc(lang)}${fallback}`;
 }
 
 function guard(): AuthState | null {

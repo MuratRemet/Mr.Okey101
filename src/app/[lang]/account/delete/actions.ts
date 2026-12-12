@@ -20,5 +20,5 @@ export async function deleteAccountAction(lang: string, _prev: DeleteState, fd: 
     return { status: "error", error: "unknown" };
   }
   await endSession();
-  redirect(`/${["nl", "tr", "en"].includes(lang) ? lang : "nl"}?deleted=1`);
+  redirect(`/${["nl", "tr", "en", "de"].includes(lang) ? lang : "nl"}?deleted=1`);
 }

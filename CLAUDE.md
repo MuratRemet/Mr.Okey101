@@ -9,7 +9,7 @@ Lees dit bestand eerst helemaal. Het is de overdracht van het project vanuit een
 OQTime ("Okey. Anytime. Anywhere.") is een platform voor **fysiek** Okey en 101 Okey spelen aan echte tafels in horecazaken.
 Spelers verbinden met een tafel via een QR-code en houden de scores digitaal bij. Later volgen bestellen, afrekenen, reserveringen,
 toernooien en loyaliteit. De technologie ondersteunt het fysieke spel en vervangt het niet. Doelmarkten: NL, BE, DE, TR.
-Talen: Nederlands, Turks, Engels; Duits later.
+Talen: Nederlands, Turks, Engels en Duits (sinds 0.32.0).
 
 ## Belangrijkste documenten
 
@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.31.0** (op `main`): bedrijfscijfers (D-029): `src/server/analytics/` (aggregate.ts, service.ts), sectie in `/[lang]/business/[id]/stats`, CSV `/api/business/[id]/analytics`; recht `analytics.view`.
+- **Versie 0.32.0** (op `main`): Duits (`src/i18n/de.json`, `de` in `src/i18n/config.ts`, Duitse mails). Nieuwe tekst altijd in alle vier de JSON-bestanden zetten.
+- **Versie 0.31.0**: bedrijfscijfers (D-029): `src/server/analytics/` (aggregate.ts, service.ts), sectie in `/[lang]/business/[id]/stats`, CSV `/api/business/[id]/analytics`; recht `analytics.view`.
 - **Versie 0.30.0**: openbare gids 'Zaak zoeken' (D-028): `src/server/venues/` (profile.ts, service.ts), pagina's `/[lang]/venues`, `/[lang]/v/[id]`, `/[lang]/business/[id]/profile`; profiel in `businesses.settings.profile`.
 - **Versie 0.29.0**: sparen/loyaliteit (D-027): `src/server/loyalty/` (rules.ts, service.ts met `awardForGame`/`awardForBill`/`awardForTournament`), tabellen `loyalty_rewards`/`loyalty_ledger`, pagina's `/[lang]/business/[id]/loyalty` en `/[lang]/account/loyalty`; recht `loyalty.redeem`.
 - **Versie 0.28.0**: toernooien (Fase 4, D-026): `src/server/tournaments/` (engine.ts + tests, service.ts), tabellen `tournaments`/`tournament_entries`/`tournament_matches`, pagina's `/[lang]/business/[id]/tournaments(/[tid])` en openbaar `/[lang]/tournament/[id]`; recht `tournaments.manage`.

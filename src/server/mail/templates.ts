@@ -66,6 +66,26 @@ const texts: Record<Locale, Record<Kind, { subject: string; intro: string; butto
       outro: "Didn't ask for this? You can ignore this email; your password stays the same.",
     },
   },
+  de: {
+    invite: {
+      subject: "Einladung: Arbeite bei {business} auf OQTime mit",
+      intro: "Hallo! {name} lädt dich ein, bei {business} auf OQTime als {role} mitzuarbeiten. Klicke auf die Schaltfläche, um die Einladung anzunehmen. Noch kein Konto? Erstelle eins mit dieser E-Mail-Adresse. Der Link ist 7 Tage gültig.",
+      button: "Einladung ansehen",
+      outro: "Du kennst dieses Lokal nicht? Dann kannst du diese E-Mail ignorieren.",
+    },
+    verify: {
+      subject: "Bestätige deine E-Mail-Adresse für OQTime",
+      intro: "Willkommen bei OQTime, {name}! Bestätige deine E-Mail-Adresse mit der Schaltfläche unten. Der Link ist 24 Stunden gültig.",
+      button: "E-Mail-Adresse bestätigen",
+      outro: "Du hast kein Konto erstellt? Dann kannst du diese E-Mail ignorieren.",
+    },
+    reset: {
+      subject: "Neues Passwort für OQTime",
+      intro: "Hallo {name}, du hast ein neues Passwort angefordert. Wähle mit der Schaltfläche unten ein neues Passwort. Der Link ist 1 Stunde gültig.",
+      button: "Neues Passwort wählen",
+      outro: "Du hast das nicht angefordert? Dann kannst du diese E-Mail ignorieren; dein Passwort bleibt gleich.",
+    },
+  },
 };
 
 const escapeHtml = (s: string) =>
