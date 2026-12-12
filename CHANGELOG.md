@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.27.0 – 12-12-2026
+
+Reserveringen (Fase 3, D-025).
+
+- **Voor gasten**: boekingspagina `/r/<zaak>` (link om te delen op website, Instagram, Google): aantal personen, dag, vrije tijden, telefoon en opmerking. Account met bevestigd e-mailadres nodig. Direct bevestigd (of 'aangevraagd' als de zaak zelf wil goedkeuren). **Mijn account → 📅 Mijn reserveringen**: overzicht en zelf annuleren.
+- **Voor de zaak**: Dashboard → **📅 Reserveringen**: dagoverzicht (vorige/volgende dag), per reservering bevestigen/afwijzen, aan tafel, niet gekomen, annuleren, andere tafel kiezen; **telefonische reservering invoeren** (tafel automatisch of zelf kiezen); boekingslink kopiëren.
+- **Instellingen** (eigenaar): online reserveren aan/uit, automatisch bevestigen, duur (standaard 2 uur), tijden per 15/30/60 min, minimaal van tevoren, max. dagen vooruit, max. personen, tafel vasthouden vanaf X min, openingstijden per weekdag (ook na middernacht). Alles achteraf aanpasbaar.
+- **Slim tafels kiezen**: kleinste vrije tafel waar de groep past; nooit dubbel geboekt (vergrendeling in de database). Max. 3 openstaande reserveringen per gast per zaak.
+- **Tafelstatus**: het dashboard toont '📅 Gereserveerd 20:00' bij de tafel; de QR-tafelpagina waarschuwt spelers (alleen de tijd, geen naam).
+- **E-mails** (NL/TR/EN): bevestigd, aanvraag ontvangen, afgewezen, geannuleerd door de zaak.
+- Tijdzones: tijden in de database in UTC, op het scherm in de tijdzone van de zaak (zomer-/wintertijd getest).
+- Nieuw: `src/server/reservations/` (slots + tests, service), tabel `reservations` (migratie `0010_reservations`), recht `reservations.manage` (eigenaar, manager, bediening), mails `src/server/mail/reservation.ts`.
+- Getest: Vitest (tijdzones, tijdsloten, tafelkeuze); Playwright: instellingen aan, boeken als gast, volle tijden, mijn reserveringen, dagoverzicht, dubbele boeking geweigerd, automatische tafel, annuleren met mail, dashboard- en tafelpagina-melding.
+
 ## 0.26.0 – 12-12-2026
 
 Export als afbeelding en Excel (MP2 §16).

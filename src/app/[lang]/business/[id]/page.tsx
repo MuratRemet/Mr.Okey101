@@ -12,6 +12,8 @@ import { can } from "@/server/business/permissions";
 import { AccessDenied, getBusinessOverview } from "@/server/business/service";
 import { createLocationAction, createTablesAction, itemAction } from "../actions";
 
+import { upcomingByTable } from "@/server/reservations/service";
+
 export default function BusinessPage({ params }: PageProps<"/[lang]/business/[id]">) {
   // De zaak-id is pas bij het verzoek bekend: daarom staat de hele pagina binnen <Suspense>.
   return (
@@ -48,6 +50,7 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
   }
   const t = dict.business;
   const live = await getLiveStatuses(user.id, b.id);
+  const booked = await upcomingByTable(b.id);
   const act = itemAction.bind(null, lang, b.id);
   const manageTables = can(b.role, "tables.manage");
   const manageQr = can(b.role, "qr.manage");
@@ -81,6 +84,11 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
           <Link href={`/${lang}/business/${b.id}/stats`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
             📊 {t.statsLink}
           </Link>
+          {can(b.role, "reservations.manage") && (
+            <Link href={`/${lang}/business/${b.id}/reservations`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+              📅 {dict.res.link}
+            </Link>
+          )}
           {can(b.role, "members.manage") && (
             <Link href={`/${lang}/business/${b.id}/team`} className="inline-flex min-h-12 items-center rounded-2xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
               👥 {t.team.link}
@@ -117,6 +125,11 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
                     </span>
                     <StatusBadge t={t} blocked={tb.blocked} live={live[tb.id]} />
                   </div>
+                  {booked.get(tb.id) && (
+                    <p className={`mt-1 rounded-lg px-2 py-1 text-xs font-bold ${booked.get(tb.id)!.holding ? "bg-orange/20 text-navy" : "bg-black/5"}`}>
+                      📅 {dict.res.reservedAt.replace("{time}", booked.get(tb.id)!.time)} · {booked.get(tb.id)!.name} ({booked.get(tb.id)!.party})
+                    </p>
+                  )}
                   {live[tb.id] && (
                     <p className="mt-1 text-xs text-muted">
                       {t.playersN.replace("{n}", String(live[tb.id].players))}

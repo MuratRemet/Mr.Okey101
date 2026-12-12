@@ -16,13 +16,13 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
   return (
     <PageShell lang={lang} title={t.account}>
       <Suspense fallback={<p>{t.loading}</p>}>
-        <AccountPanel lang={lang} t={t} tf={dict.twofa} tp={dict.privacy} />
+        <AccountPanel lang={lang} t={t} tf={dict.twofa} tp={dict.privacy} tr={dict.res} />
       </Suspense>
     </PageShell>
   );
 }
 
-async function AccountPanel({ lang, t, tf, tp }: { lang: string; t: Dictionary["auth"]; tf: Dictionary["twofa"]; tp: Dictionary["privacy"] }) {
+async function AccountPanel({ lang, t, tf, tp, tr }: { lang: string; t: Dictionary["auth"]; tf: Dictionary["twofa"]; tp: Dictionary["privacy"]; tr: Dictionary["res"] }) {
   const user = await getCurrentUser();
   if (!user) {
     // Wachtwoord goed, maar de code nog niet ingevoerd? Dan naar de code-pagina.
@@ -47,6 +47,9 @@ async function AccountPanel({ lang, t, tf, tp }: { lang: string; t: Dictionary["
       </div>
       <a href={`/${lang}/account/games`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
         🎲 {t.myGamesLink} <span aria-hidden="true">→</span>
+      </a>
+      <a href={`/${lang}/account/reservations`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
+        {tr.accountLink} <span aria-hidden="true">→</span>
       </a>
       <a href={`/${lang}/rules`} className="flex min-h-14 items-center justify-between rounded-3xl bg-white px-5 font-bold text-ink ring-1 ring-black/10">
         📖 {t.rulesLink} <span aria-hidden="true">→</span>

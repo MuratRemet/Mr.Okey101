@@ -56,3 +56,10 @@
 
 - [ ] Vrij scorebord: spelers/geschiedenis synchroniseren met het account (nu alleen op het toestel + back-upbestand).
 - [x] Vrij scorebord: export als PNG en Excel (0.26.0). Later ook voor het 101-scorebord en spellen aan tafel.
+
+## Reserveringen (na 0.27.0)
+- [ ] Aanbetaling / no-show-kosten via Mollie (beslissing betaalprovider)
+- [ ] Herinneringsmail een paar uur van tevoren (vraagt een geplande taak op de server)
+- [ ] Tafels combineren voor grote groepen
+- [ ] Reservering koppelen aan de tafelsessie bij 'Aan tafel'
+

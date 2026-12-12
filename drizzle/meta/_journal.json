@@ -71,6 +71,13 @@
       "when": 1797108577855,
       "tag": "0009_user_block",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1797109364761,
+      "tag": "0010_reservations",
+      "breakpoints": true
     }
   ]
 }

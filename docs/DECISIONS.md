@@ -152,3 +152,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Persoonsgegevens (naam, e-mail, wachtwoord, 2FA, sessies, tokens, lidmaatschappen) worden gewist. Rijen die ook van anderen zijn (spelscores, bestellingen voor de boekhouding) blijven, maar met naam '—' en een niet-bestaand e-mailadres `deleted-<id>@deleted.invalid`.
 - Enige eigenaar van een zaak: eerst een andere eigenaar, anders raakt de zaak onbeheerd. Platformbeheerders: eerst uit `PLATFORM_ADMIN_EMAILS` halen.
 
+## D-025 – Reserveringen zonder aanbetaling, los van tafelsessies (12-12-2026)
+
+- Reserveringen zijn een eigen tabel; ze blokkeren een tafel voor een tijdvak, maar starten of stoppen geen tafelsessie (strikte scheiding, werkafspraak 7). Een reservering op een tafel waar gespeeld wordt geeft alleen een melding; het personeel beslist.
+- Online boeken alleen met een account met bevestigd e-mailadres (tegen nepboekingen; gast kan zelf annuleren). Telefonisch boeken door de zaak kan zonder account.
+- Nog géén aanbetaling of no-show-kosten: dat vraagt een betaalprovider (Mollie, Fase 3, beslissing Murat). Wel status 'Niet gekomen' voor later beleid.
+- Tafelkeuze: kleinste passende vrije tafel; tafels combineren voor grote groepen nog niet (personeel kan dat handmatig).
+

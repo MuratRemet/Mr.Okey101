@@ -123,6 +123,8 @@ export interface BusinessSettings {
   cameraEnabled?: boolean;
   /** Bestellen aan tafel aan? Standaard uit: de zaak zet het zelf aan zodra de menukaart klaar is. */
   ordersEnabled?: boolean;
+  /** Reserveringen: aan/uit, openingstijden en regels (zie src/server/reservations/slots.ts). */
+  reservations?: import("../reservations/slots").ReservationSettings;
 }
 
 export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;
@@ -486,3 +488,36 @@ export const orderItems = mysqlTable(
   },
   (t) => [index("order_items_order_idx").on(t.orderId)],
 );
+
+// ── Reserveringen (Fase 3) ─────────────────────────────────────────────
+
+export const reservationStatuses = ["requested", "confirmed", "declined", "cancelled", "no_show", "seated"] as const;
+
+/** Een gereserveerde tafel voor een tijdvak. Los van tafelsessies: wie echt aan tafel zit, staat in table_sessions. */
+export const reservations = mysqlTable(
+  "reservations",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableId: ref("table_id").references(() => venueTables.id),
+    /** Online geboekt door een gebruiker; leeg bij een telefonische reservering door de zaak. */
+    userId: ref("user_id").references(() => users.id),
+    name: varchar("name", { length: 60 }).notNull(),
+    phone: varchar("phone", { length: 30 }),
+    partySize: int("party_size").notNull(),
+    startAt: at("start_at").notNull(),
+    endAt: at("end_at").notNull(),
+    status: mysqlEnum("status", reservationStatuses).notNull(),
+    source: mysqlEnum("source", ["online", "staff"]).notNull(),
+    note: varchar("note", { length: 200 }),
+    createdBy: ref("created_by").references(() => users.id),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("reservations_business_time_idx").on(t.businessId, t.startAt),
+    index("reservations_table_time_idx").on(t.tableId, t.startAt),
+    index("reservations_user_idx").on(t.userId),
+  ],
+);
+

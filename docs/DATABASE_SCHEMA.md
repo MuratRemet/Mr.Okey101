@@ -52,3 +52,10 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 - `orders`: tafel, optioneel tafelsessie, `user_id`, `customer_name`, status (placed/preparing/served/cancelled), opmerking, `total_cents`, `bill_id` (leeg = nog niet afgerekend).
 - `order_items`: momentopname van naam en `unit_price_cents`, aantal.
 - `bills`: één afrekening per tafel-moment: `total_cents`, valuta, methode (`counter`), `settled_by`.
+
+## Reserveringen (0.27.0)
+
+| Tabel | Wat staat erin |
+| --- | --- |
+| `reservations` | Zaak, tafel, gast (`user_id`, leeg bij telefonische reservering), naam, telefoon, aantal personen, begin en einde (UTC), status (`requested`, `confirmed`, `declined`, `cancelled`, `no_show`, `seated`), bron (`online`/`staff`), opmerking. Instellingen staan in `businesses.settings.reservations`. |
+

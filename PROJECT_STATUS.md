@@ -2,7 +2,7 @@
 
 > Centraal statusbestand (MP2 §23). Wie verder werkt (een andere chat of Claude Code): lees dit bestand, `CLAUDE.md` en `CHANGELOG.md`.
 
-**Actuele versie:** 0.26.0 · **Datum:** 12-12-2026 · **Live:** https://oqtime.muratremet.com (`/api/health` toont versie en database)
+**Actuele versie:** 0.27.0 · **Datum:** 12-12-2026 · **Live:** https://oqtime.muratremet.com (`/api/health` toont versie en database)
 **Broncode:** GitHub `MuratRemet/Mr.Okey101`, branch `main` (Hostinger deployt automatisch).
 **Techniek:** Next.js 16 + React 19 + TypeScript + Tailwind 4, MySQL (Hostinger) via Drizzle, PWA (installeerbaar op Android, iPhone en Windows).
 
