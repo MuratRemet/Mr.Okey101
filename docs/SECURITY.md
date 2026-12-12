@@ -57,3 +57,9 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 - De beperking van pogingen zit in het geheugen van het serverproces en begint opnieuw na een herstart.
 - Nog geen tweestapsverificatie voor beheerders. Volgt; tot die tijd een sterk, uniek wachtwoord gebruiken.
 - Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.
+
+## Uitnodigingen (0.13.0)
+- Alleen de rol met `members.manage` (eigenaar) kan uitnodigen, rollen wijzigen en verwijderen; gecontroleerd in `src/server/business/team.ts`.
+- Uitnodigingslink: 256-bit token, alleen de hash opgeslagen, 7 dagen geldig, één keer bruikbaar, intrekbaar. Werkt alleen voor het account met hetzelfde e-mailadres.
+- `?next=` na inloggen accepteert alleen eigen paden (`/nl|tr|en/...`), geen andere sites (geen open redirect).
+- Maximaal 20 uitnodigingen per dag per gebruiker en 30 openstaande per zaak.

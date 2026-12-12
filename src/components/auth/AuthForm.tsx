@@ -27,7 +27,9 @@ interface Props {
 
 export function AuthForm({ action, fields, submitLabel, busyLabel, errors, doneMessage, withToken }: Props) {
   const [state, formAction, pending] = useActionState(action, { status: "idle" } as AuthState);
-  const token = useSearchParams().get("token") ?? "";
+  const search = useSearchParams();
+  const token = search.get("token") ?? "";
+  const next = search.get("next") ?? "";
 
   if (state.status === "done" && doneMessage) {
     return (
@@ -42,6 +44,7 @@ export function AuthForm({ action, fields, submitLabel, busyLabel, errors, doneM
   return (
     <form action={formAction} className="space-y-4" noValidate={false}>
       {withToken && <input type="hidden" name="token" value={token} />}
+      {next && <input type="hidden" name="next" value={next} />}
       {state.status === "error" && (
         <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
           {errors[state.error] ?? errors.unknown}

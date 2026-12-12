@@ -40,3 +40,6 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 
 ## Aanvulling 0.11.0
 - `game_sessions.score_entry` (`everyone` | `host`, standaard `everyone`): wie handen mag invoeren.
+
+## Aanvulling 0.13.0
+- `business_invites`: uitnodigingen voor medewerkers. `email` (genormaliseerd), `role`, `token_hash` (SHA-256 van de link), `invited_by`, `expires_at`, `accepted_at`/`accepted_by`, `revoked_at`.

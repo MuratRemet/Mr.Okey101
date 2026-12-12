@@ -26,6 +26,12 @@ const MIN = 60_000;
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "");
 const loc = (lang: string): Locale => (hasLocale(lang) ? lang : defaultLocale);
 
+/** Terug naar de pagina waar je vandaan kwam (bijv. een uitnodiging). Alleen eigen paden, nooit een andere site. */
+function nextPath(lang: string, fd: FormData, fallback: string): string {
+  const n = str(fd, "next");
+  return /^\/(nl|tr|en)\/[A-Za-z0-9/_-]{0,200}$/.test(n) && !n.includes("//") ? n : `/${loc(lang)}${fallback}`;
+}
+
 function guard(): AuthState | null {
   return isDatabaseConfigured() ? null : { status: "error", error: "unavailable" };
 }
@@ -43,7 +49,7 @@ export async function registerAction(lang: string, _prev: AuthState, fd: FormDat
     console.error("[auth] register", e);
     return { status: "error", error: "unknown", values };
   }
-  redirect(`/${loc(lang)}/account?welcome=1`);
+  redirect(nextPath(lang, fd, "/account?welcome=1"));
 }
 
 export async function loginAction(lang: string, _prev: AuthState, fd: FormData): Promise<AuthState> {
@@ -62,7 +68,7 @@ export async function loginAction(lang: string, _prev: AuthState, fd: FormData):
     console.error("[auth] login", e);
     return { status: "error", error: "unknown", values: { email } };
   }
-  redirect(`/${loc(lang)}/account`);
+  redirect(nextPath(lang, fd, "/account"));
 }
 
 export async function logoutAction(lang: string): Promise<void> {

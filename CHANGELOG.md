@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.0] – 2026-12-12
+
+### Toegevoegd
+- **Team / medewerkers uitnodigen (C4)**: pagina `/[lang]/business/[id]/team` (alleen eigenaar). Uitnodigen per e-mail als Manager of Bediening, in NL/TR/EN. Openstaande uitnodigingen intrekken, rol wijzigen, medewerker verwijderen. Eigenaren zijn hier niet te wijzigen.
+- Uitnodigingspagina `/[lang]/invite/[token]`: inloggen of account maken, daarna accepteren. Alleen met het uitgenodigde e-mailadres; accepteren bevestigt ook dat adres. Link 7 dagen geldig, maar één keer te gebruiken.
+- Na inloggen of registreren ga je terug naar de pagina waar je vandaan kwam (`?next=`, alleen eigen paden).
+- Tabel `business_invites` (migratie `0004_business_invites`). Acties in de auditlog.
+
 ## [0.12.0] – 2026-12-12
 
 ### Gewijzigd

@@ -113,7 +113,41 @@
     "saveSettings": "Instellingen opslaan",
     "readOnly": "Alleen de eigenaar kan instellingen wijzigen.",
     "rulesStandard": "Standaardregels",
-    "rulesCustom": "Eigen regels van deze zaak"
+    "rulesCustom": "Eigen regels van deze zaak",
+    "team": {
+      "title": "Team",
+      "link": "Team",
+      "heading": "Team van {business}",
+      "lead": "Nodig medewerkers uit en kies wat ze mogen. Ze krijgen een mail met een link en loggen in met hun eigen account.",
+      "invite": "Medewerker uitnodigen",
+      "email": "E-mailadres",
+      "role": "Rol",
+      "roleHelp": {
+        "manager": "Mag vestigingen, tafels en QR-codes beheren en tafels vrijgeven.",
+        "service": "Ziet de tafels en mag tafels blokkeren en vrijgeven."
+      },
+      "mailLanguage": "Taal van de mail",
+      "send": "Uitnodiging versturen",
+      "inviteHint": "De link is {days} dagen geldig. De medewerker moet een account maken (of inloggen) met precies dit e-mailadres.",
+      "invited": "Uitnodiging verstuurd.",
+      "invitedNoMail": "Uitnodiging gemaakt, maar de mail kon niet verstuurd worden. Controleer de mail op de beheerpagina en nodig opnieuw uit.",
+      "openInvites": "Openstaande uitnodigingen",
+      "validUntil": "geldig tot {date}",
+      "revoke": "Intrekken",
+      "members": "Medewerkers",
+      "you": "(jij)",
+      "makeRole": "Maak {role}",
+      "remove": "Verwijderen",
+      "removeConfirm": "{name} verwijderen uit het team?",
+      "ownerNote": "Eigenaren kun je hier niet wijzigen of verwijderen, zodat een zaak altijd een eigenaar heeft.",
+      "errors": {
+        "emailInvalid": "Vul een geldig e-mailadres in.",
+        "roleInvalid": "Kies een rol.",
+        "alreadyMember": "Deze persoon zit al in het team.",
+        "tooManyInvites": "Te veel uitnodigingen. Probeer het later opnieuw.",
+        "ownerFixed": "Een eigenaar kun je hier niet wijzigen."
+      }
+    }
   },
   "install": {
     "title": "Zet OQTime op je telefoon",
@@ -470,5 +504,25 @@
     "fake": "Sahte okey",
     "fakeHint": "Echte okey: tik op {tile} in het raster (★, overal te gebruiken). Sahte okey (met ster/logo): tik op de knop, telt als {tile}.",
     "newRound": "Nieuwe ronde"
+  },
+  "invite": {
+    "title": "Uitnodiging",
+    "text": "Je bent uitgenodigd om mee te werken bij {business} als {role}.",
+    "forEmail": "Deze uitnodiging is voor {email}.",
+    "loginFirst": "Log in of maak een account aan met dit e-mailadres om de uitnodiging te accepteren.",
+    "accept": "Uitnodiging accepteren",
+    "otherEmail": "Je bent ingelogd als {me}, maar deze uitnodiging is voor {email}. Log uit en log in met het juiste account.",
+    "invalid": "Deze uitnodiging bestaat niet of is ingetrokken.",
+    "expired": "Deze uitnodiging voor {business} is verlopen. Vraag de eigenaar om een nieuwe.",
+    "used": "Deze uitnodiging voor {business} is al gebruikt.",
+    "home": "Naar de startpagina",
+    "errors": {
+      "inviteOtherEmail": "Deze uitnodiging is voor {email}. Log in met dat e-mailadres.",
+      "inviteExpired": "Deze uitnodiging is verlopen.",
+      "inviteUsed": "Deze uitnodiging is al gebruikt.",
+      "inviteInvalid": "Deze uitnodiging bestaat niet of is ingetrokken.",
+      "unavailable": "Tijdelijk niet beschikbaar.",
+      "unknown": "Er ging iets mis. Probeer het opnieuw."
+    }
   }
 }

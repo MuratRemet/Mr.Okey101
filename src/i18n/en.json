@@ -113,7 +113,41 @@
     "saveSettings": "Save settings",
     "readOnly": "Only the owner can change settings.",
     "rulesStandard": "Standard rules",
-    "rulesCustom": "This venue's own rules"
+    "rulesCustom": "This venue's own rules",
+    "team": {
+      "title": "Team",
+      "link": "Team",
+      "heading": "Team of {business}",
+      "lead": "Invite staff and choose what they may do. They get an email with a link and log in with their own account.",
+      "invite": "Invite staff member",
+      "email": "Email address",
+      "role": "Role",
+      "roleHelp": {
+        "manager": "Can manage locations, tables and QR codes, and release tables.",
+        "service": "Sees the tables and can block and release tables."
+      },
+      "mailLanguage": "Email language",
+      "send": "Send invitation",
+      "inviteHint": "The link is valid for {days} days. The staff member must create an account (or log in) with exactly this email address.",
+      "invited": "Invitation sent.",
+      "invitedNoMail": "Invitation created, but the email could not be sent. Check the mail on the admin page and invite again.",
+      "openInvites": "Open invitations",
+      "validUntil": "valid until {date}",
+      "revoke": "Revoke",
+      "members": "Staff",
+      "you": "(you)",
+      "makeRole": "Make {role}",
+      "remove": "Remove",
+      "removeConfirm": "Remove {name} from the team?",
+      "ownerNote": "Owners can't be changed or removed here, so a business always has an owner.",
+      "errors": {
+        "emailInvalid": "Enter a valid email address.",
+        "roleInvalid": "Choose a role.",
+        "alreadyMember": "This person is already in the team.",
+        "tooManyInvites": "Too many invitations. Try again later.",
+        "ownerFixed": "An owner can't be changed here."
+      }
+    }
   },
   "install": {
     "title": "Put OQTime on your phone",
@@ -470,5 +504,25 @@
     "fake": "False okey",
     "fakeHint": "Real okey: tap {tile} in the grid (★, use it anywhere). False okey (star/logo): tap the button, counts as {tile}.",
     "newRound": "New round"
+  },
+  "invite": {
+    "title": "Invitation",
+    "text": "You've been invited to join {business} as {role}.",
+    "forEmail": "This invitation is for {email}.",
+    "loginFirst": "Log in or create an account with this email address to accept the invitation.",
+    "accept": "Accept invitation",
+    "otherEmail": "You're logged in as {me}, but this invitation is for {email}. Log out and log in with the right account.",
+    "invalid": "This invitation doesn't exist or has been revoked.",
+    "expired": "This invitation for {business} has expired. Ask the owner for a new one.",
+    "used": "This invitation for {business} has already been used.",
+    "home": "Go to the home page",
+    "errors": {
+      "inviteOtherEmail": "This invitation is for {email}. Log in with that email address.",
+      "inviteExpired": "This invitation has expired.",
+      "inviteUsed": "This invitation has already been used.",
+      "inviteInvalid": "This invitation doesn't exist or has been revoked.",
+      "unavailable": "Temporarily unavailable.",
+      "unknown": "Something went wrong. Please try again."
+    }
   }
 }

@@ -3,10 +3,16 @@ import type { Mail } from "./index";
 
 // E-mailteksten per taal. Bewust eenvoudig: werkt in elke mailapp, ook zonder afbeeldingen.
 
-type Kind = "verify" | "reset";
+type Kind = "verify" | "reset" | "invite";
 
 const texts: Record<Locale, Record<Kind, { subject: string; intro: string; button: string; outro: string }>> = {
   nl: {
+    invite: {
+      subject: "Uitnodiging: werk mee bij {business} op OQTime",
+      intro: "Hoi! {name} nodigt je uit om mee te werken bij {business} op OQTime, als {role}. Klik op de knop om de uitnodiging te accepteren. Heb je nog geen account? Maak er dan een aan met dit e-mailadres. De link is 7 dagen geldig.",
+      button: "Uitnodiging bekijken",
+      outro: "Ken je deze zaak niet? Dan kun je deze mail negeren.",
+    },
     verify: {
       subject: "Bevestig je e-mailadres voor OQTime",
       intro: "Welkom bij OQTime, {name}! Bevestig je e-mailadres met de knop hieronder. De link is 24 uur geldig.",
@@ -21,6 +27,12 @@ const texts: Record<Locale, Record<Kind, { subject: string; intro: string; butto
     },
   },
   tr: {
+    invite: {
+      subject: "Davet: OQTime'da {business} ekibine katıl",
+      intro: "Merhaba! {name} seni OQTime'da {business} ekibine {role} olarak davet ediyor. Daveti kabul etmek için düğmeye tıkla. Hesabın yoksa bu e-posta adresiyle bir hesap oluştur. Bağlantı 7 gün geçerlidir.",
+      button: "Daveti görüntüle",
+      outro: "Bu işletmeyi tanımıyorsan bu e-postayı yok sayabilirsin.",
+    },
     verify: {
       subject: "OQTime için e-posta adresini doğrula",
       intro: "OQTime'a hoş geldin, {name}! Aşağıdaki düğmeyle e-posta adresini doğrula. Bağlantı 24 saat geçerlidir.",
@@ -35,6 +47,12 @@ const texts: Record<Locale, Record<Kind, { subject: string; intro: string; butto
     },
   },
   en: {
+    invite: {
+      subject: "Invitation: join {business} on OQTime",
+      intro: "Hi! {name} invites you to join {business} on OQTime as {role}. Click the button to accept the invitation. No account yet? Create one with this email address. The link is valid for 7 days.",
+      button: "View invitation",
+      outro: "Don't know this business? You can ignore this email.",
+    },
     verify: {
       subject: "Confirm your email address for OQTime",
       intro: "Welcome to OQTime, {name}! Confirm your email address with the button below. The link is valid for 24 hours.",
@@ -53,9 +71,10 @@ const texts: Record<Locale, Record<Kind, { subject: string; intro: string; butto
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-export function buildMail(kind: Kind, locale: Locale, to: string, name: string, link: string): Mail {
+export function buildMail(kind: Kind, locale: Locale, to: string, name: string, link: string, vars: Record<string, string> = {}): Mail {
   const t = texts[locale][kind];
-  const intro = t.intro.replace("{name}", name);
+  const fill = (x: string) => x.replace(/\{(\w+)\}/g, (m, k: string) => (k === "name" ? name : (vars[k] ?? m)));
+  const intro = fill(t.intro);
   const text = `${intro}\n\n${t.button}: ${link}\n\n${t.outro}\n\nOQTime`;
   const html = `<!doctype html><html><body style="margin:0;background:#f5f6fa;font-family:Arial,sans-serif;color:#12153d">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
@@ -66,5 +85,5 @@ export function buildMail(kind: Kind, locale: Locale, to: string, name: string, 
 <p style="font-size:13px;color:#5b5f7a;line-height:1.5">${escapeHtml(t.outro)}</p>
 <p style="font-size:12px;color:#5b5f7a;word-break:break-all">${escapeHtml(link)}</p>
 </td></tr></table></td></tr></table></body></html>`;
-  return { to, subject: t.subject, text, html };
+  return { to, subject: fill(t.subject), text, html };
 }

@@ -27,7 +27,7 @@
 - [ ] Profiel bewerken (naam, taal, foto), account verwijderen en gegevens exporteren (AVG)
 - [ ] Vóór lancering: maildienst met eigen domein in plaats van Gmail
 - [x] Zaken, vestigingen, tafels, QR-codes en printvel (0.6.0)
-- [ ] Medewerkers uitnodigen met een rol (C4)
+- [x] Medewerkers uitnodigen met een rol (C4, 0.13.0)
 - [ ] Zaakgegevens wijzigen (naam, land); vestiging hernoemen; tafel hernoemen
 - [x] Spelsessie aan tafel (D1–D7) en dashboardstatus + vrijgeven (F1–F2) (0.7.0)
 - [x] Instellingen per zaak: overname-wachttijden, regels 101, score-bevestiging verplicht (0.8.0)

@@ -29,6 +29,13 @@
       "when": 1797086632825,
       "tag": "0003_score_entry",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1797094429246,
+      "tag": "0004_business_invites",
+      "breakpoints": true
     }
   ]
 }

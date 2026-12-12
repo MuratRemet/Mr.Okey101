@@ -113,7 +113,41 @@
     "saveSettings": "Ayarları kaydet",
     "readOnly": "Ayarları sadece işletme sahibi değiştirebilir.",
     "rulesStandard": "Varsayılan kurallar",
-    "rulesCustom": "Bu işletmenin kuralları"
+    "rulesCustom": "Bu işletmenin kuralları",
+    "team": {
+      "title": "Ekip",
+      "link": "Ekip",
+      "heading": "{business} ekibi",
+      "lead": "Çalışanları davet et ve neler yapabileceklerini seç. Bağlantılı bir e-posta alırlar ve kendi hesaplarıyla giriş yaparlar.",
+      "invite": "Çalışan davet et",
+      "email": "E-posta adresi",
+      "role": "Rol",
+      "roleHelp": {
+        "manager": "Şubeleri, masaları ve QR kodlarını yönetebilir, masaları boşaltabilir.",
+        "service": "Masaları görür, masaları bloke edip boşaltabilir."
+      },
+      "mailLanguage": "E-posta dili",
+      "send": "Davet gönder",
+      "inviteHint": "Bağlantı {days} gün geçerlidir. Çalışan tam olarak bu e-posta adresiyle hesap oluşturmalı (veya giriş yapmalı).",
+      "invited": "Davet gönderildi.",
+      "invitedNoMail": "Davet oluşturuldu ama e-posta gönderilemedi. Yönetim sayfasında e-postayı kontrol et ve tekrar davet et.",
+      "openInvites": "Bekleyen davetler",
+      "validUntil": "{date} tarihine kadar geçerli",
+      "revoke": "Geri çek",
+      "members": "Çalışanlar",
+      "you": "(sen)",
+      "makeRole": "{role} yap",
+      "remove": "Kaldır",
+      "removeConfirm": "{name} ekipten kaldırılsın mı?",
+      "ownerNote": "İşletmenin her zaman bir sahibi olması için sahipler burada değiştirilemez veya kaldırılamaz.",
+      "errors": {
+        "emailInvalid": "Geçerli bir e-posta adresi gir.",
+        "roleInvalid": "Bir rol seç.",
+        "alreadyMember": "Bu kişi zaten ekipte.",
+        "tooManyInvites": "Çok fazla davet. Daha sonra tekrar dene.",
+        "ownerFixed": "Sahip burada değiştirilemez."
+      }
+    }
   },
   "install": {
     "title": "OQTime'ı telefonuna ekle",
@@ -470,5 +504,25 @@
     "fake": "Sahte okey",
     "fakeHint": "Gerçek okey: tablodaki {tile} taşına dokun (★, her yerde kullanılır). Sahte okey (yıldızlı/logolu): butona dokun, {tile} sayılır.",
     "newRound": "Yeni el"
+  },
+  "invite": {
+    "title": "Davet",
+    "text": "{business} ekibine {role} olarak davet edildin.",
+    "forEmail": "Bu davet {email} içindir.",
+    "loginFirst": "Daveti kabul etmek için bu e-posta adresiyle giriş yap veya hesap oluştur.",
+    "accept": "Daveti kabul et",
+    "otherEmail": "{me} olarak giriş yaptın, ama bu davet {email} için. Çıkış yap ve doğru hesapla giriş yap.",
+    "invalid": "Bu davet mevcut değil veya geri çekildi.",
+    "expired": "{business} için bu davetin süresi doldu. Sahipten yenisini iste.",
+    "used": "{business} için bu davet zaten kullanıldı.",
+    "home": "Ana sayfaya",
+    "errors": {
+      "inviteOtherEmail": "Bu davet {email} içindir. O e-posta adresiyle giriş yap.",
+      "inviteExpired": "Bu davetin süresi doldu.",
+      "inviteUsed": "Bu davet zaten kullanıldı.",
+      "inviteInvalid": "Bu davet mevcut değil veya geri çekildi.",
+      "unavailable": "Geçici olarak kullanılamıyor.",
+      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+    }
   }
 }

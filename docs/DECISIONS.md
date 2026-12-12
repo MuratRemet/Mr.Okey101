@@ -87,3 +87,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Murat heeft de open vragen 1–5 beantwoord (zie `docs/SPELREGELS_101.md`). Nieuwe standaard: uit met paren verdubbelt ook de straf van de anderen.
 - Gelijkspel blijft mogelijk; spelers kiezen zelf voor een extra hand. Een hand waarin niemand opende mag niet meetellen.
 - Lopende spellen houden de regels waarmee ze gestart zijn; nieuwe spellen krijgen de nieuwe standaard.
+
+## D-014 – Medewerkers uitnodigen (12-12-2026)
+
+- Uitnodigen via een e-maillink (256-bit token, alleen de hash in de database, 7 dagen geldig, één keer bruikbaar).
+- Accepteren kan alleen met een account met hetzelfde e-mailadres. Omdat de link naar dat adres ging, telt accepteren als e-mailbevestiging.
+- Toe te kennen rollen: Manager en Bediening. Eigenaren worden niet via het teamscherm gewijzigd of verwijderd (een zaak heeft altijd een eigenaar). Keuken/Kassa/Toernooi volgen als die functies er zijn.

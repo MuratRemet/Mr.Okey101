@@ -123,6 +123,25 @@ export const businessMembers = mysqlTable(
   (t) => [uniqueIndex("business_members_uq").on(t.businessId, t.userId), index("business_members_user_idx").on(t.userId)],
 );
 
+/** Uitnodiging voor een medewerker. Alleen de SHA-256-hash van de link-token wordt opgeslagen. */
+export const businessInvites = mysqlTable(
+  "business_invites",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    email: varchar("email", { length: 254 }).notNull(),
+    role: mysqlEnum("role", memberRoles).notNull(),
+    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+    invitedBy: ref("invited_by").notNull().references(() => users.id),
+    expiresAt: at("expires_at").notNull(),
+    acceptedAt: at("accepted_at"),
+    acceptedBy: ref("accepted_by").references(() => users.id),
+    revokedAt: at("revoked_at"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("business_invites_hash_uq").on(t.tokenHash), index("business_invites_business_idx").on(t.businessId)],
+);
+
 export const locations = mysqlTable(
   "locations",
   {
