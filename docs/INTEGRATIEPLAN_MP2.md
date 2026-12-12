@@ -39,7 +39,7 @@ Legenda: ✅ aanwezig en werkend · 🔧 aanwezig, verbeteren · ◐ gedeeltelij
 | §15 | Statistieken | ✅/◐ | Speler en zaak aanwezig; per week/maand en onderlinge resultaten: later. |
 | §16 | Eén centrale database, migraties, back-ups | ✅/◐ | MySQL + Drizzle-migraties. Back-ups: via Hostinger (dagelijks); exporteren leerdata bestaat. |
 | §17 | NL/TR/EN met centrale vertaalbestanden | ✅ | `src/i18n/*.json`. |
-| §18 | **Exporteren en delen** (CSV, PDF, PNG, WhatsApp) | ➕ | Vrij scorebord: CSV, delen (telefoon-deelmenu), afdrukken/PDF (0.20.0). PNG en Excel: later. |
+| §18 | **Exporteren en delen** (CSV, PDF, PNG, WhatsApp) | ➕ | Vrij scorebord: CSV, delen (telefoon-deelmenu), afdrukken/PDF (0.20.0). PNG en Excel: 0.26.0. |
 | §19 | Windows/Android/iOS | ◐ | Zie tabel boven (PWA). |
 | §22 | Online scorebord, meerdere telefoons, QR, toernooi, TV | ✅/➕ | QR + meerdere telefoons: ✅. Toernooi en TV-weergave: later. |
 | §23 | `PROJECT_STATUS.md` | ➕ | Toegevoegd in de hoofdmap. |
