@@ -33,8 +33,65 @@
     ]
   },
   "business": {
-    "title": "For cafés, tea houses and clubs",
-    "text": "Manage all your tables, QR codes and active games from one dashboard. Ordering, bills, reservations and tournaments follow in later versions."
+    "title": "My venues",
+    "lead": "Manage your café, tea house or club: locations, tables and QR codes.",
+    "none": "You haven't added a venue yet.",
+    "newBusiness": "Add a venue",
+    "name": "Venue name",
+    "locationName": "Location name (optional)",
+    "city": "City",
+    "country": "Country",
+    "create": "Create venue",
+    "verifyFirst": "Confirm your email address first. Then you can add a venue.",
+    "open": "Open",
+    "yourRole": "Your role",
+    "roles": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "service": "Service",
+      "kitchen": "Kitchen",
+      "cashier": "Cashier",
+      "tournament": "Tournament manager"
+    },
+    "back": "All venues",
+    "locations": "Locations",
+    "addLocation": "Add location",
+    "locationNameShort": "Location name",
+    "tables": "Tables",
+    "noTables": "No tables yet. Add them below.",
+    "addTables": "Add tables",
+    "tableLabels": "Table numbers",
+    "tableLabelsHint": "For example 1-10, or: 1, 2, Terrace 1 (up to 50 at once).",
+    "add": "Add",
+    "table": "Table",
+    "statusFree": "Available",
+    "statusBlocked": "Blocked",
+    "block": "Block",
+    "unblock": "Unblock",
+    "archive": "Remove",
+    "archiveConfirm": "Remove table {label}? Its QR code will stop working.",
+    "replaceQr": "New QR code",
+    "replaceConfirm": "New QR code for table {label}? The old sticker will stop working.",
+    "printQr": "Print QR codes",
+    "openTable": "Table page",
+    "archiveLocation": "Remove location",
+    "archiveLocationConfirm": "Remove location {name}?",
+    "created": "{n} table(s) added.",
+    "skipped": "{n} already existed.",
+    "saved": "Saved.",
+    "errors": {
+      "nameRequired": "Enter a name (at least 2 characters).",
+      "tablesExist": "These table numbers already exist.",
+      "labelsInvalid": "These table numbers are not valid. Use e.g. 1-10 or 1, 2, Terrace 1 (max 50).",
+      "locationHasTables": "Remove all tables of this location first.",
+      "accessDenied": "You don't have permission for this.",
+      "verifyFirst": "Confirm your email address first.",
+      "unavailable": "Temporarily unavailable.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "printTitle": "QR codes – {business}",
+    "printButton": "Print or save as PDF",
+    "printHint": "Print on sturdy paper or sticker paper and put each code on the right table. Creating a new QR code makes the old one invalid."
   },
   "install": {
     "title": "Put OQTime on your phone",
@@ -177,6 +234,20 @@
       "tokenInvalid": "This link has expired or was already used. Request a new one.",
       "unavailable": "Accounts are temporarily unavailable. Please try again later.",
       "unknown": "Something went wrong. Please try again."
-    }
+    },
+    "myBusinesses": "My venues"
+  },
+  "table": {
+    "title": "Table {label}",
+    "at": "{business} · {location}",
+    "comingSoon": "Soon you'll start a game here: choose the game type, let players join and keep score together. That's coming in the next version.",
+    "blocked": "This table is temporarily unavailable. Please ask the staff.",
+    "closed": "This venue is temporarily inactive.",
+    "notFound": "This QR code is not (or no longer) valid. Please ask the staff.",
+    "scoreboard": "Use the scoreboard (demo)"
+  },
+  "homeBusiness": {
+    "title": "For cafés, tea houses and clubs",
+    "text": "Manage all your tables, QR codes and active games from one dashboard. Ordering, bills, reservations and tournaments follow in later versions."
   }
 }

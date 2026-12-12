@@ -26,5 +26,9 @@
 - [ ] Murat: Gmail-app-wachtwoord maken en SMTP-variabelen instellen (zie `DEPLOYMENT.md` 1c)
 - [ ] Profiel bewerken (naam, taal, foto), account verwijderen en gegevens exporteren (AVG)
 - [ ] Vóór lancering: maildienst met eigen domein in plaats van Gmail
+- [x] Zaken, vestigingen, tafels, QR-codes en printvel (0.6.0)
+- [ ] Medewerkers uitnodigen met een rol (C4)
+- [ ] Zaakgegevens wijzigen (naam, land); vestiging hernoemen; tafel hernoemen
+- [ ] Volgende: spelsessie aan tafel (D1–D7): host worden, deelnameverzoeken, spel starten/beëindigen, overname
 - [ ] Inloggen en registreren
 - [ ] Bedrijven, locaties, tafels en QR-codes

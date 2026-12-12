@@ -18,6 +18,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <span className="text-lg font-extrabold tracking-tight">OQTime</span>
           </div>
           <div className="flex items-center gap-2">
+          <Link href={`/${lang}/business`} className="hidden rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10 sm:inline">
+            {dict.auth.myBusinesses}
+          </Link>
           <Link href={`/${lang}/account`} className="rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/10">
             {dict.auth.account}
           </Link>
@@ -96,8 +99,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <section className="mx-auto grid max-w-5xl gap-4 px-5 pb-16 sm:grid-cols-2">
           <div className="rounded-3xl bg-navy-2 p-7 text-white">
-            <h2 className="text-xl font-extrabold">{dict.business.title}</h2>
-            <p className="mt-3 leading-relaxed text-white/80">{dict.business.text}</p>
+            <h2 className="text-xl font-extrabold">{dict.homeBusiness.title}</h2>
+            <p className="mt-3 leading-relaxed text-white/80">{dict.homeBusiness.text}</p>
           </div>
           <div className="rounded-3xl bg-white p-7 ring-1 ring-black/5">
             <h2 className="text-xl font-extrabold">{dict.install.title}</h2>

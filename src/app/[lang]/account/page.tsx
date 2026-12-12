@@ -40,6 +40,9 @@ async function AccountPanel({ lang, t }: { lang: string; t: Dictionary["auth"] }
           </div>
         )}
       </div>
+      <a href={`/${lang}/business`} className="flex min-h-14 items-center justify-between rounded-3xl bg-navy px-5 font-bold text-white">
+        {t.myBusinesses} <span aria-hidden="true">→</span>
+      </a>
       <form action={logoutAction.bind(null, lang)}>
         <button type="submit" className="min-h-12 rounded-2xl px-6 font-semibold ring-1 ring-black/10">
           {t.logout}

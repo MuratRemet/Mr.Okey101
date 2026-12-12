@@ -33,8 +33,65 @@
     ]
   },
   "business": {
-    "title": "Voor cafés, theehuizen en verenigingen",
-    "text": "Beheer al je tafels, QR-codes en actieve spellen vanuit één dashboard. Bestellen, rekeningen, reserveringen en toernooien volgen in latere versies."
+    "title": "Mijn zaken",
+    "lead": "Beheer je café, theehuis of vereniging: vestigingen, tafels en QR-codes.",
+    "none": "Je hebt nog geen zaak aangemeld.",
+    "newBusiness": "Zaak aanmelden",
+    "name": "Naam van de zaak",
+    "locationName": "Naam van de vestiging (optioneel)",
+    "city": "Plaats",
+    "country": "Land",
+    "create": "Zaak aanmaken",
+    "verifyFirst": "Bevestig eerst je e-mailadres. Daarna kun je een zaak aanmelden.",
+    "open": "Openen",
+    "yourRole": "Jouw rol",
+    "roles": {
+      "owner": "Eigenaar",
+      "manager": "Manager",
+      "service": "Bediening",
+      "kitchen": "Keuken",
+      "cashier": "Kassa",
+      "tournament": "Toernooibeheer"
+    },
+    "back": "Alle zaken",
+    "locations": "Vestigingen",
+    "addLocation": "Vestiging toevoegen",
+    "locationNameShort": "Naam vestiging",
+    "tables": "Tafels",
+    "noTables": "Nog geen tafels. Voeg ze hieronder toe.",
+    "addTables": "Tafels toevoegen",
+    "tableLabels": "Tafelnummers",
+    "tableLabelsHint": "Bijvoorbeeld 1-10, of: 1, 2, Terras 1 (maximaal 50 tegelijk).",
+    "add": "Toevoegen",
+    "table": "Tafel",
+    "statusFree": "Beschikbaar",
+    "statusBlocked": "Geblokkeerd",
+    "block": "Blokkeren",
+    "unblock": "Vrijgeven",
+    "archive": "Verwijderen",
+    "archiveConfirm": "Tafel {label} verwijderen? De QR-code werkt daarna niet meer.",
+    "replaceQr": "Nieuwe QR-code",
+    "replaceConfirm": "Nieuwe QR-code voor tafel {label}? De oude sticker werkt daarna niet meer.",
+    "printQr": "QR-codes printen",
+    "openTable": "Tafelpagina",
+    "archiveLocation": "Vestiging verwijderen",
+    "archiveLocationConfirm": "Vestiging {name} verwijderen?",
+    "created": "{n} tafel(s) toegevoegd.",
+    "skipped": "{n} bestond(en) al.",
+    "saved": "Opgeslagen.",
+    "errors": {
+      "nameRequired": "Vul een naam in (minimaal 2 tekens).",
+      "tablesExist": "Deze tafelnummers bestaan al.",
+      "labelsInvalid": "Deze tafelnummers kloppen niet. Gebruik bijvoorbeeld 1-10 of 1, 2, Terras 1 (maximaal 50).",
+      "locationHasTables": "Verwijder eerst alle tafels van deze vestiging.",
+      "accessDenied": "Je hebt hier geen rechten voor.",
+      "verifyFirst": "Bevestig eerst je e-mailadres.",
+      "unavailable": "Tijdelijk niet beschikbaar.",
+      "unknown": "Er ging iets mis. Probeer het opnieuw."
+    },
+    "printTitle": "QR-codes – {business}",
+    "printButton": "Printen of opslaan als PDF",
+    "printHint": "Print op stevig papier of stickerpapier en plak elke code op de juiste tafel. Een nieuwe QR-code maken maakt de oude ongeldig."
   },
   "install": {
     "title": "Zet OQTime op je telefoon",
@@ -177,6 +234,20 @@
       "tokenInvalid": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
       "unavailable": "Accounts zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.",
       "unknown": "Er ging iets mis. Probeer het opnieuw."
-    }
+    },
+    "myBusinesses": "Mijn zaken"
+  },
+  "table": {
+    "title": "Tafel {label}",
+    "at": "{business} · {location}",
+    "comingSoon": "Hier start je straks een spel: speltype kiezen, medespelers toelaten en samen scores bijhouden. Dat komt in de volgende versie.",
+    "blocked": "Deze tafel is tijdelijk niet beschikbaar. Vraag het personeel.",
+    "closed": "Deze zaak is tijdelijk niet actief.",
+    "notFound": "Deze QR-code is niet (meer) geldig. Vraag het personeel om hulp.",
+    "scoreboard": "Scorebord (demo) gebruiken"
+  },
+  "homeBusiness": {
+    "title": "Voor cafés, theehuizen en verenigingen",
+    "text": "Beheer al je tafels, QR-codes en actieve spellen vanuit één dashboard. Bestellen, rekeningen, reserveringen en toernooien volgen in latere versies."
   }
 }

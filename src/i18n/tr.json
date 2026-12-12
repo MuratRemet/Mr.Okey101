@@ -33,8 +33,65 @@
     ]
   },
   "business": {
-    "title": "Kahvehaneler, çay evleri ve dernekler için",
-    "text": "Tüm masalarını, QR kodlarını ve aktif oyunları tek panelden yönet. Sipariş, hesap, rezervasyon ve turnuvalar sonraki sürümlerde gelecek."
+    "title": "İşletmelerim",
+    "lead": "Kahvehaneni, çay evini veya derneğini yönet: şubeler, masalar ve QR kodları.",
+    "none": "Henüz bir işletme eklemedin.",
+    "newBusiness": "İşletme ekle",
+    "name": "İşletmenin adı",
+    "locationName": "Şube adı (isteğe bağlı)",
+    "city": "Şehir",
+    "country": "Ülke",
+    "create": "İşletmeyi oluştur",
+    "verifyFirst": "Önce e-posta adresini doğrula. Sonra işletme ekleyebilirsin.",
+    "open": "Aç",
+    "yourRole": "Rolün",
+    "roles": {
+      "owner": "Sahip",
+      "manager": "Yönetici",
+      "service": "Servis",
+      "kitchen": "Mutfak",
+      "cashier": "Kasa",
+      "tournament": "Turnuva yönetimi"
+    },
+    "back": "Tüm işletmeler",
+    "locations": "Şubeler",
+    "addLocation": "Şube ekle",
+    "locationNameShort": "Şube adı",
+    "tables": "Masalar",
+    "noTables": "Henüz masa yok. Aşağıdan ekle.",
+    "addTables": "Masa ekle",
+    "tableLabels": "Masa numaraları",
+    "tableLabelsHint": "Örneğin 1-10 veya: 1, 2, Teras 1 (tek seferde en fazla 50).",
+    "add": "Ekle",
+    "table": "Masa",
+    "statusFree": "Müsait",
+    "statusBlocked": "Engelli",
+    "block": "Engelle",
+    "unblock": "Serbest bırak",
+    "archive": "Sil",
+    "archiveConfirm": "Masa {label} silinsin mi? QR kodu artık çalışmaz.",
+    "replaceQr": "Yeni QR kodu",
+    "replaceConfirm": "Masa {label} için yeni QR kodu? Eski etiket artık çalışmaz.",
+    "printQr": "QR kodlarını yazdır",
+    "openTable": "Masa sayfası",
+    "archiveLocation": "Şubeyi sil",
+    "archiveLocationConfirm": "{name} şubesi silinsin mi?",
+    "created": "{n} masa eklendi.",
+    "skipped": "{n} zaten vardı.",
+    "saved": "Kaydedildi.",
+    "errors": {
+      "nameRequired": "Bir ad gir (en az 2 karakter).",
+      "tablesExist": "Bu masa numaraları zaten var.",
+      "labelsInvalid": "Masa numaraları geçersiz. Örneğin 1-10 veya 1, 2, Teras 1 kullan (en fazla 50).",
+      "locationHasTables": "Önce bu şubedeki tüm masaları sil.",
+      "accessDenied": "Bunun için yetkin yok.",
+      "verifyFirst": "Önce e-posta adresini doğrula.",
+      "unavailable": "Şu anda kullanılamıyor.",
+      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "printTitle": "QR kodları – {business}",
+    "printButton": "Yazdır veya PDF olarak kaydet",
+    "printHint": "Kalın kâğıda veya etikete yazdır ve her kodu doğru masaya yapıştır. Yeni QR kodu oluşturmak eskisini geçersiz kılar."
   },
   "install": {
     "title": "OQTime'ı telefonuna ekle",
@@ -177,6 +234,20 @@
       "tokenInvalid": "Bu bağlantının süresi dolmuş veya kullanılmış. Yenisini iste.",
       "unavailable": "Hesaplar şu anda kullanılamıyor. Daha sonra tekrar dene.",
       "unknown": "Bir şeyler ters gitti. Tekrar dene."
-    }
+    },
+    "myBusinesses": "İşletmelerim"
+  },
+  "table": {
+    "title": "Masa {label}",
+    "at": "{business} · {location}",
+    "comingSoon": "Yakında buradan oyun başlatacaksın: oyun türünü seç, oyuncuları kabul et ve skorları birlikte tut. Bu özellik bir sonraki sürümde geliyor.",
+    "blocked": "Bu masa şu anda kullanılamıyor. Personele sor.",
+    "closed": "Bu işletme şu anda aktif değil.",
+    "notFound": "Bu QR kodu geçerli değil. Personelden yardım iste.",
+    "scoreboard": "Skor tablosunu (demo) kullan"
+  },
+  "homeBusiness": {
+    "title": "Kahvehaneler, çay evleri ve dernekler için",
+    "text": "Tüm masalarını, QR kodlarını ve aktif oyunları tek panelden yönet. Sipariş, hesap, rezervasyon ve turnuvalar sonraki sürümlerde gelecek."
   }
 }

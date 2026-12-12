@@ -16,6 +16,17 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 | Controle op de server | Elke Server Action controleert zelf de invoer en de rechten |
 | Geheimen | Alleen in omgevingsvariabelen bij Hostinger, nooit in GitHub (`.env*` staat in `.gitignore`) |
 
+## Zaken en tafels (0.6.0)
+
+| Onderwerp | Maatregel |
+| --- | --- |
+| Rechten | Per rol vastgelegd in `src/server/business/permissions.ts`; elke Server Action controleert lidmaatschap en recht op de server |
+| Tenant-isolatie | Elke tafel, vestiging en QR-code wordt gecontroleerd op `business_id` van de zaak waarin de gebruiker werkt |
+| QR-codes | 128 bits willekeurig (22 tekens), alleen actieve codes van niet-verwijderde tafels werken; vervangen trekt de oude in |
+| Tafelpagina | Toont alleen zaaknaam, vestiging en tafelnummer; geen gegevens van spelers of andere tafels |
+| Zaak aanmelden | Alleen met een bevestigd e-mailadres; maximaal 5 per dag per account |
+| Logboek | Aanmaken van zaak, vestiging en tafels, blokkeren, verwijderen en QR vervangen |
+
 ## Bekende beperkingen
 
 - Bij registratie meldt de site dat een e-mailadres al bestaat. Dat verraadt dat er een account is; de beperking van het aantal pogingen remt misbruik af.

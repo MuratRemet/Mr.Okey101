@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 · 2026-12-12
+
+- **Zaken, vestigingen, tafels en QR-codes** (backlog C1–C3), in NL/TR/EN:
+  - "Mijn zaken" (`/nl/business`): een zaak aanmelden (alleen met een bevestigd e-mailadres). Wie aanmeldt wordt eigenaar; er komt meteen een eerste vestiging bij.
+  - Dashboard per zaak: vestigingen toevoegen, tafels toevoegen (bijv. `1-10, Terras 1`, max. 50 tegelijk; bestaande nummers worden overgeslagen), tafels blokkeren/vrijgeven/verwijderen.
+  - Elke tafel krijgt automatisch een eigen, niet te raden QR-code. **Nieuwe QR-code** maakt de oude ongeldig.
+  - **QR-codes printen**: printvel met één kaart per tafel ("Scan om te spelen" in 3 talen); opslaan als PDF via de printknop.
+  - **Tafelpagina** na het scannen (`/t/<code>`): toont zaak en tafel, of dat de tafel geblokkeerd of de code ongeldig is. Een spel starten volgt in de volgende versie.
+- Rechten per rol (`src/server/business/permissions.ts`): eigenaar alles; manager tafels/QR/vestigingen; bediening alleen blokkeren/vrijgeven; keuken/kassa/toernooi alleen bekijken. Elke actie wordt op de server gecontroleerd en vastgelegd in het logboek.
+- Knoppen "Mijn zaken" op de startpagina en op "Mijn account".
+- Getest: 149 automatische tests en 11 browserscenario's (o.a. een ander account ziet de zaak niet, een oude QR werkt niet meer na vervangen).
+
 ## 0.5.0 · 2026-12-12
 
 - **Accounts** (backlog B1), in NL/TR/EN:
