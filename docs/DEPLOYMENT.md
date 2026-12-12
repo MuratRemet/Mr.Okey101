@@ -85,7 +85,11 @@ Sinds 0.23.0 is het beheer (`/nl/admin`) pas open nadat de beheerder tweestapsve
 Aanbevolen extra omgevingsvariabele bij Hostinger: `TOTP_KEY` = een lange willekeurige tekst (minstens 32 tekens). Dan wordt het 2FA-geheim versleuteld in de database bewaard.
 **Let op:** zet `TOTP_KEY` vóórdat je 2FA instelt en verander hem daarna niet meer; anders werkt je app-code niet meer en moet je 2FA opnieuw instellen.
 
-Noodknop: telefoon én herstelcodes kwijt? Zet bij Hostinger tijdelijk `ADMIN_2FA` = `off` en implementeer opnieuw. Het beheer is dan weer open zonder code. Voor het wissen van 2FA op je account voer je in phpMyAdmin uit: `UPDATE users SET totp_secret=NULL, totp_enabled_at=NULL, totp_recovery=NULL, totp_last_step=NULL WHERE email='jouw@adres';` en stel 2FA daarna opnieuw in. Haal `ADMIN_2FA` daarna direct weer weg.
+Telefoon én herstelcodes kwijt? Open bij Hostinger **phpMyAdmin**, kies de OQTime-database en voer uit (met jouw e-mailadres):
+`UPDATE users SET totp_secret=NULL, totp_enabled_at=NULL, totp_recovery=NULL, totp_last_step=NULL WHERE email='jouw@adres';`
+Daarna log je in met alleen je wachtwoord en stel je 2FA opnieuw in.
+
+Noodknop `ADMIN_2FA` = `off` (omgevingsvariabele): het beheer opent dan zonder 2FA voor beheerders die 2FA **nog niet** hebben ingesteld. Alleen tijdelijk gebruiken en daarna weer weghalen.
 
 ## 2. Android-app
 
