@@ -121,3 +121,10 @@ Deel de sleutel nooit in een chat of in de code. Stel in de Anthropic-console ev
 Zet de testfoto's in `vision-data/photos/` (namen zoals in `vision-data/labels.json`) en voer uit:
 `node scripts/vision-eval.mjs https://oqtime.muratremet.com`
 Je ziet per foto hoeveel stenen goed zijn, welke gemist zijn en welke verzonnen.
+
+## Realtime (sinds 0.33.0)
+
+De app gebruikt een live-verbinding (`/api/live`, Server-Sent Events). Daarvoor hoef je bij Hostinger niets in te stellen.
+Werkt de live-verbinding niet (bijvoorbeeld door een proxy die het tegenhoudt), dan ververst de app vanzelf elke paar seconden, zoals vroeger.
+Controle: open een tafel op twee telefoons; een actie op de ene telefoon moet binnen een seconde op de andere te zien zijn.
+

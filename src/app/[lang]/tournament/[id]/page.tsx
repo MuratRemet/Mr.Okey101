@@ -44,7 +44,7 @@ async function View({ params, dict }: { params: Promise<{ lang: string; id: stri
   const full = v.entries.length >= v.maxEntries;
   return (
     <div className="space-y-6">
-      {(v.status === "running" || v.status === "open") && <AutoRefresh seconds={20} />}
+      {(v.status === "running" || v.status === "open") && <AutoRefresh seconds={20} channel={`tour:${id}`} />}
       <div>
         <p className="text-sm font-semibold text-purple">{v.businessName}</p>
         <div className="flex flex-wrap items-baseline gap-2">

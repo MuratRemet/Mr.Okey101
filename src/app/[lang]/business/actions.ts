@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { isDatabaseConfigured } from "@/server/db";
@@ -81,6 +82,7 @@ export async function createLocationAction(lang: string, businessId: string, _pr
   try {
     const user = await requireUser(lang);
     await createLocation(user.id, businessId, { name: str(fd, "name"), city: str(fd, "city") });
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {
@@ -94,6 +96,7 @@ export async function createTablesAction(lang: string, businessId: string, _prev
     const labels = parseTableLabels(str(fd, "labels"));
     if (!labels) return { status: "error", error: "labelsInvalid" };
     const { created, skipped } = await createTables(user.id, businessId, str(fd, "locationId"), labels);
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: skipped ? "createdSkipped" : "created", vars: { n: created, s: skipped } };
   } catch (e) {
@@ -128,6 +131,7 @@ export async function itemAction(lang: string, businessId: string, _prev: FormSt
       default:
         return { status: "error", error: "unknown" };
     }
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {
@@ -154,6 +158,7 @@ export async function updateSettingsAction(lang: string, businessId: string, _pr
       cameraEnabled: fd.get("cameraEnabled") === "on",
       rules101: rules,
     });
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {

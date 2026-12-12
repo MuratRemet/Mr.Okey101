@@ -51,7 +51,7 @@ async function BoardView({ params, dict }: { params: Promise<{ lang: string; id:
   const card = "rounded-3xl bg-white p-5 ring-1 ring-black/5";
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={5} />
+      <AutoRefresh seconds={5} channel={`b:${id}`} />
       <div>
         <Link href={`/${lang}/business/${id}`} className="text-sm font-semibold text-purple">← {b.name}</Link>
         <h2 className="text-2xl font-extrabold">{t.boardHeading.replace("{business}", b.name)}</h2>

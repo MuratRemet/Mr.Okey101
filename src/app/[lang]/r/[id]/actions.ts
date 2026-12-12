@@ -1,6 +1,7 @@
 "use server";
 
 import { getCurrentUser, clientIp } from "@/server/auth/session";
+import { publishBusiness } from "@/server/realtime/bus";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { createOnlineReservation } from "@/server/reservations/service";
 
@@ -14,6 +15,7 @@ export async function bookAction(lang: string, businessId: string, _prev: BookSt
   try {
     const r = await createOnlineReservation(user, businessId, input);
     if (!r.ok) return { status: "error", error: r.error };
+    publishBusiness(businessId);
     return { status: "ok", confirmed: r.status === "confirmed", date: input.date, time: input.time, party: input.party };
   } catch (e) {
     console.error("[book]", e);

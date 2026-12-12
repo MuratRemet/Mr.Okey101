@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.33.0 – 12-12-2026
+
+Realtime updates (D-030).
+
+- Tafel, bestellingen, dashboard, reserveringen en toernooien werken nu **direct** bij (gemeten 0,1–0,3 s) in plaats van elke 4–15 seconden.
+- Hoe: Server-Sent Events op `/api/live?ch=…`. De server stuurt alleen 'er is iets veranderd'; de browser haalt daarna zelf de nieuwe stand op met de gewone rechtencontrole. Kanalen: `t:<qr-code>` (tafel), `b:<zaak>` (alleen medewerkers), `tour:<toernooi>`.
+- Vangnet: valt de live-verbinding weg (of buffert een proxy), dan ververst de app gewoon zelf zoals voorheen; met live-verbinding nog af en toe (30–60 s).
+- Seintjes na: alle acties aan tafel, bestellen, bestelstatus/afrekenen, tafel blokkeren/vrijgeven, reserveringen, toernooien, sparen en profiel.
+- Nieuw: `src/server/realtime/bus.ts`, `src/app/api/live/route.ts`, `src/lib/use-live.ts`; `AutoRefresh` heeft nu een `channel`.
+- Getest: Playwright met meerdere browsers (dashboard ziet nieuwe sessie na 0,2 s, host ziet verzoek na 0,1 s, gast toegelaten na 0,3 s); kanaal `b:` zonder login → 403; bestaande tafel-/geschiedenistest groen.
+
 ## 0.32.0 – 12-12-2026
 
 Duits als vierde taal (DE/AT/CH en Duitstalig België).

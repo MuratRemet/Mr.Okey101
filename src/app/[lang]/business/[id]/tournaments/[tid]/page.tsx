@@ -52,7 +52,7 @@ async function Manage({ params, dict }: { params: Promise<{ lang: string; id: st
   const editable = v.status === "draft" || v.status === "open";
   return (
     <div className="space-y-6">
-      {v.status === "running" && <AutoRefresh seconds={20} />}
+      {v.status === "running" && <AutoRefresh seconds={20} channel={`tour:${tid}`} />}
       <div>
         <Link href={`/${lang}/business/${id}/tournaments`} className="text-sm font-semibold text-purple">← {t.title}</Link>
         <div className="flex flex-wrap items-baseline gap-2">

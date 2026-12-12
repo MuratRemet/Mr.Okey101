@@ -1,6 +1,7 @@
 "use server";
 
 import { getCurrentUser } from "@/server/auth/session";
+import { publishTable } from "@/server/realtime/bus";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { isDatabaseConfigured } from "@/server/db";
 import { InvalidInput, placeOrder } from "@/server/orders/service";
@@ -15,6 +16,7 @@ export async function placeOrderAction(code: string, lines: { itemId: string; qu
   if (!rateLimit(`order:${user.id}`, 12, 10 * 60_000)) return { ok: false, error: "rateLimited" };
   try {
     const r = await placeOrder(code, user, lines, note);
+    await publishTable(code);
     return { ok: true, totalCents: r.totalCents };
   } catch (e) {
     if (e instanceof InvalidInput) return { ok: false, error: e.code };

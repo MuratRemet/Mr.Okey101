@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publish } from "@/server/realtime/bus";
 import { getCurrentUser, clientIp } from "@/server/auth/session";
 import { rateLimit } from "@/server/auth/rate-limit";
 import { registerSelf, withdrawSelf } from "@/server/tournaments/service";
@@ -16,6 +17,7 @@ export async function tournamentPlayerAction(id: string, _prev: FormState, fd: F
     const r = await registerSelf(user, id, { teamName: String(fd.get("teamName") ?? ""), partner: String(fd.get("partner") ?? "") });
     if (!r.ok) return { status: "error", error: r.error };
   }
+  publish(`tour:${id}`);
   refresh();
   return { status: "ok", message: "registered" };
 }

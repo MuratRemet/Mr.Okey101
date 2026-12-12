@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { getCurrentUser } from "@/server/auth/session";
@@ -32,6 +33,7 @@ export async function profileAction(lang: string, businessId: string, _prev: For
     console.error("[profile]", e);
     return { status: "error", error: "unknown" };
   }
-  refresh();
+  publishBusiness(businessId);
+    refresh();
   return { status: "ok", message: "saved" };
 }

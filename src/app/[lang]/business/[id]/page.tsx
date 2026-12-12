@@ -60,7 +60,7 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
 
   return (
     <div className="space-y-6">
-      <AutoRefresh />
+      <AutoRefresh channel={`b:${b.id}`} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href={`/${lang}/business`} className="text-sm font-semibold text-purple">← {t.back}</Link>

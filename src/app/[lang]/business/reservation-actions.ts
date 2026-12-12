@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { isDatabaseConfigured } from "@/server/db";
@@ -38,7 +39,8 @@ export async function reservationAction(lang: string, businessId: string, _prev:
         note: str(fd, "note"),
         tableId: str(fd, "tableId"),
       });
-      refresh();
+      publishBusiness(businessId);
+    refresh();
       return { status: "ok", message: "resCreated" };
     }
     if (op === "move") await moveReservation(user.id, businessId, str(fd, "id"), str(fd, "tableId"));
@@ -56,6 +58,7 @@ export async function reservationAction(lang: string, businessId: string, _prev:
         hours,
       });
     } else await setReservationStatus(user.id, businessId, str(fd, "id"), op);
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {

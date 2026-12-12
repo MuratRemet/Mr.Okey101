@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publish, publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { isDatabaseConfigured } from "@/server/db";
@@ -68,6 +69,8 @@ export async function tournamentAction(lang: string, businessId: string, tournam
     return { status: "error", error: "unknown" };
   }
   if (goTo) redirect(goTo);
+  publishBusiness(businessId);
+  if (tournamentId) publish(`tour:${tournamentId}`);
   refresh();
   return { status: "ok", message: "saved" };
 }

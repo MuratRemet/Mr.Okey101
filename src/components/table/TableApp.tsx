@@ -6,10 +6,13 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import type { HandSubmission, TableState } from "@/server/table/types";
 import * as actions from "@/app/[lang]/t/[code]/actions";
 import { Calculator } from "@/components/calc/Calculator";
+import { useLive } from "@/lib/use-live";
 
 type T = Dictionary["table"];
 type S = Dictionary["score"];
 const POLL_MS = 4000;
+/** Met een werkende live-verbinding is verversen alleen nog een vangnet. */
+const POLL_LIVE_MS = 30000;
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 const NAME_KEY = "oqtime_guest_name";
 
@@ -46,13 +49,20 @@ export function TableApp({ code, lang, t, s, c }: { code: string; lang: string; 
     }
   }, [code]);
 
-  // Elke paar seconden verversen zolang de app zichtbaar is; bij een vergrendelde telefoon stopt dat vanzelf.
+  // Realtime: direct opnieuw laden zodra iemand aan deze tafel (of de zaak) iets doet.
+  const live = useLive(`t:${code}`, () => void load());
+  const liveRef = useRef(live);
+  useEffect(() => {
+    liveRef.current = live;
+  }, [live]);
+
+  // Daarnaast verversen zolang de app zichtbaar is (vaak zonder live-verbinding, af en toe met); bij een vergrendelde telefoon stopt dat vanzelf.
   useEffect(() => {
     let stopped = false;
     const tick = async () => {
       if (stopped) return;
       if (document.visibilityState === "visible") await load();
-      timer.current = setTimeout(tick, POLL_MS);
+      timer.current = setTimeout(tick, liveRef.current ? POLL_LIVE_MS : POLL_MS);
     };
     void tick();
     const onVisible = () => document.visibilityState === "visible" && void load();

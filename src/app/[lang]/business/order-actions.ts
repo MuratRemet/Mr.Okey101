@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { isDatabaseConfigured } from "@/server/db";
@@ -41,6 +42,7 @@ export async function menuAction(lang: string, businessId: string, _prev: FormSt
     else if (op === "archiveItem") await archiveItem(user.id, businessId, id);
     else if (op === "ordersOn" || op === "ordersOff") await setOrdersEnabled(user.id, businessId, op === "ordersOn");
     else return { status: "error", error: "unknown" };
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {
@@ -56,6 +58,7 @@ export async function boardAction(lang: string, businessId: string, _prev: FormS
     if (op === "preparing" || op === "served" || op === "cancelled") await setOrderStatus(user.id, businessId, id, op);
     else if (op === "settle") await settleTable(user.id, businessId, id);
     else return { status: "error", error: "unknown" };
+    publishBusiness(businessId);
     refresh();
     return { status: "ok", message: "saved" };
   } catch (e) {

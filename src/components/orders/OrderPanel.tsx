@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLive } from "@/lib/use-live";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { money } from "@/lib/money";
@@ -14,7 +15,7 @@ interface Data {
   user: { name: string; verified: boolean } | null;
 }
 
-/** Bestellen aan tafel: menukaart, winkelmandje en de status van je bestellingen (ververst elke 8 s). */
+/** Bestellen aan tafel: menukaart, winkelmandje en de status van je bestellingen (live, met verversen als vangnet). */
 export function OrderPanel({ code, lang, t }: { code: string; lang: string; t: T }) {
   const [data, setData] = useState<Data | null>(null);
   const [open, setOpen] = useState(false);
@@ -27,12 +28,13 @@ export function OrderPanel({ code, lang, t }: { code: string; lang: string; t: T
     const r = await fetch(`/api/t/${encodeURIComponent(code)}/orders`, { cache: "no-store" }).catch(() => null);
     if (r?.ok) setData(await r.json());
   }, [code]);
+  const live = useLive(`t:${code}`, () => void load());
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- eerste keer laden, daarna elke 8 s
     void load();
-    const id = setInterval(() => document.visibilityState === "visible" && void load(), 8000);
+    const id = setInterval(() => document.visibilityState === "visible" && void load(), live ? 30000 : 8000);
     return () => clearInterval(id);
-  }, [load]);
+  }, [load, live]);
 
   const items = useMemo(() => new Map((data?.menu?.categories ?? []).flatMap((c) => c.items).map((i) => [i.id, i])), [data]);
   const lines = Object.entries(cart).filter(([id, q]) => q > 0 && items.has(id));

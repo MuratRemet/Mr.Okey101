@@ -80,7 +80,7 @@ async function Day({ params, searchParams, dict }: { params: Promise<{ lang: str
   };
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={30} />
+      <AutoRefresh seconds={30} channel={`b:${id}`} />
       <div>
         <Link href={`/${lang}/business/${id}`} className="text-sm font-semibold text-purple">← {b.name}</Link>
         <h2 className="text-2xl font-extrabold">{t.staffHeading.replace("{business}", b.name)}</h2>

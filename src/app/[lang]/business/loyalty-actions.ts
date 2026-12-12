@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { publishBusiness } from "@/server/realtime/bus";
 import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { isDatabaseConfigured } from "@/server/db";
@@ -42,6 +43,7 @@ export async function loyaltyAction(lang: string, businessId: string, _prev: For
     console.error("[loyalty]", e);
     return { status: "error", error: "unknown" };
   }
-  refresh();
+  publishBusiness(businessId);
+    refresh();
   return { status: "ok", message };
 }

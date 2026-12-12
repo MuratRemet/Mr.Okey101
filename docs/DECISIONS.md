@@ -185,3 +185,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Omzet = afgerekende rekeningen (`bills`), niet open bestellingen. Alles in de tijdzone van de zaak; periodes per dag (≤31 dagen), week (≤120) of maand.
 - Geen externe analysedienst of cookies: alles uit de eigen database.
 
+## D-030 – Realtime met Server-Sent Events, polling als vangnet (12-12-2026)
+
+- SSE in plaats van WebSockets: werkt met gewone HTTP via `next start` bij Hostinger, geen extra dienst nodig. Seintjes zonder inhoud ('veranderd'), zodat er via dit kanaal nooit gegevens of rechten lekken.
+- In-memory bus binnen één Node-proces. Bij meerdere serverprocessen (opschalen) is een gedeelde bus nodig (bijv. Redis); tot die tijd vangt het verversen gemiste seintjes op.
+- Verbinding sluit na 30 minuten en de browser maakt vanzelf een nieuwe (tegen hangende verbindingen); hartslag elke 25 s.
+

@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels en Duits (sinds 0.32.0).
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-029). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-030). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.32.0** (op `main`): Duits (`src/i18n/de.json`, `de` in `src/i18n/config.ts`, Duitse mails). Nieuwe tekst altijd in alle vier de JSON-bestanden zetten.
+- **Versie 0.33.0** (op `main`): realtime via SSE (D-030): `src/server/realtime/bus.ts` (`publishTable`/`publishBusiness`/`publish`), `/api/live`, `src/lib/use-live.ts`, `AutoRefresh channel`. Nieuwe acties die iets wijzigen: daarna een seintje publiceren.
+- **Versie 0.32.0**: Duits (`src/i18n/de.json`, `de` in `src/i18n/config.ts`, Duitse mails). Nieuwe tekst altijd in alle vier de JSON-bestanden zetten.
 - **Versie 0.31.0**: bedrijfscijfers (D-029): `src/server/analytics/` (aggregate.ts, service.ts), sectie in `/[lang]/business/[id]/stats`, CSV `/api/business/[id]/analytics`; recht `analytics.view`.
 - **Versie 0.30.0**: openbare gids 'Zaak zoeken' (D-028): `src/server/venues/` (profile.ts, service.ts), pagina's `/[lang]/venues`, `/[lang]/v/[id]`, `/[lang]/business/[id]/profile`; profiel in `businesses.settings.profile`.
 - **Versie 0.29.0**: sparen/loyaliteit (D-027): `src/server/loyalty/` (rules.ts, service.ts met `awardForGame`/`awardForBill`/`awardForTournament`), tabellen `loyalty_rewards`/`loyalty_ledger`, pagina's `/[lang]/business/[id]/loyalty` en `/[lang]/account/loyalty`; recht `loyalty.redeem`.
@@ -86,7 +87,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 2. Wie scores invoert. Voorstel: iedereen voert in, een andere speler bevestigt.
 3. ~~Gasten~~: besloten (D-009): ja, spelen en scores; extra's alleen met account. Score-bevestiging: optioneel.
 4. Welke pilotzaak, met hoeveel tafels.
-5. ~~Hosting database~~: besloten, MySQL bij Hostinger (D-006). Realtime: eerst polling.
+5. ~~Hosting database~~: besloten, MySQL bij Hostinger (D-006). Realtime: SSE sinds 0.33.0 (D-030), polling als vangnet.
 
 ## Volgende stappen
 
