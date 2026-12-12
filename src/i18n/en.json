@@ -564,6 +564,19 @@
         "failed": "Recognition failed. Try again or tap in your tiles yourself."
       },
       "localNote": "Free recognition on your phone; the photo is not sent anywhere."
+    },
+    "live": {
+      "button": "Live camera",
+      "title": "Live camera",
+      "seen": "{n} tiles recognised",
+      "pause": "Pause",
+      "resume": "Resume",
+      "aim": "Point the camera straight at your tiles. Recognised tiles get a digital tile above them; the best arrangement appears here.",
+      "step": "Step {n}",
+      "wanted": "This tile would help you most:",
+      "apply": "Use in the calculator",
+      "note": "Everything happens on your phone; nothing is recorded or sent. Check the tiles: recognition can make mistakes.",
+      "noCamera": "The camera could not be opened. Allow camera access in your browser and try again."
     }
   },
   "invite": {

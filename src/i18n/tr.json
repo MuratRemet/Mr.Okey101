@@ -564,6 +564,19 @@
         "failed": "Tanıma başarısız. Tekrar dene veya taşlarını kendin gir."
       },
       "localNote": "Telefonunda ücretsiz tanıma; fotoğraf gönderilmez."
+    },
+    "live": {
+      "button": "Canlı kamera",
+      "title": "Canlı kamera",
+      "seen": "{n} taş tanındı",
+      "pause": "Duraklat",
+      "resume": "Devam",
+      "aim": "Kamerayı taşlarına düz tut. Tanınan taşların üstünde dijital bir taş görünür; en iyi dizilim burada çıkar.",
+      "step": "Adım {n}",
+      "wanted": "Sana en çok yardım edecek taş:",
+      "apply": "Hesap yardımcısına aktar",
+      "note": "Her şey telefonunda olur; hiçbir şey kaydedilmez veya gönderilmez. Taşları kontrol et: tanıma yanılabilir.",
+      "noCamera": "Kamera açılamadı. Tarayıcıya kamera izni ver ve tekrar dene."
     }
   },
   "invite": {

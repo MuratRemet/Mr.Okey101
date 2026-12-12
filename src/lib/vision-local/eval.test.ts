@@ -9,6 +9,7 @@ it.skipIf(!process.env.DATA)("leave-one-photo-out", async () => {
   const d = JSON.parse(readFileSync(process.env.DATA!, "utf8")) as { samples: { id: string; image: string; labels: L[] }[] };
   const maxD = Number(process.env.MAXD ?? 70);
   if (process.env.HP) M.setHolePenalty(Number(process.env.HP));
+  if (process.env.K) M.setTuning(Number(process.env.K), Number(process.env.RP ?? 1.3));
   const rows: string[] = [];
   let tiles = 0, detected = 0, numOk = 0, colOk = 0, bothOk = 0, answered = 0;
   const dists: { d: number; ok: boolean }[] = [];

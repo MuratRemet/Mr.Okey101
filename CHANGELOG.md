@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0] – 2026-12-12
+
+### Toegevoegd
+- **Live camera** in de rekenhulp ('🎥 Live camera'): de camera kijkt continu mee (geen foto nodig). Boven elke herkende steen verschijnt een digitale steen in de juiste kleur; daaronder live de beste indeling in stappen, punten t.o.v. de openingsgrens, paren, niet-gebruikte stenen en welke steen je het meest zou helpen. Knop 'Overnemen in de rekenhulp'.
+  - Een steen telt pas als hij een paar beelden achter elkaar hetzelfde wordt gezien (stabiel, minder geflikker).
+  - Werkt met de gratis geleerde herkenning op de telefoon; niets wordt opgenomen of verstuurd.
+- Gemeten op 24 leerfoto's (351 stenen, leave-one-photo-out): getal 81%, kleur 97% bij zelf gevonden stenen.
+
 ## [0.16.1] – 2026-12-12
 
 ### Verbeterd

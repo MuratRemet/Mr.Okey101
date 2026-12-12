@@ -564,6 +564,19 @@
         "failed": "Herkennen is mislukt. Probeer opnieuw of tik je stenen zelf in."
       },
       "localNote": "Gratis herkenning op je telefoon; de foto wordt niet verstuurd."
+    },
+    "live": {
+      "button": "Live camera",
+      "title": "Live camera",
+      "seen": "{n} stenen herkend",
+      "pause": "Pauze",
+      "resume": "Verder",
+      "aim": "Richt de camera recht op je stenen. Herkende stenen krijgen een digitale steen erboven; de beste indeling verschijnt hier.",
+      "step": "Stap {n}",
+      "wanted": "Deze steen helpt je het meest:",
+      "apply": "Overnemen in de rekenhulp",
+      "note": "Alles gebeurt op je telefoon; er wordt niets opgenomen of verstuurd. Controleer de stenen: de herkenning kan zich vergissen.",
+      "noCamera": "De camera kan niet worden geopend. Geef de browser toestemming voor de camera en probeer opnieuw."
     }
   },
   "invite": {

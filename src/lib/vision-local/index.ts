@@ -444,8 +444,8 @@ export interface Prepared {
 }
 
 /** Verkleint de foto en zoekt de getallen (zonder te lezen). */
-export function prepare(photo: RgbaImage): Prepared {
-  const work = downscale(photo);
+export function prepare(photo: RgbaImage, longSide = WORK_SIZE): Prepared {
+  const work = downscale(photo, longSide);
   const r = findNumbers(work);
   return { work, ...r, tile: null };
 }
@@ -634,12 +634,12 @@ export function modelReady(examples: Example[], perNumber = 3): boolean {
 export type LearnedTile = { color: TileColor; number: number; box: [number, number, number, number] } | { fake: true; box: [number, number, number, number] };
 
 /** Gratis herkenning met de geleerde voorbeelden (geen cijferlezer, geen AI, foto blijft op het toestel). */
-export function recognizeLearned(photo: RgbaImage, examples: Example[], maxDistance = 70): LearnedTile[] {
-  const prep = prepare(photo);
+export function recognizeLearned(photo: RgbaImage, examples: Example[], maxDistance = 70, longSide = WORK_SIZE, canonical?: Example[]): LearnedTile[] {
+  const prep = prepare(photo, longSide);
   const rowH = Math.max(1, median(prep.groups.map((g) => g.digit))) * 1.5;
   const groups = [...prep.groups].sort((a, b) => Math.round(a.box[1] / rowH) - Math.round(b.box[1] / rowH) || a.box[0] - b.box[0]);
   const out: LearnedTile[] = [];
-  const canon = canonicalize(examples);
+  const canon = canonical ?? canonicalize(examples);
   const use = groups.slice(0, 40);
   const results = classifyAll(prep, use, canon);
   for (let k = 0; k < use.length; k++) {
@@ -721,8 +721,11 @@ export function canonicalize(examples: Example[]): Example[] {
   return examples.map((e, i) => ({ ...e, f: rotateFeat(e.f, rot.get(e.src ?? `#${i}`)!) }));
 }
 
+export let K_NEAR = 3;
+export let ROT_PENALTY = 1.3;
+export const setTuning = (k: number, rp: number) => { K_NEAR = k; ROT_PENALTY = rp; };
 function nearest(q: Uint8Array, examples: Example[]): { number: number; distance: number } {
-  const near = examples.map((e) => ({ n: e.n, d: dist(q, e.f) })).sort((a, b) => a.d - b.d).slice(0, 3);
+  const near = examples.map((e) => ({ n: e.n, d: dist(q, e.f) })).sort((a, b) => a.d - b.d).slice(0, K_NEAR);
   const votes = new Map<number, number>();
   for (const x of near) votes.set(x.n, (votes.get(x.n) ?? 0) + 1 / (1 + x.d));
   const [num] = [...votes.entries()].sort((a, b) => b[1] - a[1])[0];
@@ -747,7 +750,7 @@ export function classifyAll(prep: Prepared, groups: Group[], canonical: Example[
   return perRot.map((pr) => {
     if (!pr) return null;
     // de foto-richting krijgt flink voorrang; een andere richting alleen bij een duidelijk betere match
-    const scored = pr.map((x) => ({ ...x, s: x.distance * (x.r === dominant ? 1 : 1.3) })).sort((a, b) => a.s - b.s);
+    const scored = pr.map((x) => ({ ...x, s: x.distance * (x.r === dominant ? 1 : ROT_PENALTY) })).sort((a, b) => a.s - b.s);
     return { number: scored[0].number, distance: scored[0].distance };
   });
 }

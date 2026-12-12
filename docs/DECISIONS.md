@@ -114,3 +114,8 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Foto's van de leer-tool staan in de database (alleen beheer). Het model voor de telefoons bevat alleen kenmerken (24×24 vormpje, inktkleur), geen foto's.
 - De AI-optie (D-016) blijft als reserve en kost niets zolang er geen sleutel is.
 - 12-12-2026 meting (19 foto's, 294 stenen, leave-one-photo-out): getal 83%, kleur 97%. Grootste resterende fouten: 2↔1, 9↔8, 13↔2. Meer leerfoto's van die getallen helpen het meest.
+
+## D-018 – Live camera zonder AI (12-12-2026)
+
+- Murat wil dat de camera live meekijkt in plaats van een foto te maken. Dat kan alleen gratis met de herkenning op het toestel (D-017): een AI-dienst per beeld zou te duur en te traag zijn.
+- Elke ±0,3–1 s wordt een beeld (max 1100 px) herkend; stenen worden over beelden gevolgd en tellen pas na 3 gelijke waarnemingen. De beste indeling (analyzeHand) en de 'meest helpende steen' (alle 52 stenen doorgerekend) worden live getoond.

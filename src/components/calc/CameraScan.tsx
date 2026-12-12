@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { TileColor } from "@/server/game-engine/tiles";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { fromB64, modelReady, recognizeLearned, type Example } from "@/lib/vision-local";
+import { recognizeLearned, type Example } from "@/lib/vision-local";
 
 type T = Dictionary["calc"];
 export type ScannedTile = { color: TileColor; number: number } | { fake: true };
@@ -45,9 +45,21 @@ type Mode = "off" | "local" | "ai";
  * - "ai": herkenning via de AI-dienst (alleen als daar een sleutel voor is ingesteld);
  * - verborgen als geen van beide kan, of als de zaak de camera heeft uitgezet (enabled = false).
  */
-export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; onTiles: (tiles: ScannedTile[]) => void }) {
-  const [mode, setMode] = useState<Mode>("off");
-  const [examples, setExamples] = useState<Example[]>([]);
+export function CameraScan({
+  t,
+  enabled,
+  onTiles,
+  model,
+  onLive,
+}: {
+  t: T;
+  enabled?: boolean;
+  onTiles: (tiles: ScannedTile[]) => void;
+  model: { examples: Example[]; canonical: Example[]; ready: boolean; aiEnabled: boolean };
+  onLive?: () => void;
+}) {
+  const mode: Mode = enabled === false ? "off" : model.ready ? "local" : model.aiEnabled ? "ai" : "off";
+  const examples = model.examples;
   const available = mode !== "off";
   const [consent, setConsent] = useState(false);
   const [asking, setAsking] = useState(false);
@@ -60,26 +72,7 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
       // eslint-disable-next-line react-hooks/set-state-in-effect -- toestemming eenmalig uit localStorage lezen
       setConsent(localStorage.getItem(CONSENT) === "1");
     } catch {}
-    if (enabled === false) {
-      setMode("off");
-      return;
-    }
-    let alive = true;
-    (async () => {
-      const [ai, model] = await Promise.all([
-        fetch("/api/vision/tiles", { cache: "no-store" }).then((r) => r.json()).catch(() => ({})),
-        fetch("/api/vision/model").then((r) => r.json()).catch(() => ({ examples: [] })),
-      ]);
-      if (!alive) return;
-      const ex: Example[] = (model.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number]; s?: number }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb, src: String(e.s ?? "") }));
-      setExamples(ex);
-      // gratis eerst; de AI alleen als er nog niet genoeg geleerd is
-      setMode(modelReady(ex) ? "local" : ai.enabled ? "ai" : "off");
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [enabled]);
+  }, []);
 
   if (!available) return null;
 
@@ -95,7 +88,7 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
     if (mode === "local") {
       try {
         await new Promise((r) => setTimeout(r, 30)); // scherm eerst bijwerken ("Stenen herkennen…")
-        const found = recognizeLearned(await pixels(file), examples);
+        const found = recognizeLearned(await pixels(file), examples, 70, undefined, model.canonical);
         if (!found.length) setMsg({ ok: false, text: t.camera.nothing });
         else {
           onTiles(found.map((f) => ("fake" in f ? { fake: true as const } : { color: f.color, number: f.number })));
@@ -170,6 +163,11 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
+          {mode === "local" && onLive && (
+            <button type="button" onClick={onLive} className="min-h-12 rounded-2xl bg-purple px-5 font-bold text-white">
+              🎥 {t.live.button}
+            </button>
+          )}
           <button type="button" disabled={busy} onClick={start} className="min-h-12 rounded-2xl bg-navy px-5 font-bold text-white disabled:opacity-60">
             {busy ? t.camera.busy : `📷 ${t.camera.button}`}
           </button>

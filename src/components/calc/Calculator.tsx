@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { analyzeHand, COLORS, type Tile, type TileColor } from "@/server/game-engine/tiles";
 import { CameraScan, type ScannedTile } from "./CameraScan";
+import { LiveCamera } from "./LiveCamera";
+import { useVisionModel } from "./useVisionModel";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type T = Dictionary["calc"];
@@ -50,6 +52,8 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5, camera }:
   const [indicator, setIndicator] = useState<Tile | null>(null);
   const [noOkey, setNoOkey] = useState(false); // spelen zonder opengedraaide steen
   const [picking, setPicking] = useState(true);
+  const [live, setLive] = useState(false);
+  const model = useVisionModel(camera);
 
   // Hand onthouden op dit toestel (niet op de server).
   useEffect(() => {
@@ -195,7 +199,19 @@ export function Calculator({ t, openingMinimum = 101, pairsToOpen = 5, camera }:
         )}
       </section>
 
-      {!picking && <CameraScan t={t} enabled={camera} onTiles={applyScan} />}
+      {!picking && <CameraScan t={t} enabled={camera} onTiles={applyScan} model={model} onLive={() => setLive(true)} />}
+      {live && (
+        <LiveCamera
+          t={t}
+          examples={model.examples}
+          canonical={model.canonical}
+          okey={okey}
+          openingMinimum={openingMinimum}
+          pairsToOpen={pairsToOpen}
+          onApply={applyScan}
+          onClose={() => setLive(false)}
+        />
+      )}
 
       {!picking && result && (
         <section className="grid gap-3 sm:grid-cols-2" aria-live="polite">
