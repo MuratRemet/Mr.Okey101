@@ -71,7 +71,7 @@ export function CameraScan({ t, enabled, onTiles }: { t: T; enabled?: boolean; o
         fetch("/api/vision/model").then((r) => r.json()).catch(() => ({ examples: [] })),
       ]);
       if (!alive) return;
-      const ex: Example[] = (model.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number] }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb }));
+      const ex: Example[] = (model.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number]; s?: number }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb, src: String(e.s ?? "") }));
       setExamples(ex);
       // gratis eerst; de AI alleen als er nog niet genoeg geleerd is
       setMode(modelReady(ex) ? "local" : ai.enabled ? "ai" : "off");

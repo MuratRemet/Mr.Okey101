@@ -83,15 +83,16 @@ export async function exportSamples() {
 /** Openbaar model: alleen kenmerken, geen foto's. */
 export async function getModel() {
   const rows = await getDb().select({ labels: visionSamples.labels }).from(visionSamples).orderBy(desc(visionSamples.createdAt)).limit(400);
-  const examples: { f: string; n: number; c: string; rgb?: [number, number, number] }[] = [];
+  // s = volgnummer van de foto: stenen op één foto liggen meestal dezelfde kant op (nodig voor de draairichting)
+  const examples: { f: string; n: number; c: string; rgb?: [number, number, number]; s: number }[] = [];
   let fakes = 0;
-  for (const r of rows)
+  for (const [s, r] of rows.entries())
     for (const l of r.labels) {
       if (l.kind === "fake") {
         fakes++;
-        if (l.feat) examples.push({ f: l.feat, n: 0, c: "black" }); // n = 0: sahte okey
+        if (l.feat) examples.push({ f: l.feat, n: 0, c: "black", s }); // n = 0: sahte okey
       }
-      if (l.kind === "tile" && l.feat && l.number && l.color) examples.push({ f: l.feat, n: l.number, c: l.color, rgb: l.rgb });
+      if (l.kind === "tile" && l.feat && l.number && l.color) examples.push({ f: l.feat, n: l.number, c: l.color, rgb: l.rgb, s });
       if (examples.length >= 4000) break;
     }
   return { version: 1, examples, fakes };

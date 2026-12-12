@@ -544,13 +544,56 @@ export interface Example {
   n: number;
   c: TileColor;
   rgb?: [number, number, number];
+  /** Van welke foto (alle stenen op één foto liggen meestal dezelfde kant op). */
+  src?: string;
 }
 
-const dist = (a: Uint8Array, b: Uint8Array) => {
+const rawDist = (a: Uint8Array, b: Uint8Array) => {
   let d = 0;
   for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]);
   return d / a.length;
 };
+
+/** Aantal gaten in het cijfer (8 = 2, 6/9/0/4 = 1, 1/2/3/5/7 = 0). Werkt op het 24×24-kenmerk. */
+const holeCache = new WeakMap<Uint8Array, number>();
+export function holes(f: Uint8Array): number {
+  const cached = holeCache.get(f);
+  if (cached !== undefined) return cached;
+  const n = FEAT + 2; // rand van 1 eromheen, zodat de buitenkant één geheel is
+  const bg = new Uint8Array(n * n);
+  for (let y = 0; y < FEAT; y++) for (let x = 0; x < FEAT; x++) bg[(y + 1) * n + x + 1] = f[y * FEAT + x] >= 110 ? 0 : 1;
+  for (let i = 0; i < n; i++) bg[i] = bg[(n - 1) * n + i] = bg[i * n] = bg[i * n + n - 1] = 1;
+  const seen = new Uint8Array(n * n);
+  let regions = 0;
+  const stack: number[] = [];
+  for (let i = 0; i < n * n; i++) {
+    if (!bg[i] || seen[i]) continue;
+    regions++;
+    let size = 0;
+    stack.push(i);
+    seen[i] = 1;
+    while (stack.length) {
+      const p = stack.pop()!;
+      size++;
+      const x = p % n, y = (p - x) / n;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const q = ny * n + nx;
+        if (bg[q] && !seen[q]) { seen[q] = 1; stack.push(q); }
+      }
+    }
+    if (size < 2) regions--; // piepklein gaatje telt niet
+  }
+  const h = Math.max(0, regions - 1); // min de buitenkant
+  holeCache.set(f, h);
+  return h;
+}
+
+/** Afstand tussen twee kenmerken: vormverschil plus straf als het aantal gaten niet klopt. */
+const dist = (a: Uint8Array, b: Uint8Array) => rawDist(a, b) + HOLE_PENALTY * Math.abs(holes(a) - holes(b));
+export let HOLE_PENALTY = 10; // gemeten op Murats 19 leerfoto's (D-017)
+export const setHolePenalty = (v: number) => (HOLE_PENALTY = v);
 
 /** Getal raden met de dichtstbijzijnde voorbeelden (k = 3), in alle 4 draairichtingen. */
 export function classifyNumber(prep: Prepared, group: Group, examples: Example[]): { number: number; distance: number } | null {
@@ -596,8 +639,12 @@ export function recognizeLearned(photo: RgbaImage, examples: Example[], maxDista
   const rowH = Math.max(1, median(prep.groups.map((g) => g.digit))) * 1.5;
   const groups = [...prep.groups].sort((a, b) => Math.round(a.box[1] / rowH) - Math.round(b.box[1] / rowH) || a.box[0] - b.box[0]);
   const out: LearnedTile[] = [];
-  for (const g of groups.slice(0, 40)) {
-    const r = classifyNumber(prep, g, examples);
+  const canon = canonicalize(examples);
+  const use = groups.slice(0, 40);
+  const results = classifyAll(prep, use, canon);
+  for (let k = 0; k < use.length; k++) {
+    const g = use[k];
+    const r = results[k];
     if (!r || r.distance > maxDistance) continue; // te onzeker: liever weglaten
     if (r.number === 0) {
       out.push({ fake: true, box: g.box });
@@ -607,4 +654,100 @@ export function recognizeLearned(photo: RgbaImage, examples: Example[], maxDista
     out.push({ color: classifyColor(rgb, examples.filter((e) => e.n > 0)), number: r.number, box: g.box });
   }
   return out;
+}
+
+// ── Draairichting: voorbeelden rechtzetten en per foto één richting kiezen ──
+
+export type Rot = 0 | 90 | 180 | 270;
+const ROTS: Rot[] = [0, 90, 180, 270];
+
+/** Draait een kenmerk (vierkant FEAT×FEAT) met de klok mee. */
+export function rotateFeat(f: Uint8Array, rot: Rot): Uint8Array {
+  if (rot === 0) return f;
+  const n = FEAT, out = new Uint8Array(n * n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const v = f[y * n + x];
+      if (rot === 90) out[x * n + (n - 1 - y)] = v;
+      else if (rot === 180) out[(n - 1 - y) * n + (n - 1 - x)] = v;
+      else out[(n - 1 - x) * n + y] = v;
+    }
+  return out;
+}
+
+/**
+ * Zet alle voorbeelden van hetzelfde getal in dezelfde stand (de stand die de meeste voorbeelden al hebben).
+ * Zo kan per foto de draairichting worden bepaald, en worden 6 en 9 niet meer verwisseld.
+ */
+export function canonicalize(examples: Example[]): Example[] {
+  // Per foto één draairichting kiezen, zodat alle foto's zo goed mogelijk met elkaar overeenkomen.
+  const photos = new Map<string, number[]>();
+  examples.forEach((e, i) => {
+    const k = e.src ?? `#${i}`;
+    photos.set(k, [...(photos.get(k) ?? []), i]);
+  });
+  const rot = new Map<string, Rot>([...photos.keys()].map((k) => [k, 0 as Rot]));
+  const keys = [...photos.keys()].sort((a, b) => photos.get(b)!.length - photos.get(a)!.length); // grootste foto eerst = anker
+  for (let iter = 0; iter < 3; iter++) {
+    for (const k of keys.slice(iter === 0 ? 1 : 0)) {
+      // gemiddeld beeld per getal uit de andere foto's
+      const sum = new Map<number, Float32Array>(), cnt = new Map<number, number>();
+      for (const [ok, idx] of photos) {
+        if (ok === k) continue;
+        for (const i of idx) {
+          const f = rotateFeat(examples[i].f, rot.get(ok)!);
+          const acc = sum.get(examples[i].n) ?? new Float32Array(FEAT * FEAT);
+          for (let t = 0; t < f.length; t++) acc[t] += f[t];
+          sum.set(examples[i].n, acc);
+          cnt.set(examples[i].n, (cnt.get(examples[i].n) ?? 0) + 1);
+        }
+      }
+      let best: Rot = rot.get(k)!, bd = Infinity;
+      for (const r of ROTS) {
+        let d = 0, m = 0;
+        for (const i of photos.get(k)!) {
+          const acc = sum.get(examples[i].n);
+          if (!acc) continue;
+          const c = cnt.get(examples[i].n)!;
+          const mean = Uint8Array.from(acc, (v) => Math.round(v / c));
+          d += rawDist(rotateFeat(examples[i].f, r), mean);
+          m++;
+        }
+        if (m && d / m < bd) { bd = d / m; best = r; }
+      }
+      rot.set(k, best);
+    }
+  }
+  return examples.map((e, i) => ({ ...e, f: rotateFeat(e.f, rot.get(e.src ?? `#${i}`)!) }));
+}
+
+function nearest(q: Uint8Array, examples: Example[]): { number: number; distance: number } {
+  const near = examples.map((e) => ({ n: e.n, d: dist(q, e.f) })).sort((a, b) => a.d - b.d).slice(0, 3);
+  const votes = new Map<number, number>();
+  for (const x of near) votes.set(x.n, (votes.get(x.n) ?? 0) + 1 / (1 + x.d));
+  const [num] = [...votes.entries()].sort((a, b) => b[1] - a[1])[0];
+  return { number: num, distance: near.find((x) => x.n === num)!.d };
+}
+
+/**
+ * Alle getallen van één foto tegelijk lezen. Eerst per getal de best passende draairichting;
+ * de meest voorkomende richting (zonder de twijfelgevallen 6/9) geldt daarna voor de hele foto.
+ */
+export function classifyAll(prep: Prepared, groups: Group[], canonical: Example[]): ({ number: number; distance: number } | null)[] {
+  if (!canonical.length) return groups.map(() => null);
+  const feats = groups.map((g) => featureOf(prep, g, 0));
+  const perRot = feats.map((f) => (f ? ROTS.map((r) => ({ r, ...nearest(rotateFeat(f, r), canonical) })) : null));
+  // richting van de hele foto: de richting met de kleinste totale afstand
+  let dominant: Rot = 0, bestSum = Infinity;
+  for (const r of ROTS) {
+    let sum = 0;
+    for (const pr of perRot) if (pr) sum += pr.find((x) => x.r === r)!.distance;
+    if (sum < bestSum) { bestSum = sum; dominant = r; }
+  }
+  return perRot.map((pr) => {
+    if (!pr) return null;
+    // de foto-richting krijgt flink voorrang; een andere richting alleen bij een duidelijk betere match
+    const scored = pr.map((x) => ({ ...x, s: x.distance * (x.r === dominant ? 1 : 1.3) })).sort((a, b) => a.s - b.s);
+    return { number: scored[0].number, distance: scored[0].distance };
+  });
 }

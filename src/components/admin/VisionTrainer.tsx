@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import {
+  canonicalize,
+  classifyAll,
   classifyColor,
-  classifyNumber,
   featureOf,
   fromB64,
   groupForBox,
@@ -75,7 +76,7 @@ export function VisionTrainer({ t }: { t: T }) {
       fetch("/api/vision/model", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ examples: [] })),
       fetch("/api/vision/samples", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ samples: [] })),
     ]);
-    setExamples((m.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number] }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb })));
+    setExamples((m.examples ?? []).map((e: { f: string; n: number; c: TileColor; rgb?: [number, number, number]; s?: number }) => ({ f: fromB64(e.f), n: e.n, c: e.c, rgb: e.rgb, src: String(e.s ?? "") })));
     setSamples(l.samples ?? []);
   }, []);
   useEffect(() => {
@@ -83,13 +84,15 @@ export function VisionTrainer({ t }: { t: T }) {
     void refresh();
   }, [refresh]);
 
+  const canon = useMemo(() => canonicalize(examples), [examples]);
+  const tileExamples = useMemo(() => examples.filter((e) => e.n > 0), [examples]);
   const makeItem = useCallback(
-    (p: Prepared, g: Group): Item => {
+    (p: Prepared, g: Group, guess?: number | null): Item => {
       const { rgb, color } = inkColorOf(p, g);
-      const guessNumber = examples.length >= 13 ? (classifyNumber(p, g, examples)?.number ?? null) : null;
-      return { group: g, kind: null, color: null, number: null, guessColor: g.comps.length ? classifyColor(rgb, examples) : color, guessNumber, rgb };
+      const guessNumber = guess !== undefined ? guess : examples.length >= 13 ? (classifyAll(p, [g], canon)[0]?.number ?? null) : null;
+      return { group: g, kind: null, color: null, number: null, guessColor: g.comps.length ? classifyColor(rgb, tileExamples) : color, guessNumber: guessNumber || null, rgb };
     },
-    [examples],
+    [examples, canon, tileExamples],
   );
 
   const onFile = async (file: File) => {
@@ -108,7 +111,9 @@ export function VisionTrainer({ t }: { t: T }) {
       const rowH = Math.max(1, ...p.groups.map((g) => g.digit)) * 1.2;
       const gs = [...p.groups].sort((a, b) => Math.round(a.box[1] / rowH) - Math.round(b.box[1] / rowH) || a.box[0] - b.box[0]);
       setPrep(p);
-      setItems(gs.map((g) => makeItem(p, g)));
+      // alle getallen van de foto tegelijk raden (dan klopt de draairichting beter)
+      const guesses = examples.length >= 13 ? classifyAll(p, gs, canon) : gs.map(() => null);
+      setItems(gs.map((g, k) => makeItem(p, g, guesses[k]?.number ?? null)));
       setCur(0);
     } catch (e) {
       console.error(e);

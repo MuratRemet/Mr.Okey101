@@ -113,3 +113,4 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Getallen vinden en kleur bepalen gaat met beeldbewerking; het getal lezen met een algemene cijferlezer (Tesseract) gaf ±60% op zijn foto's. Murat stelde voor de app zelf te leren: met de leer-tool geeft hij per steen kleur en getal aan, en de app herkent nieuwe stenen door te vergelijken met die voorbeelden.
 - Foto's van de leer-tool staan in de database (alleen beheer). Het model voor de telefoons bevat alleen kenmerken (24×24 vormpje, inktkleur), geen foto's.
 - De AI-optie (D-016) blijft als reserve en kost niets zolang er geen sleutel is.
+- 12-12-2026 meting (19 foto's, 294 stenen, leave-one-photo-out): getal 83%, kleur 97%. Grootste resterende fouten: 2↔1, 9↔8, 13↔2. Meer leerfoto's van die getallen helpen het meest.

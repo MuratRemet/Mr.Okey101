@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.1] – 2026-12-12
+
+### Verbeterd
+- Gratis herkenning gemeten op Murats 19 leerfoto's (294 stenen, elke foto getest met de andere 18): **getal 83% goed, kleur 97% goed** (bij zelf gevonden stenen). Was 78% vóór deze versie.
+  - Draairichting per foto: geleerde voorbeelden worden per foto rechtgezet en een nieuwe foto krijgt één richting voor alle stenen → 6/9 bijna niet meer verwisseld.
+  - Aantal gaten in het cijfer telt mee (8 heeft er twee, 6 één) → minder 6/8-fouten.
+- Leer-tool gokt nu alle stenen van een foto tegelijk (betere gokken).
+- Meetscript: `DATA=oqtime-leerdata.json npx vitest run src/lib/vision-local/eval.test.ts`.
+
 ## [0.16.0] – 2026-12-12
 
 ### Toegevoegd
