@@ -1,15 +1,19 @@
 {
   "name": "oqtime",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/migrate.mjs && next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "mysql2": "^3.26.6",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -20,6 +24,7 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",

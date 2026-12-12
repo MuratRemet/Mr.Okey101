@@ -1,0 +1,303 @@
+// OQTime databaseschema (MySQL/MariaDB bij Hostinger), Fase 1 MVP.
+// Uitleg per tabel: docs/DATABASE_SCHEMA.md. Na een wijziging: `npm run db:generate` (maakt een nieuwe migratie).
+//
+// Uitgangspunten:
+// - Fysieke tafel (venue_tables), tafelsessie (table_sessions) en spel (game_sessions) zijn aparte dingen.
+// - Niets wordt hard verwijderd: sessies krijgen een eindstatus, handen krijgen revisies.
+// - Elke tabel met bedrijfsdata heeft business_id, zodat de server altijd per zaak kan filteren.
+// - Id's zijn UUID's (in de app gemaakt), QR-codes zijn lange willekeurige codes (niet te raden).
+
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  datetime,
+  index,
+  int,
+  json,
+  mysqlEnum,
+  mysqlTable,
+  text,
+  uniqueIndex,
+  varchar,
+} from "drizzle-orm/mysql-core";
+import type { HandInput, HandResult, RuleSet101 } from "../game-engine/types";
+
+const id = () => varchar("id", { length: 36 }).primaryKey();
+const ref = (name: string) => varchar(name, { length: 36 });
+const createdAt = () => datetime("created_at", { mode: "date", fsp: 3 }).notNull().default(sql`CURRENT_TIMESTAMP(3)`);
+const updatedAt = () =>
+  datetime("updated_at", { mode: "date", fsp: 3 })
+    .notNull()
+    .default(sql`CURRENT_TIMESTAMP(3)`)
+    .$onUpdate(() => new Date());
+const at = (name: string) => datetime(name, { mode: "date", fsp: 3 });
+
+// ── Gebruikers en inloggen ──────────────────────────────────────────────
+
+export const users = mysqlTable(
+  "users",
+  {
+    id: id(),
+    email: varchar("email", { length: 254 }).notNull(),
+    emailVerifiedAt: at("email_verified_at"),
+    passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+    displayName: varchar("display_name", { length: 60 }).notNull(),
+    locale: varchar("locale", { length: 5 }).notNull().default("nl"),
+    avatarUrl: varchar("avatar_url", { length: 500 }),
+    isPlatformAdmin: boolean("is_platform_admin").notNull().default(false),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+    deletedAt: at("deleted_at"),
+  },
+  (t) => [uniqueIndex("users_email_uq").on(t.email)],
+);
+
+export const userSessions = mysqlTable(
+  "user_sessions",
+  {
+    id: id(),
+    userId: ref("user_id").notNull().references(() => users.id),
+    /** Alleen een hash van het sessietoken wordt bewaard, nooit het token zelf. */
+    tokenHash: varchar("token_hash", { length: 64 }).notNull(),
+    expiresAt: at("expires_at").notNull(),
+    userAgent: varchar("user_agent", { length: 255 }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("user_sessions_token_uq").on(t.tokenHash), index("user_sessions_user_idx").on(t.userId)],
+);
+
+// ── Horeca ─────────────────────────────────────────────────────────────
+
+export const businesses = mysqlTable("businesses", {
+  id: id(),
+  name: varchar("name", { length: 120 }).notNull(),
+  country: varchar("country", { length: 2 }).notNull().default("NL"),
+  currency: varchar("currency", { length: 3 }).notNull().default("EUR"),
+  defaultLocale: varchar("default_locale", { length: 5 }).notNull().default("nl"),
+  timezone: varchar("timezone", { length: 64 }).notNull().default("Europe/Amsterdam"),
+  /** Instellingen die per zaak verschillen, zoals de reactietijd bij overname. */
+  settings: json("settings").$type<BusinessSettings>(),
+  status: mysqlEnum("status", ["active", "suspended"]).notNull().default("active"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export interface BusinessSettings {
+  takeoverInactivityMinutes?: number; // standaard 10
+  takeoverResponseMinutes?: number; // standaard 10
+  waitingSessionExpiryMinutes?: number; // standaard 15
+  defaultRuleSetId?: string;
+}
+
+export const memberRoles = ["owner", "manager", "service", "kitchen", "cashier", "tournament"] as const;
+export type MemberRole = (typeof memberRoles)[number];
+
+export const businessMembers = mysqlTable(
+  "business_members",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    userId: ref("user_id").notNull().references(() => users.id),
+    role: mysqlEnum("role", memberRoles).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("business_members_uq").on(t.businessId, t.userId), index("business_members_user_idx").on(t.userId)],
+);
+
+export const locations = mysqlTable(
+  "locations",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    name: varchar("name", { length: 120 }).notNull(),
+    address: varchar("address", { length: 200 }),
+    city: varchar("city", { length: 80 }),
+    country: varchar("country", { length: 2 }).notNull().default("NL"),
+    timezone: varchar("timezone", { length: 64 }).notNull().default("Europe/Amsterdam"),
+    createdAt: createdAt(),
+    archivedAt: at("archived_at"),
+  },
+  (t) => [index("locations_business_idx").on(t.businessId)],
+);
+
+// ── Tafels en QR ───────────────────────────────────────────────────────
+
+/** De fysieke tafel. Of er gespeeld wordt, staat in table_sessions. */
+export const venueTables = mysqlTable(
+  "venue_tables",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    locationId: ref("location_id").notNull().references(() => locations.id),
+    label: varchar("label", { length: 20 }).notNull(), // bijv. "7" of "Terras 2"
+    seats: int("seats").notNull().default(4),
+    blocked: boolean("blocked").notNull().default(false),
+    createdAt: createdAt(),
+    archivedAt: at("archived_at"),
+  },
+  (t) => [index("venue_tables_location_idx").on(t.locationId), uniqueIndex("venue_tables_label_uq").on(t.locationId, t.label)],
+);
+
+export const tableQrCodes = mysqlTable(
+  "table_qr_codes",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableId: ref("table_id").notNull().references(() => venueTables.id),
+    /** Staat in de URL: oqtime.com/t/<code>. Willekeurig, minimaal 22 tekens. */
+    code: varchar("code", { length: 32 }).notNull(),
+    active: boolean("active").notNull().default(true),
+    createdAt: createdAt(),
+    revokedAt: at("revoked_at"),
+    revokedBy: ref("revoked_by").references(() => users.id),
+  },
+  (t) => [uniqueIndex("table_qr_codes_code_uq").on(t.code), index("table_qr_codes_table_idx").on(t.tableId)],
+);
+
+// ── Tafelsessies (wie zit er aan tafel) ────────────────────────────────
+
+export const tableSessionStatuses = ["waiting", "playing", "ended", "taken_over", "released", "expired"] as const;
+
+export const tableSessions = mysqlTable(
+  "table_sessions",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableId: ref("table_id").notNull().references(() => venueTables.id),
+    status: mysqlEnum("status", tableSessionStatuses).notNull().default("waiting"),
+    hostParticipantId: ref("host_participant_id"),
+    startedAt: at("started_at"),
+    endedAt: at("ended_at"),
+    lastActivityAt: at("last_activity_at").notNull().default(sql`CURRENT_TIMESTAMP(3)`),
+    endReason: varchar("end_reason", { length: 200 }),
+    endedBy: ref("ended_by").references(() => users.id),
+    createdAt: createdAt(),
+  },
+  (t) => [index("table_sessions_table_status_idx").on(t.tableId, t.status), index("table_sessions_business_idx").on(t.businessId)],
+);
+
+/** Deelnemers en deelnameverzoeken in één tabel: status "pending" = verzoek. */
+export const sessionParticipants = mysqlTable(
+  "session_participants",
+  {
+    id: id(),
+    tableSessionId: ref("table_session_id").notNull().references(() => tableSessions.id),
+    userId: ref("user_id").references(() => users.id),
+    guestName: varchar("guest_name", { length: 40 }),
+    status: mysqlEnum("status", ["pending", "accepted", "rejected", "left"]).notNull().default("pending"),
+    team: varchar("team", { length: 8 }),
+    seat: int("seat"),
+    requestedAt: createdAt(),
+    decidedAt: at("decided_at"),
+    decidedBy: ref("decided_by"),
+  },
+  (t) => [index("session_participants_session_idx").on(t.tableSessionId), index("session_participants_user_idx").on(t.userId)],
+);
+
+export const takeoverRequests = mysqlTable(
+  "takeover_requests",
+  {
+    id: id(),
+    tableSessionId: ref("table_session_id").notNull().references(() => tableSessions.id),
+    requestedBy: ref("requested_by").notNull().references(() => users.id),
+    status: mysqlEnum("status", ["open", "still_playing", "approved", "staff_decided", "expired"]).notNull().default("open"),
+    respondBy: at("respond_by").notNull(),
+    resolvedAt: at("resolved_at"),
+    resolvedBy: ref("resolved_by"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("takeover_requests_session_idx").on(t.tableSessionId)],
+);
+
+// ── Spellen en scores ──────────────────────────────────────────────────
+
+export const gameSessions = mysqlTable(
+  "game_sessions",
+  {
+    id: id(),
+    businessId: ref("business_id").notNull().references(() => businesses.id),
+    tableSessionId: ref("table_session_id").notNull().references(() => tableSessions.id),
+    gameType: mysqlEnum("game_type", ["okey", "okey101"]).notNull(),
+    mode: mysqlEnum("mode", ["solo", "teams"]).notNull(),
+    /** Kopie van de regels zoals ze bij de start golden; latere regelwijzigingen veranderen oude uitslagen niet. */
+    ruleSetId: varchar("rule_set_id", { length: 64 }).notNull(),
+    ruleSetVersion: int("rule_set_version").notNull(),
+    rules: json("rules").$type<RuleSet101>().notNull(),
+    status: mysqlEnum("status", ["active", "finished", "abandoned"]).notNull().default("active"),
+    startedAt: createdAt(),
+    endedAt: at("ended_at"),
+  },
+  (t) => [index("game_sessions_table_session_idx").on(t.tableSessionId), index("game_sessions_business_idx").on(t.businessId)],
+);
+
+export const gamePlayers = mysqlTable(
+  "game_players",
+  {
+    id: id(),
+    gameSessionId: ref("game_session_id").notNull().references(() => gameSessions.id),
+    participantId: ref("participant_id").notNull().references(() => sessionParticipants.id),
+    teamId: varchar("team_id", { length: 8 }).notNull(),
+    seat: int("seat").notNull(),
+  },
+  (t) => [uniqueIndex("game_players_seat_uq").on(t.gameSessionId, t.seat)],
+);
+
+export const gameHands = mysqlTable(
+  "game_hands",
+  {
+    id: id(),
+    gameSessionId: ref("game_session_id").notNull().references(() => gameSessions.id),
+    matchNo: int("match_no").notNull(),
+    handNo: int("hand_no").notNull(),
+    input: json("input").$type<HandInput>().notNull(),
+    result: json("result").$type<HandResult>().notNull(),
+    /** Wordt bij elke correctie verhoogd; voorkomt dat twee gelijktijdige wijzigingen elkaar overschrijven. */
+    revision: int("revision").notNull().default(1),
+    enteredBy: ref("entered_by").notNull(),
+    confirmedBy: ref("confirmed_by"),
+    confirmedAt: at("confirmed_at"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [uniqueIndex("game_hands_uq").on(t.gameSessionId, t.matchNo, t.handNo)],
+);
+
+export const handRevisions = mysqlTable(
+  "hand_revisions",
+  {
+    id: id(),
+    gameHandId: ref("game_hand_id").notNull().references(() => gameHands.id),
+    revision: int("revision").notNull(),
+    input: json("input").$type<HandInput>().notNull(),
+    changedBy: ref("changed_by").notNull(),
+    reason: varchar("reason", { length: 200 }),
+    changedAt: createdAt(),
+  },
+  (t) => [index("hand_revisions_hand_idx").on(t.gameHandId)],
+);
+
+export const gameResults = mysqlTable("game_results", {
+  id: id(),
+  gameSessionId: ref("game_session_id").notNull().references(() => gameSessions.id).unique(),
+  winnerTeamId: varchar("winner_team_id", { length: 8 }),
+  totals: json("totals").$type<Record<string, number>>().notNull(),
+  finishedAt: createdAt(),
+});
+
+// ── Auditlog ───────────────────────────────────────────────────────────
+
+export const auditLogs = mysqlTable(
+  "audit_logs",
+  {
+    id: id(),
+    businessId: ref("business_id"),
+    actorUserId: ref("actor_user_id"),
+    action: varchar("action", { length: 64 }).notNull(), // bijv. "table.release"
+    entityType: varchar("entity_type", { length: 40 }).notNull(),
+    entityId: varchar("entity_id", { length: 36 }),
+    reason: text("reason"),
+    data: json("data"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("audit_logs_business_idx").on(t.businessId, t.createdAt), index("audit_logs_entity_idx").on(t.entityType, t.entityId)],
+);

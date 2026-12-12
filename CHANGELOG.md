@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 · 2026-12-12
+
+- Database voor Fase 1: **MySQL bij Hostinger** met **Drizzle ORM** (zie D-006 en D-007).
+  - Schema met 16 tabellen voor accounts, zaken, medewerkers, locaties, tafels, QR-codes, tafelsessies, deelnemers en verzoeken, tafelovername, spellen, handen met revisies, uitslagen en auditlog (`src/server/db/schema.ts`, uitleg in `docs/DATABASE_SCHEMA.md`).
+  - Eerste migratie `drizzle/0000_init.sql`; wordt automatisch uitgevoerd bij `npm start`. Zonder `DATABASE_URL` wordt dat overgeslagen.
+  - Controlepunt `/api/health`: laat zien of de site en de database werken.
+- Stappen voor de database in hPanel: `docs/DEPLOYMENT.md`, onderdeel 1b. Voorbeeld van de instellingen: `.env.example`.
+- Getest op MariaDB 10.11: tabellen aangemaakt, tweede start doet niets dubbel, en bij een verkeerd wachtwoord blijft de site online.
+
 ## 0.3.0 · 2026-12-12
 
 - **Scorebord 101 (demo)** op `/nl/score`, `/tr/score` en `/en/score`, met een knop op de startpagina.

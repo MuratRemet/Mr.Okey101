@@ -18,7 +18,10 @@ De spelfuncties volgen in Fase 1 (MVP).
 | `src/proxy.ts` | Stuurt `/` door naar de taal van de browser. |
 | `public/icons/` | Voorlopige app-iconen. |
 | `public/sw.js` | Service worker (nodig voor de app-installatie). |
-| `docs/` | Projectdocumentatie: deployment, beslissingen, takenlijst, roadmap. |
+| `src/server/game-engine/` | Spelregels en scoreberekening (getest). |
+| `src/server/db/` en `drizzle/` | Databaseschema en migraties. |
+| `src/app/api/health/` | Controlepunt `/api/health`. |
+| `docs/` | Projectdocumentatie: deployment, beslissingen, takenlijst, schema, spelregels. |
 
 ## Lokaal draaien
 
@@ -28,12 +31,13 @@ Je hebt Node.js 22 of nieuwer nodig.
 npm install      # eenmalig: installeert de onderdelen
 npm run dev      # start de site op http://localhost:3000
 npm run build    # maakt de productieversie (doet Hostinger ook)
-npm start        # draait de productieversie
+npm start        # voert databasemigraties uit (als DATABASE_URL bestaat) en draait de productieversie
+npm test         # automatische tests
 ```
 
 ## Techniek
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Later: PostgreSQL met Prisma, inloggen, realtime scorebord.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Database: MySQL (Hostinger) via Drizzle ORM. Tests: Vitest (`npm test`). Later: inloggen, QR-tafels, live scorebord.
 Zie `docs/DECISIONS.md` voor de keuzes en waarom.
 
 ## Online zetten

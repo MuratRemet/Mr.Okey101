@@ -34,3 +34,17 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Waarom:** de Master Prompt vraagt configureerbare regels en geen vaste variant; lokale varianten verschillen per zaak. Een losse module is ook goed te testen.
 - **Alternatieven:** regels direct in de schermen (zoals in het prototype); regels in de database (komt later, als zaken eigen varianten mogen instellen).
 - **Gevolgen:** scorebord, dashboard en toernooien gebruiken straks dezelfde berekening. Opgeslagen spellen krijgen de `id` en `version` van de regelset, zodat oude uitslagen kloppen als de regels later wijzigen.
+
+## D-006 · Database: MySQL/MariaDB bij Hostinger (voorlopig)
+
+- **Wat:** de database voor Fase 1 komt bij Hostinger, als MySQL. De Master Prompt noemde PostgreSQL als uitgangspunt.
+- **Waarom:** keuze van Murat. Alles staat bij één partij, er is geen extra account nodig en het zit in het bestaande pakket.
+- **Alternatieven:** Supabase (PostgreSQL met ingebouwde live updates), Neon met Ably.
+- **Gevolgen:** live updates voor het scorebord moeten we zelf regelen. Eerste versie: de app vraagt elke paar seconden de stand op (polling); later eventueel een realtime-dienst. Overstappen naar PostgreSQL blijft mogelijk, omdat Drizzle beide ondersteunt; het schema moet dan wel worden omgezet.
+
+## D-007 · Drizzle ORM in plaats van Prisma (voorlopig)
+
+- **Wat:** de koppeling met de database gaat via Drizzle ORM met de `mysql2`-driver.
+- **Waarom:** Prisma 7 heeft een apart programma (schema-engine) nodig dat bij installatie wordt gedownload. Dat was in de ontwikkelomgeving geblokkeerd, en Hostinger blokkeerde eerder ook al iets tijdens de build. Drizzle is puur JavaScript, maakt leesbare SQL-migraties en heeft dit risico niet. Gekozen door Murat op 12-12-2026.
+- **Alternatieven:** Prisma (zoals in de Master Prompt), Kysely.
+- **Gevolgen:** schema in `src/server/db/schema.ts`, migraties in `drizzle/`, migraties lopen automatisch bij `npm start` (`scripts/migrate.mjs`). Lukt een migratie niet, dan start de site toch en meldt `/api/health` de fout.

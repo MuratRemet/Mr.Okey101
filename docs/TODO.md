@@ -18,6 +18,8 @@
 - [ ] Uitleg per hand (breakdown) ook in het Turks en Engels; nu altijd Nederlands
 - [ ] Murat: andere/lokale regels uitzoeken; die worden extra regelsets of instellingen
 - [ ] Wireframes van de 6 kernschermen
-- [ ] Database (PostgreSQL + Prisma) en het MVP-schema
+- [x] Database (MySQL bij Hostinger + Drizzle) en het MVP-schema (0.4.0)
+- [ ] Murat: MySQL-database aanmaken in hPanel en `DATABASE_URL` instellen (zie `DEPLOYMENT.md` 1b)
+- [ ] Murat: akkoord om `oqtime-start` samen te voegen met `main`
 - [ ] Inloggen en registreren
 - [ ] Bedrijven, locaties, tafels en QR-codes

@@ -1,0 +1,39 @@
+# Databaseschema (Fase 1, MVP)
+
+Database: **MySQL/MariaDB bij Hostinger**. Koppeling: **Drizzle ORM** (zie `DECISIONS.md`, D-006 en D-007).
+Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `drizzle/`.
+
+## Tabellen
+
+| Tabel | Wat erin staat |
+| --- | --- |
+| `users` | Spelersaccounts: e-mail, wachtwoord-hash, naam, taal, profielfoto, platformbeheerder ja/nee |
+| `user_sessions` | Ingelogde sessies. Alleen een hash van het token wordt bewaard |
+| `businesses` | Horecazaken: naam, land, valuta, taal, tijdzone, instellingen (bijv. reactietijd bij overname) |
+| `business_members` | Wie bij welke zaak hoort en met welke rol (eigenaar, manager, bediening, keuken, kassa, toernooi) |
+| `locations` | Vestigingen van een zaak |
+| `venue_tables` | De **fysieke tafel** (nummer, aantal stoelen, geblokkeerd) |
+| `table_qr_codes` | QR-codes per tafel: een willekeurige code, actief of ingetrokken |
+| `table_sessions` | **Wie er nu aan tafel zit**: wacht op spelers, spel bezig, beëindigd, overgenomen, vrijgegeven, verlopen |
+| `session_participants` | Deelnemers en deelnameverzoeken (status `pending` = verzoek), account of gast |
+| `takeover_requests` | Verzoeken van een nieuwe groep om de tafel over te nemen |
+| `game_sessions` | **Eén spel** (Okey of 101, individueel of teams), met een kopie van de regels zoals ze bij de start golden |
+| `game_players` | Welke deelnemer op welke stoel en in welk team zit |
+| `game_hands` | Elke ingevoerde hand: invoer, berekende uitslag, revisienummer, wie invoerde en wie bevestigde |
+| `hand_revisions` | Geschiedenis van correcties: elke oude versie van een hand |
+| `game_results` | Eindstand en winnaar van een spel |
+| `audit_logs` | Wie wat deed en waarom, bijv. "tafel vrijgegeven door medewerker" |
+
+## Regels die het schema bewaakt
+
+- Tafel, tafelsessie en spel zijn aparte tabellen. Een tafel vrijgeven sluit een `table_session` af, maar spellen en uitslagen blijven bewaard.
+- Rekeningen en bestellingen (Fase 2) worden aparte tabellen en hangen nooit aan een spel.
+- Elke tabel met bedrijfsdata heeft `business_id`. De server filtert daar altijd op (tenant-isolatie).
+- Een spel bewaart zijn regels als kopie (`game_sessions.rules`). Wordt een regel later aangepast, dan blijven oude uitslagen kloppen.
+- Een hand wijzigen verhoogt `revision` en bewaart de oude versie in `hand_revisions`.
+
+## Wijzigen (voor ontwikkelaars)
+
+1. Pas `src/server/db/schema.ts` aan.
+2. Voer `npm run db:generate` uit. Er komt een nieuw bestand in `drizzle/`.
+3. Commit en push. Bij de volgende start voert Hostinger de migratie automatisch uit (`scripts/migrate.mjs`).
