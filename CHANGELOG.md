@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.20.0] – 2026-12-12
+
+### Toegevoegd (Master Prompt 2 – 'Okey Score', als verbetering van het bestaande systeem)
+- **Vrij scorebord** op `/[lang]/score` (tab 'Vrije puntentelling', naast het bestaande 101-scorebord): 2, 3 of 4 spelers of paren (2 teams van 2, teamnamen), rondes als rijen, vaste kolomkoppen, totaalrij altijd zichtbaar, teamtotalen, leider gemarkeerd (👑, laagste of hoogste wint), leeg ≠ 0, ronde verwijderen, ongedaan maken, automatisch opslaan en hervatten op het toestel (ook offline).
+- **Rekenmachine bij elke scorecel**: + − × ÷, haakjes, ±, C, ⌫, =, vorige waarde zichtbaar, aanpasbare Okey-sneltoetsen (+10 +20 +50 +100 +101 +202 −101 ×2 ×4). Veilige berekening zonder `eval` (`src/lib/calc-expr.ts`, met tests: 12+13+8+5+10 = 48, ×2 = 96).
+- **Exporteren en delen**: CSV (opent in Excel), delen via het deelmenu van de telefoon (WhatsApp, e-mail), afdrukken/PDF.
+- `PROJECT_STATUS.md` (centraal statusbestand), `docs/INTEGRATIEPLAN_MP2.md` (vergelijking MP2 ↔ huidig systeem), `docs/MASTER_PROMPT_2_OKEY_SCORE.md`.
+
 ## [0.19.0] – 2026-12-12
 
 ### Toegevoegd – Fase 2: bestellen aan tafel

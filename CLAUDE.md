@@ -19,11 +19,13 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-020). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-021). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
 | `CHANGELOG.md` | Wijzigingen per versie. |
+| `PROJECT_STATUS.md` | Centraal statusbestand (MP2): wat er is, testen, beperkingen, volgende stappen. |
+| `docs/MASTER_PROMPT_2_OKEY_SCORE.md` + `docs/INTEGRATIEPLAN_MP2.md` | Tweede master prompt van Murat (extra input, geen nieuw project) en de vergelijking/volgorde. |
 | Branch `archief-101-arena-prototype` | Het oude **101 Arena-prototype** (Turks: scoretabel, strafcalculator, regels, steencamera met Tesseract.js). In 0.8.0 verwijderd uit `main` met toestemming van Murat; bewaard als archief, bijv. voor het camera-idee (AI Vision, Fase 5). |
 
 De schema's uit de analyse staan alleen in het origineel: https://claude.ai/artifact/78v5Q9ke9DntytMtQo29PY
@@ -46,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.19.0** (op `main`): Fase 2 – menukaart, bestellen aan tafel, bestelscherm en afrekenen (D-020): `src/server/orders/service.ts`, `app/[lang]/business/order-actions.ts`, `app/[lang]/t/[code]/order-actions.ts`, `/api/t/[code]/orders`, `components/orders/OrderPanel.tsx`, pagina's `/business/[id]/menu` en `/business/[id]/orders`.
+- **Versie 0.20.0** (op `main`): vrij scorebord met rekenmachine/sneltoetsen/export (MP2, D-021): `components/scoreboard/FreeScoreboard.tsx`, `ScoreModes.tsx`, `src/lib/calc-expr.ts`.
+- **Versie 0.19.0**: Fase 2 – menukaart, bestellen aan tafel, bestelscherm en afrekenen (D-020): `src/server/orders/service.ts`, `app/[lang]/business/order-actions.ts`, `app/[lang]/t/[code]/order-actions.ts`, `/api/t/[code]/orders`, `components/orders/OrderPanel.tsx`, pagina's `/business/[id]/menu` en `/business/[id]/orders`.
 - **Versie 0.18.0**: spelers delen camerabeelden om te leren, wachtrij 'Te controleren' in de leer-tool (D-019), `/api/vision/contribute`, `components/calc/share.ts`.
 - **Versie 0.17.0**: live camera in de rekenhulp (D-018): `components/calc/LiveCamera.tsx`, `useVisionModel.ts`.
 - **Versie 0.16.x**: leer-tool `/[lang]/admin/vision` + gratis herkenning op het toestel `src/lib/vision-local/` (D-017), tabel `vision_samples`, `/api/vision/samples`, `/api/vision/model`.

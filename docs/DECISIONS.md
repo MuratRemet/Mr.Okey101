@@ -128,3 +128,8 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 
 - Murat koos 'het meest handige': bestellen aan tafel. Online betalen nog niet (geen provider/kosten); afrekenen bij kassa of bediening, vastgelegd als rekening (`bills.method = counter`). Online betalen (Mollie/Stripe) kan later als extra methode.
 - Bestellen alleen met bevestigd account (D-009). Bestellingen worden gekoppeld aan de tafel en, als die er is, de lopende tafelsessie.
+
+## D-021 – Master Prompt 2 als verbetering, geen nieuw platform (12-12-2026)
+
+- Murat gaf MP2 ('Okey Score') als extra input; zijn idee blijft hetzelfde. We blijven bij Next.js/PWA (MP2 §19: niet automatisch overstappen). Windows, Android en iPhone via installeerbare PWA; Play Store via TWA later.
+- Eerste integratie: vrij scorebord met rekenmachine en sneltoetsen, export/delen, `PROJECT_STATUS.md`. Volgorde verder in `docs/INTEGRATIEPLAN_MP2.md`.

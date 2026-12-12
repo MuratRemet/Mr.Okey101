@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { Scoreboard } from "@/components/scoreboard/Scoreboard";
+import { ScoreModes } from "@/components/scoreboard/ScoreModes";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/score">): Promise<Metadata> {
   const { lang } = await params;
@@ -29,7 +29,7 @@ export default async function ScorePage({ params }: PageProps<"/[lang]/score">) 
         </div>
       </header>
       <main className="flex-1">
-        <Scoreboard t={dict.score} lang={lang} />
+        <ScoreModes t={dict.score} f={dict.free} lang={lang} />
       </main>
     </>
   );
