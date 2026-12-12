@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.25.0 – 12-12-2026
+
+Privacy (AVG): gegevens downloaden en account verwijderen (D-024).
+
+- **Mijn account → Privacy en gegevens**: knop **📦 Mijn gegevens downloaden** (`/api/account/export`, JSON met profiel, rollen bij zaken, inlogsessies, tafelbezoeken, spellen, bestellingen en activiteitenlog; zonder wachtwoord of 2FA-geheim; max. 5 per uur).
+- **Account verwijderen** (`/[lang]/account/delete`): met wachtwoord en vinkje. Naam, e-mail, wachtwoord, 2FA en sessies worden gewist; scores en bestellingen blijven anoniem ('—') voor medespelers en de boekhouding van de zaak. Hetzelfde e-mailadres kan daarna opnieuw registreren.
+- Niet mogelijk als je de **enige eigenaar** van een zaak bent (eerst een andere eigenaar toevoegen) of als je **platformbeheerder** bent.
+- Beheer → Gebruikers: knop **Verwijderen (AVG)** voor verzoeken per e-mail.
+- Logboek: `user.export_data`, `user.delete`, `admin.user.delete`.
+- Nieuw: `src/server/auth/account-data.ts`, `components/auth/DeleteAccount.tsx`. Geen databasewijziging.
+- Getest (Playwright): export, fout wachtwoord, verwijderen → uitgelogd en oude login werkt niet, opnieuw registreren met hetzelfde adres, enige eigenaar geblokkeerd, beheerder geblokkeerd, verwijderen door beheerder.
+
 ## 0.24.0 – 12-12-2026
 
 Gebruikersbeheer in Beheer (D-023).

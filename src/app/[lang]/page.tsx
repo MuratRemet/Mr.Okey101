@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { QueryNotice } from "@/components/auth/QueryNotice";
 import { hasLocale, localeNames, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -45,6 +47,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </header>
 
       <main className="flex-1">
+        <div className="mx-auto max-w-5xl px-5 pt-4 empty:hidden">
+          <Suspense fallback={null}>
+            <QueryNotice param="deleted" message={dict.privacy.deleted} />
+          </Suspense>
+        </div>
         <section className="bg-navy pb-16 pt-10 text-white">
           <div className="mx-auto max-w-5xl px-5">
             <span className="inline-block rounded-full bg-orange/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange">

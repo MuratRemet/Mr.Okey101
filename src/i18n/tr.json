@@ -542,8 +542,11 @@
       "errors": {
         "blockSelf": "Kendini engelleyemezsin.",
         "blockAdmin": "Bir yönetici engellenemez. Önce adresi PLATFORM_ADMIN_EMAILS'ten çıkar.",
-        "notFound": "Kullanıcı bulunamadı."
-      }
+        "notFound": "Kullanıcı bulunamadı.",
+        "soleOwner": "Bu kullanıcı bir işletmenin tek sahibi. Önce başka bir sahip ekle."
+      },
+      "delete": "Sil (KVKK)",
+      "deleteConfirm": "{name} ({email}) hesabı kalıcı olarak silinsin mi? Geri alınamaz."
     }
   },
   "calc": {
@@ -930,5 +933,30 @@
     "accountLink": "🔐 İki adımlı doğrulama",
     "on": "açık",
     "off": "kapalı"
+  },
+  "privacy": {
+    "title": "Gizlilik ve veriler",
+    "lead": "Tüm verilerini indirebilir veya hesabını silebilirsin (KVKK/GDPR).",
+    "exportLink": "Verilerimi indir",
+    "deleteTitle": "Hesabı sil",
+    "deleteLead": "Hesabın kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleteWhat1": "Adın, e-posta adresin, şifren, iki adımlı doğrulaman ve tüm oturumların silinir.",
+    "deleteWhat2": "Skorlar ve siparişler oyun arkadaşların ve işletmenin muhasebesi için kalır, ama adın olmadan ('—' olursun).",
+    "deleteWhat3": "Daha sonra aynı e-posta ile yeniden hesap açabilirsin.",
+    "exportFirst": "İpucu: önce verilerini indir.",
+    "password": "Şifren (onay için)",
+    "confirm": "Hesabımın kalıcı olarak silineceğini anlıyorum.",
+    "deleteButton": "Hesabı kalıcı olarak sil",
+    "toBusinesses": "İşletmelerime git",
+    "deleted": "Hesabın silindi. OQTime ile oynadığın için teşekkürler.",
+    "errors": {
+      "wrongPassword": "Şifre doğru değil.",
+      "soleOwner": "Şu işletmelerin tek sahibi sensin:",
+      "admin": "Platform yöneticisi hesabını kendisi silemez. Önce adresini Hostinger'da PLATFORM_ADMIN_EMAILS'ten çıkar.",
+      "confirmRequired": "Onaylamak için kutuyu işaretle.",
+      "rateLimited": "Çok fazla deneme. 10 dakika bekle.",
+      "notLoggedIn": "Önce giriş yap.",
+      "unknown": "Bir şeyler ters gitti. Daha sonra tekrar dene."
+    }
   }
 }

@@ -16,13 +16,13 @@ export default async function AccountPage({ params }: PageProps<"/[lang]/account
   return (
     <PageShell lang={lang} title={t.account}>
       <Suspense fallback={<p>{t.loading}</p>}>
-        <AccountPanel lang={lang} t={t} tf={dict.twofa} />
+        <AccountPanel lang={lang} t={t} tf={dict.twofa} tp={dict.privacy} />
       </Suspense>
     </PageShell>
   );
 }
 
-async function AccountPanel({ lang, t, tf }: { lang: string; t: Dictionary["auth"]; tf: Dictionary["twofa"] }) {
+async function AccountPanel({ lang, t, tf, tp }: { lang: string; t: Dictionary["auth"]; tf: Dictionary["twofa"]; tp: Dictionary["privacy"] }) {
   const user = await getCurrentUser();
   if (!user) {
     // Wachtwoord goed, maar de code nog niet ingevoerd? Dan naar de code-pagina.
@@ -65,6 +65,14 @@ async function AccountPanel({ lang, t, tf }: { lang: string; t: Dictionary["auth
           ⚙ {t.adminLink} <span aria-hidden="true">→</span>
         </a>
       )}
+      <section className="rounded-3xl bg-white p-5 ring-1 ring-black/5" aria-labelledby="privacy-h">
+        <h3 id="privacy-h" className="mb-1 font-extrabold">{tp.title}</h3>
+        <p className="mb-3 text-sm text-muted">{tp.lead}</p>
+        <div className="flex flex-wrap gap-2">
+          <a href="/api/account/export" download className="inline-flex min-h-11 items-center rounded-2xl px-4 font-bold ring-1 ring-black/10">📦 {tp.exportLink}</a>
+          <a href={`/${lang}/account/delete`} className="inline-flex min-h-11 items-center rounded-2xl px-4 font-semibold text-red-700 ring-1 ring-red-200">{tp.deleteTitle}</a>
+        </div>
+      </section>
       <form action={logoutAction.bind(null, lang)}>
         <button type="submit" className="min-h-12 rounded-2xl px-6 font-semibold ring-1 ring-black/10">
           {t.logout}

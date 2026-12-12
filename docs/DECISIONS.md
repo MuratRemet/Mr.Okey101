@@ -146,3 +146,9 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - Geblokkeerd = niet inloggen + alle sessies weg. De melding verschijnt pas na een juist wachtwoord, zodat niemand kan uitzoeken welke adressen geblokkeerd zijn.
 - Beheerders (via `PLATFORM_ADMIN_EMAILS` of de databasevlag) kunnen niet geblokkeerd worden; jezelf ook niet. Reden komt in `audit_logs`.
 
+## D-024 – Account verwijderen = anonimiseren (12-12-2026)
+
+- AVG art. 15/17/20: iedereen kan zijn gegevens downloaden en zijn account verwijderen, zonder tussenkomst van ons.
+- Persoonsgegevens (naam, e-mail, wachtwoord, 2FA, sessies, tokens, lidmaatschappen) worden gewist. Rijen die ook van anderen zijn (spelscores, bestellingen voor de boekhouding) blijven, maar met naam '—' en een niet-bestaand e-mailadres `deleted-<id>@deleted.invalid`.
+- Enige eigenaar van een zaak: eerst een andere eigenaar, anders raakt de zaak onbeheerd. Platformbeheerders: eerst uit `PLATFORM_ADMIN_EMAILS` halen.
+

@@ -61,6 +61,7 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
   - 10 herstelcodes, alleen als SHA-256-hash bewaard, elk één keer bruikbaar.
   - Geheim versleuteld met AES-256-GCM als `TOTP_KEY` is ingesteld; anders leesbaar in de database (bekende beperking: zet `TOTP_KEY`).
   - Uitzetten vraagt een geldige code en logt alle apparaten uit. Gebeurtenissen staan in `audit_logs` (`user.2fa_*`).
+  - AVG (0.25.0): gegevens downloaden (`/api/account/export`, alleen eigen account, max. 5/uur) en account verwijderen met wachtwoord (anonimiseren, D-024).
   - Platformbeheerders kunnen accounts blokkeren (0.24.0): inloggen geweigerd, alle sessies direct ongeldig; niet voor beheerders of jezelf; gelogd in `audit_logs`.
   - Noodknop `ADMIN_2FA=off` (omgevingsvariabele bij Hostinger), zie `docs/DEPLOYMENT.md`.
 - Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.

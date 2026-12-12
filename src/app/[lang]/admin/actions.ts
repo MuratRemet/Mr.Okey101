@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { getCurrentUser } from "@/server/auth/session";
-import { NotAdmin, setBusinessStatus, setUserBlocked } from "@/server/admin/service";
+import { NotAdmin, deleteUserByAdmin, setBusinessStatus, setUserBlocked } from "@/server/admin/service";
 import type { FormState } from "@/app/[lang]/business/actions";
 import { sendTestMail, type MailErrorKind } from "@/server/mail";
 
@@ -32,6 +32,12 @@ export async function businessStatusAction(_prev: FormState, fd: FormData): Prom
 /** Gebruiker blokkeren (met reden) of deblokkeren. */
 export async function userBlockAction(_prev: FormState, fd: FormData): Promise<FormState> {
   try {
+    if (fd.get("op") === "delete") {
+      const r = await deleteUserByAdmin(await getCurrentUser(), String(fd.get("id") ?? ""));
+      if (!r.ok) return { status: "error", error: r.error === "self" ? "blockSelf" : r.error === "admin" ? "blockAdmin" : r.error };
+      refresh();
+      return { status: "ok", message: "saved" };
+    }
     const block = fd.get("op") === "block";
     const r = await setUserBlocked(await getCurrentUser(), String(fd.get("id") ?? ""), block, String(fd.get("reason") ?? ""));
     if (r !== "ok") return { status: "error", error: r === "self" ? "blockSelf" : r === "admin" ? "blockAdmin" : "notFound" };

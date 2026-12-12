@@ -542,8 +542,11 @@
       "errors": {
         "blockSelf": "Je kunt jezelf niet blokkeren.",
         "blockAdmin": "Een beheerder kan niet geblokkeerd worden. Haal eerst het adres uit PLATFORM_ADMIN_EMAILS.",
-        "notFound": "Gebruiker niet gevonden."
-      }
+        "notFound": "Gebruiker niet gevonden.",
+        "soleOwner": "Deze gebruiker is de enige eigenaar van een zaak. Zet eerst een andere eigenaar."
+      },
+      "delete": "Verwijderen (AVG)",
+      "deleteConfirm": "Account van {name} ({email}) definitief verwijderen? Dit kan niet ongedaan worden gemaakt."
     }
   },
   "calc": {
@@ -930,5 +933,30 @@
     "accountLink": "🔐 Tweestapsverificatie",
     "on": "aan",
     "off": "uit"
+  },
+  "privacy": {
+    "title": "Privacy en gegevens",
+    "lead": "Je kunt al je gegevens downloaden of je account verwijderen (AVG).",
+    "exportLink": "Mijn gegevens downloaden",
+    "deleteTitle": "Account verwijderen",
+    "deleteLead": "Je account wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "deleteWhat1": "Je naam, e-mailadres, wachtwoord, 2FA en alle inlogsessies worden gewist.",
+    "deleteWhat2": "Scores en bestellingen blijven bestaan voor je medespelers en voor de boekhouding van de zaak, maar zonder je naam (je wordt '—').",
+    "deleteWhat3": "Je kunt later met hetzelfde e-mailadres opnieuw een account maken.",
+    "exportFirst": "Tip: download eerst je gegevens.",
+    "password": "Je wachtwoord (ter bevestiging)",
+    "confirm": "Ik begrijp dat mijn account definitief wordt verwijderd.",
+    "deleteButton": "Account definitief verwijderen",
+    "toBusinesses": "Naar Mijn zaken",
+    "deleted": "Je account is verwijderd. Bedankt voor het spelen met OQTime.",
+    "errors": {
+      "wrongPassword": "Het wachtwoord klopt niet.",
+      "soleOwner": "Je bent de enige eigenaar van:",
+      "admin": "Een platformbeheerder kan het account niet zelf verwijderen. Haal eerst je adres uit PLATFORM_ADMIN_EMAILS bij Hostinger.",
+      "confirmRequired": "Vink het vakje aan om te bevestigen.",
+      "rateLimited": "Te veel pogingen. Wacht 10 minuten.",
+      "notLoggedIn": "Log eerst in.",
+      "unknown": "Er ging iets mis. Probeer het later opnieuw."
+    }
   }
 }

@@ -151,3 +151,13 @@ export async function setUserBlocked(user: PublicUser | null, targetId: string, 
   return "ok";
 }
 
+/** Account verwijderen op verzoek (AVG), bijvoorbeeld als iemand het per e-mail vraagt. */
+export async function deleteUserByAdmin(user: PublicUser | null, targetId: string) {
+  requireAdmin(user);
+  if (targetId === user.id) return { ok: false as const, error: "self" as const };
+  const [t] = await getDb().select().from(users).where(eq(users.id, targetId)).limit(1);
+  if (!t) return { ok: false as const, error: "notFound" as const };
+  const { deleteAccount } = await import("@/server/auth/account-data");
+  return deleteAccount(targetId, { byAdmin: user.id, isAdmin: isPlatformAdmin({ email: t.email, emailVerified: t.emailVerifiedAt !== null, dbFlag: t.isPlatformAdmin }) });
+}
+

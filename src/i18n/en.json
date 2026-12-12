@@ -542,8 +542,11 @@
       "errors": {
         "blockSelf": "You can't block yourself.",
         "blockAdmin": "An admin can't be blocked. Remove the address from PLATFORM_ADMIN_EMAILS first.",
-        "notFound": "User not found."
-      }
+        "notFound": "User not found.",
+        "soleOwner": "This user is the only owner of a business. Add another owner first."
+      },
+      "delete": "Delete (GDPR)",
+      "deleteConfirm": "Permanently delete the account of {name} ({email})? This cannot be undone."
     }
   },
   "calc": {
@@ -930,5 +933,30 @@
     "accountLink": "🔐 Two-step verification",
     "on": "on",
     "off": "off"
+  },
+  "privacy": {
+    "title": "Privacy and data",
+    "lead": "You can download all your data or delete your account (GDPR).",
+    "exportLink": "Download my data",
+    "deleteTitle": "Delete account",
+    "deleteLead": "Your account will be permanently deleted. This cannot be undone.",
+    "deleteWhat1": "Your name, email address, password, two-step verification and all login sessions are erased.",
+    "deleteWhat2": "Scores and orders remain for your fellow players and the venue's bookkeeping, but without your name (you become '—').",
+    "deleteWhat3": "You can create a new account with the same email address later.",
+    "exportFirst": "Tip: download your data first.",
+    "password": "Your password (to confirm)",
+    "confirm": "I understand that my account will be permanently deleted.",
+    "deleteButton": "Permanently delete account",
+    "toBusinesses": "Go to My businesses",
+    "deleted": "Your account has been deleted. Thanks for playing with OQTime.",
+    "errors": {
+      "wrongPassword": "The password is not correct.",
+      "soleOwner": "You are the only owner of:",
+      "admin": "A platform admin can't delete their own account. Remove your address from PLATFORM_ADMIN_EMAILS at Hostinger first.",
+      "confirmRequired": "Tick the box to confirm.",
+      "rateLimited": "Too many attempts. Wait 10 minutes.",
+      "notLoggedIn": "Please log in first.",
+      "unknown": "Something went wrong. Please try again later."
+    }
   }
 }

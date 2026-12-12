@@ -130,7 +130,8 @@ async function Admin({ lang, dict, searchParams }: { lang: string; dict: Diction
                     <ItemButton action={userBlockAction} op="unblock" id={p.id} label={u.unblock} errors={errs} />
                   ) : (
                     <BlockUser action={userBlockAction} id={p.id} t={{ block: u.block, reason: u.reason, blockConfirm: u.blockConfirm.replace("{name}", p.name), cancel: u.cancel }} errors={errs} />
-                  )}
+                  )}{" "}
+                  <ItemButton action={userBlockAction} op="delete" id={p.id} label={u.delete} tone="danger" confirmText={u.deleteConfirm.replace("{name}", p.name).replace("{email}", p.email)} errors={errs} />
                 </div>
               )}
             </li>
