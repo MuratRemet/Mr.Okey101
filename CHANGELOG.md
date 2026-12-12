@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.23.0 – 12-12-2026
+
+Tweestapsverificatie (2FA) – laatste punt van de MVP-lijst (F3), D-022.
+
+- Nieuwe pagina **Mijn account → 🔐 Tweestapsverificatie** (`/[lang]/account/2fa`): instellen met QR-code, code van 6 cijfers, 10 herstelcodes; nieuwe herstelcodes maken; uitzetten.
+- **Verplicht voor beheerders**: `/admin` en `/admin/vision` openen pas na 2FA; zonder 2FA word je naar de instelpagina gestuurd. Optioneel voor iedereen.
+- Inloggen met 2FA aan: na het wachtwoord volgt de code (of een herstelcode).
+- Beveiliging: codes niet herbruikbaar, max. 6 foute pogingen per 10 min, herstelcodes alleen als hash, geheim versleuteld met `TOTP_KEY`, audit-log.
+- Database: migratie `0008_twofa` (kolommen in `users` en `user_sessions`).
+- Ook opgelost: sessiecontrole meldde 'new Date() while prerendering' in de serverlog (nu `io()` in `session.ts`).
+- Nieuw: `src/server/auth/totp.ts` (+ tests met RFC-vectoren), `src/server/auth/twofa.ts`, `src/components/auth/TwoFactor.tsx`.
+- Getest: Vitest 197 geslaagd; Playwright: instellen, foute code, beheer open, tweede apparaat (code vereist), herstelcode één keer bruikbaar, gewone gebruiker krijgt 404, uitzetten.
+
 ## 0.22.0 – 12-12-2026
 
 Spelersbeheer en statistieken voor het vrije scorebord (MP2 §13–16).

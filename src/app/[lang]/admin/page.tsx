@@ -29,7 +29,10 @@ const fmt = (iso: string, lang: string) => new Date(iso).toLocaleString(lang, { 
 async function Admin({ lang, dict }: { lang: string; dict: Dictionary }) {
   const user = await getCurrentUser();
   if (!user) redirect(`/${lang}/account/login`);
-  if (!user.isPlatformAdmin) notFound();
+  if (!user.isPlatformAdmin) {
+    if (user.adminNeeds2fa) redirect(`/${lang}/account/2fa?next=/${lang}/admin`);
+    notFound();
+  }
   const data = await getAdminOverview(user);
   const t = dict.admin;
   const card = "rounded-3xl bg-white p-5 ring-1 ring-black/5";

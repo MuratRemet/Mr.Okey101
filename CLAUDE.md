@@ -19,7 +19,7 @@ Talen: Nederlands, Turks, Engels; Duits later.
 | `docs/ANALYSE_FASE0.md` | Projectanalyse Fase 0: requirements, open beslissingen, architectuur, ERD, rollen, schermen, QR- en overnameproces, risico's, roadmap, MVP-backlog (A1 t/m F3), mappenstructuur. |
 | `docs/SPELREGELS_101.md` | Regelset 101 in teams (NL) met open vragen. |
 | `docs/DATABASE_SCHEMA.md` | Uitleg van alle tabellen. |
-| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-021). |
+| `docs/DECISIONS.md` | Genomen beslissingen (D-001 t/m D-022). |
 | `docs/SECURITY.md` | Beveiligingsmaatregelen en bekende beperkingen. |
 | `docs/TODO.md` | Openstaande taken. |
 | `docs/DEPLOYMENT.md` | Hostinger (oqtime.muratremet.com) en de Android-app (PWA, later TWA). |
@@ -48,7 +48,8 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Huidige status (12-12-2026)
 
-- **Versie 0.22.0** (op `main`): spelers, geschiedenis, statistieken en back-up bij het vrije scorebord (`src/lib/free-stats.ts`, `components/scoreboard/FreeExtras.tsx`; alles in localStorage).
+- **Versie 0.23.0** (op `main`): tweestapsverificatie (D-022): `src/server/auth/totp.ts`, `twofa.ts`, pagina `/[lang]/account/2fa`; verplicht voor beheerders (`PublicUser.adminNeeds2fa`); env `TOTP_KEY` (aanbevolen), noodknop `ADMIN_2FA=off`.
+- **Versie 0.22.0**: spelers, geschiedenis, statistieken en back-up bij het vrije scorebord (`src/lib/free-stats.ts`, `components/scoreboard/FreeExtras.tsx`; alles in localStorage).
 - **Versie 0.21.0**: navigatiebalk `components/BottomNav.tsx` (in `app/[lang]/layout.tsx`, binnen Suspense) en spelregelpagina `/[lang]/rules`.
 - **Versie 0.20.0**: vrij scorebord met rekenmachine/sneltoetsen/export (MP2, D-021): `components/scoreboard/FreeScoreboard.tsx`, `ScoreModes.tsx`, `src/lib/calc-expr.ts`.
 - **Versie 0.19.0**: Fase 2 – menukaart, bestellen aan tafel, bestelscherm en afrekenen (D-020): `src/server/orders/service.ts`, `app/[lang]/business/order-actions.ts`, `app/[lang]/t/[code]/order-actions.ts`, `/api/t/[code]/orders`, `components/orders/OrderPanel.tsx`, pagina's `/business/[id]/menu` en `/business/[id]/orders`.
@@ -83,4 +84,4 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 1. Controleren dat Hostinger vanaf `main` deployt (`/api/health` toont de versie).
 2. Regels klassiek Okey van Murat ontvangen en als tweede regelset bouwen.
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
-4. MVP-backlog: nog open: 2FA voor beheerders (rest van F3). Daarna Fase 2 (menu, bestellen, rekeningen). Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.
+4. MVP-backlog (A1 t/m F3) is af, inclusief 2FA (0.23.0). Daarna Fase 2 (menu, bestellen, rekeningen). Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

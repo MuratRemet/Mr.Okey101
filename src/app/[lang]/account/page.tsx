@@ -5,25 +5,30 @@ import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
 import { QueryNotice } from "@/components/auth/QueryNotice";
 import { ResendVerification } from "@/components/auth/ResendVerification";
-import { getCurrentUser } from "@/server/auth/session";
+import { getCurrentUser, getSessionState } from "@/server/auth/session";
 import { logoutAction, resendVerificationAction } from "./actions";
 
 export default async function AccountPage({ params }: PageProps<"/[lang]/account">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const t = (await getDictionary(lang)).auth;
+  const dict = await getDictionary(lang);
+  const t = dict.auth;
   return (
     <PageShell lang={lang} title={t.account}>
       <Suspense fallback={<p>{t.loading}</p>}>
-        <AccountPanel lang={lang} t={t} />
+        <AccountPanel lang={lang} t={t} tf={dict.twofa} />
       </Suspense>
     </PageShell>
   );
 }
 
-async function AccountPanel({ lang, t }: { lang: string; t: Dictionary["auth"] }) {
+async function AccountPanel({ lang, t, tf }: { lang: string; t: Dictionary["auth"]; tf: Dictionary["twofa"] }) {
   const user = await getCurrentUser();
-  if (!user) redirect(`/${lang}/account/login`);
+  if (!user) {
+    // Wachtwoord goed, maar de code nog niet ingevoerd? Dan naar de code-pagina.
+    const pending = await getSessionState();
+    redirect(pending?.twofaEnabled ? `/${lang}/account/2fa?next=/${lang}/account` : `/${lang}/account/login`);
+  }
   return (
     <div className="space-y-4">
       <QueryNotice param="verified" message={t.verified} />
@@ -49,6 +54,12 @@ async function AccountPanel({ lang, t }: { lang: string; t: Dictionary["auth"] }
       <a href={`/${lang}/business`} className="flex min-h-14 items-center justify-between rounded-3xl bg-navy px-5 font-bold text-white">
         {t.myBusinesses} <span aria-hidden="true">→</span>
       </a>
+      {user.emailVerified && (
+        <a href={`/${lang}/account/2fa`} className={`flex min-h-14 items-center justify-between rounded-3xl px-5 font-bold ${user.adminNeeds2fa ? "bg-orange text-navy" : "bg-white text-ink ring-1 ring-black/10"}`}>
+          {tf.accountLink} <span className="text-sm font-semibold">{user.twofaEnabled ? `✓ ${tf.on}` : tf.off} →</span>
+        </a>
+      )}
+      {user.adminNeeds2fa && <p className="rounded-2xl bg-orange/15 px-4 py-3 text-sm font-semibold">{tf.adminRequired}</p>}
       {user.isPlatformAdmin && (
         <a href={`/${lang}/admin`} className="flex min-h-14 items-center justify-between rounded-3xl bg-purple px-5 font-bold text-white">
           ⚙ {t.adminLink} <span aria-hidden="true">→</span>

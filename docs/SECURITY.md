@@ -55,7 +55,13 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 
 - Bij registratie meldt de site dat een e-mailadres al bestaat. Dat verraadt dat er een account is; de beperking van het aantal pogingen remt misbruik af.
 - De beperking van pogingen zit in het geheugen van het serverproces en begint opnieuw na een herstart.
-- Nog geen tweestapsverificatie voor beheerders. Volgt; tot die tijd een sterk, uniek wachtwoord gebruiken.
+- Tweestapsverificatie (TOTP, RFC 6238, eigen code zonder externe dienst) sinds 0.23.0. Verplicht voor platformbeheerders, optioneel voor iedereen met een bevestigd e-mailadres. Met 2FA aan telt een sessie pas als ingelogd na de code (`user_sessions.mfa_at`).
+  - Codes: ±30 s klokafwijking toegestaan; dezelfde code kan niet twee keer gebruikt worden (`totp_last_step`).
+  - Max. 6 foute codes per 10 minuten per account en 30 per IP.
+  - 10 herstelcodes, alleen als SHA-256-hash bewaard, elk één keer bruikbaar.
+  - Geheim versleuteld met AES-256-GCM als `TOTP_KEY` is ingesteld; anders leesbaar in de database (bekende beperking: zet `TOTP_KEY`).
+  - Uitzetten vraagt een geldige code en logt alle apparaten uit. Gebeurtenissen staan in `audit_logs` (`user.2fa_*`).
+  - Noodknop `ADMIN_2FA=off` (omgevingsvariabele bij Hostinger), zie `docs/DEPLOYMENT.md`.
 - Afhankelijkheden: `npm audit` meldt een matig lek in esbuild via drizzle-kit. Dat is alleen een ontwikkeltool en draait niet op de live site.
 
 ## Uitnodigingen (0.13.0)

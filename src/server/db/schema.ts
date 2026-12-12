@@ -46,6 +46,11 @@ export const users = mysqlTable(
     locale: varchar("locale", { length: 5 }).notNull().default("nl"),
     avatarUrl: varchar("avatar_url", { length: 500 }),
     isPlatformAdmin: boolean("is_platform_admin").notNull().default(false),
+    /** Tweestapsverificatie: geheim (versleuteld als TOTP_KEY is ingesteld), aan sinds, laatst gebruikte stap, hashes van herstelcodes. */
+    totpSecret: varchar("totp_secret", { length: 200 }),
+    totpEnabledAt: at("totp_enabled_at"),
+    totpLastStep: int("totp_last_step"),
+    totpRecovery: json("totp_recovery").$type<string[]>(),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
     deletedAt: at("deleted_at"),
@@ -62,6 +67,8 @@ export const userSessions = mysqlTable(
     tokenHash: varchar("token_hash", { length: 64 }).notNull(),
     expiresAt: at("expires_at").notNull(),
     userAgent: varchar("user_agent", { length: 255 }),
+    /** Moment waarop in deze sessie de tweede stap (code) is gedaan. */
+    mfaAt: at("mfa_at"),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("user_sessions_token_uq").on(t.tokenHash), index("user_sessions_user_idx").on(t.userId)],

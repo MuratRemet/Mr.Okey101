@@ -1,7 +1,8 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { io } from "next/cache";
 import { isDatabaseConfigured } from "@/server/db";
-import { createSession, deleteSession, getUserBySessionToken, type PublicUser } from "./service";
+import { createSession, deleteSession, getSessionRow, getUserBySessionToken, toPublic, type PublicUser } from "./service";
 
 // Sessiecookie: alleen een willekeurig token, onleesbaar voor JavaScript in de browser (httpOnly).
 const COOKIE = "oqtime_session";
@@ -30,6 +31,7 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
   // Eerst het cookie lezen: daardoor weet Next.js dat dit per bezoeker verschilt en legt het niets vooraf vast.
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token || !isDatabaseConfigured()) return null;
+  await io(); // de sessiecontrole gebruikt de huidige tijd: per verzoek, niet vooraf vastleggen
   try {
     return await getUserBySessionToken(token);
   } catch (error) {
@@ -42,4 +44,22 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
 export async function clientIp(): Promise<string> {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+}
+
+/** Voor de 2FA-pagina: ook een sessie waarvan de tweede stap nog niet is gedaan. */
+export async function getSessionState() {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token || !isDatabaseConfigured()) return null;
+  await io();
+  const row = await getSessionRow(token);
+  if (!row) return null;
+  const mfaDone = row.mfaAt !== null;
+  return {
+    sessionId: row.sessionId,
+    user: toPublic(row.user, mfaDone),
+    email: row.user.email,
+    twofaEnabled: row.user.totpEnabledAt !== null,
+    mfaDone,
+    recoveryLeft: row.user.totpRecovery?.length ?? 0,
+  };
 }

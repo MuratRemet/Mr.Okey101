@@ -30,17 +30,29 @@ export interface PublicUser {
   displayName: string;
   locale: string;
   emailVerified: boolean;
+  /** Echte beheerder: rol én (als verplicht) tweestapsverificatie gedaan in deze sessie. */
   isPlatformAdmin: boolean;
+  /** Heeft de beheerdersrol, maar moet eerst tweestapsverificatie instellen of de code invoeren. */
+  adminNeeds2fa: boolean;
+  twofaEnabled: boolean;
 }
 
-function toPublic(u: typeof users.$inferSelect): PublicUser {
+/** Tweestapsverificatie verplicht voor beheerders, tenzij ADMIN_2FA=off (alleen als noodknop bij Hostinger). */
+export const admin2faRequired = () => process.env.ADMIN_2FA?.trim().toLowerCase() !== "off";
+
+export function toPublic(u: typeof users.$inferSelect, mfaDone = false): PublicUser {
+  const role = isPlatformAdmin({ email: u.email, emailVerified: u.emailVerifiedAt !== null, dbFlag: u.isPlatformAdmin });
+  const twofaEnabled = u.totpEnabledAt !== null;
+  const admin = role && (!admin2faRequired() || (twofaEnabled && mfaDone));
   return {
     id: u.id,
     email: u.email,
     displayName: u.displayName,
     locale: u.locale,
     emailVerified: u.emailVerifiedAt !== null,
-    isPlatformAdmin: isPlatformAdmin({ email: u.email, emailVerified: u.emailVerifiedAt !== null, dbFlag: u.isPlatformAdmin }),
+    isPlatformAdmin: admin,
+    adminNeeds2fa: role && !admin,
+    twofaEnabled,
   };
 }
 
@@ -49,7 +61,7 @@ export function appUrl(): string {
   return (process.env.APP_URL ?? (process.env.NODE_ENV === "production" ? "https://oqtime.muratremet.com" : "http://localhost:3000")).replace(/\/$/, "");
 }
 
-async function audit(action: string, userId: string | null, data?: Record<string, unknown>) {
+export async function audit(action: string, userId: string | null, data?: Record<string, unknown>) {
   await getDb()
     .insert(auditLogs)
     .values({ id: randomUUID(), actorUserId: userId, action, entityType: "user", entityId: userId, data: data ?? null });
@@ -129,14 +141,24 @@ export async function createSession(userId: string, userAgent: string | null): P
   return { token, expiresAt };
 }
 
-export async function getUserBySessionToken(token: string): Promise<PublicUser | null> {
+/** Sessie + gebruiker, ook als de tweede stap nog niet is gedaan (alleen voor de 2FA-pagina). */
+export async function getSessionRow(token: string) {
   const [row] = await getDb()
-    .select({ user: users })
+    .select({ user: users, sessionId: userSessions.id, mfaAt: userSessions.mfaAt })
     .from(userSessions)
     .innerJoin(users, eq(users.id, userSessions.userId))
     .where(and(eq(userSessions.tokenHash, hashToken(token)), gt(userSessions.expiresAt, new Date()), isNull(users.deletedAt)))
     .limit(1);
-  return row ? toPublic(row.user) : null;
+  return row ?? null;
+}
+
+/** De ingelogde gebruiker. Met tweestapsverificatie aan telt de sessie pas na de code als ingelogd. */
+export async function getUserBySessionToken(token: string): Promise<PublicUser | null> {
+  const row = await getSessionRow(token);
+  if (!row) return null;
+  const mfaDone = row.mfaAt !== null;
+  if (row.user.totpEnabledAt !== null && !mfaDone) return null;
+  return toPublic(row.user, mfaDone);
 }
 
 export async function deleteSession(token: string) {

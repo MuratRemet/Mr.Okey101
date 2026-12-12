@@ -73,6 +73,20 @@ Controle: log in als beheerder, ga naar **Beheer** (`/nl/admin`) en klik op **Te
 
 Let op: Gmail is prima voor de pilot, maar heeft een daglimiet en mails komen sneller in spam. Voor de echte lancering is een eigen afzender (bijv. noreply@oqtime.com via een maildienst) beter.
 
+### Tweestapsverificatie (2FA) voor beheerders
+
+Sinds 0.23.0 is het beheer (`/nl/admin`) pas open nadat de beheerder tweestapsverificatie heeft ingesteld en bij het inloggen de code heeft ingevoerd.
+
+1. Installeer op je telefoon **Google Authenticator** of **Microsoft Authenticator** (gratis).
+2. Log in op OQTime en open **Mijn account → 🔐 Tweestapsverificatie** (of ga naar `/nl/admin`; je wordt er vanzelf heen gestuurd).
+3. Tik op **Tweestapsverificatie instellen**, scan de QR-code met de app en typ de code van 6 cijfers.
+4. Je krijgt **10 herstelcodes**. Schrijf ze op of bewaar ze in een wachtwoordmanager. Elke code werkt één keer, voor als je telefoon kwijt is.
+
+Aanbevolen extra omgevingsvariabele bij Hostinger: `TOTP_KEY` = een lange willekeurige tekst (minstens 32 tekens). Dan wordt het 2FA-geheim versleuteld in de database bewaard.
+**Let op:** zet `TOTP_KEY` vóórdat je 2FA instelt en verander hem daarna niet meer; anders werkt je app-code niet meer en moet je 2FA opnieuw instellen.
+
+Noodknop: telefoon én herstelcodes kwijt? Zet bij Hostinger tijdelijk `ADMIN_2FA` = `off` en implementeer opnieuw. Het beheer is dan weer open zonder code. Voor het wissen van 2FA op je account voer je in phpMyAdmin uit: `UPDATE users SET totp_secret=NULL, totp_enabled_at=NULL, totp_recovery=NULL, totp_last_step=NULL WHERE email='jouw@adres';` en stel 2FA daarna opnieuw in. Haal `ADMIN_2FA` daarna direct weer weg.
+
 ## 2. Android-app
 
 **Stap A, nu al mogelijk:** OQTime is een PWA. Op Android installeer je hem vanuit Chrome (menu ⋮ → App installeren).

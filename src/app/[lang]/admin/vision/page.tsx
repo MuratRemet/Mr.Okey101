@@ -23,7 +23,10 @@ export default async function VisionAdminPage({ params }: PageProps<"/[lang]/adm
 async function Gate({ lang, dict }: { lang: string; dict: Dictionary }) {
   const user = await getCurrentUser();
   if (!user) redirect(`/${lang}/account/login?next=/${lang}/admin/vision`);
-  if (!user.isPlatformAdmin) notFound();
+  if (!user.isPlatformAdmin) {
+    if (user.adminNeeds2fa) redirect(`/${lang}/account/2fa?next=/${lang}/admin/vision`);
+    notFound();
+  }
   return (
     <div className="space-y-4">
       <Link href={`/${lang}/admin`} className="text-sm font-semibold text-purple">← {dict.admin.title}</Link>

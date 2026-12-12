@@ -33,7 +33,8 @@
 - [x] Instellingen per zaak: overname-wachttijden, regels 101, score-bevestiging verplicht (0.8.0)
 - [x] Super Admin, eerste versie: cijfers, zaken schorsen/activeren, gebruikers, logboek (0.9.0)
 - [ ] Murat: `PLATFORM_ADMIN_EMAILS` instellen bij Hostinger
-- [ ] Super Admin: tweestapsverificatie, gebruikers blokkeren, zoeken, support
+- [x] Super Admin: tweestapsverificatie (0.23.0)
+- [ ] Super Admin: gebruikers blokkeren, zoeken, support
 - [ ] Murat (optioneel): GitHub Pages uitzetten (Settings → Pages → None), nu het prototype weg is
 - [ ] Andere speltypes: 101 individueel, klassiek Okey (regelsets nodig)
 - [x] Spelgeschiedenis en statistieken (E6, 0.14.0)

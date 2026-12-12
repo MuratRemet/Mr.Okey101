@@ -60,15 +60,19 @@ export async function loginAction(lang: string, _prev: AuthState, fd: FormData):
   if (!rateLimit(`login:ip:${ip}`, 30, 15 * MIN) || !rateLimit(`login:email:${email}`, 10, 15 * MIN)) {
     return { status: "error", error: "rateLimited", values: { email } };
   }
+  let twofa = false;
   try {
     const user = await authenticate(email, str(fd, "password"));
     if (!user) return { status: "error", error: "loginFailed", values: { email } };
     await startSession(user.id);
+    twofa = user.twofaEnabled;
   } catch (e) {
     console.error("[auth] login", e);
     return { status: "error", error: "unknown", values: { email } };
   }
-  redirect(nextPath(lang, fd, "/account"));
+  const dest = nextPath(lang, fd, "/account");
+  // Tweestapsverificatie aan: eerst de code, dan pas verder.
+  redirect(twofa ? `/${loc(lang)}/account/2fa?next=${encodeURIComponent(dest)}` : dest);
 }
 
 export async function logoutAction(lang: string): Promise<void> {

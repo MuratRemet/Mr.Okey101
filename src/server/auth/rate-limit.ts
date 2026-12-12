@@ -18,6 +18,11 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return bucket.count <= limit;
 }
 
+/** Teller wissen, bijvoorbeeld na een geslaagde poging. */
+export function clearRateLimit(key: string) {
+  buckets.delete(key);
+}
+
 /** Alleen voor tests. */
 export function resetRateLimits() {
   buckets.clear();

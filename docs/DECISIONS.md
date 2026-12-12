@@ -133,3 +133,10 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 
 - Murat gaf MP2 ('Okey Score') als extra input; zijn idee blijft hetzelfde. We blijven bij Next.js/PWA (MP2 §19: niet automatisch overstappen). Windows, Android en iPhone via installeerbare PWA; Play Store via TWA later.
 - Eerste integratie: vrij scorebord met rekenmachine en sneltoetsen, export/delen, `PROJECT_STATUS.md`. Volgorde verder in `docs/INTEGRATIEPLAN_MP2.md`.
+
+## D-022 – Tweestapsverificatie met TOTP, verplicht voor beheerders (12-12-2026)
+
+- Laatste open punt van F3 (MVP). Gekozen: TOTP-codes uit een gratis authenticator-app (geen sms: kost geld en is minder veilig). Eigen implementatie met `node:crypto`, geen nieuw pakket; getest met de officiële RFC 6238-testvectoren.
+- Verplicht voor platformbeheerders (anders blijft `/admin` dicht en wordt de beheerder naar de instelpagina gestuurd). Optioneel voor alle andere accounts, ook zaakeigenaren.
+- Met 2FA aan is een sessie pas ingelogd na de code. Herstelcodes voor als de telefoon kwijt is; noodknop `ADMIN_2FA=off` via Hostinger.
+
