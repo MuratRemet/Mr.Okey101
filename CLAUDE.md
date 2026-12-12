@@ -46,9 +46,9 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
   service worker `public/sw.js`, voorlopige iconen, en een kopie van het prototype in `public/prototype/101-arena.html`.
   `npm run build` en `npm run lint` slagen.
 - **Branch `main`**: alleen het 101 Arena-prototype. Nog niet samengevoegd; dat gebeurt pas na akkoord van Murat.
-- **Hostinger**: subdomein `oqtime.muratremet.com` bestaat, maar toonde op 12-12 om 11:45 nog de Hostinger-pagina "Binnenkort beschikbaar".
-  De Node.js-app was dus nog niet gedeployed of niet gekoppeld. Controleer eerst: Node.js-app (geen gewone website), branch `oqtime-start`,
-  framework Next.js, Node 22.x, `npm run build` / `npm start`, SSL aan. Les uit een eerder project: `package.json` moet in de hoofdmap staan.
+- **Hostinger**: live op https://oqtime.muratremet.com sinds 12-12-2026 (Node.js-app, Next.js, Node 22.x, branch `oqtime-start`, automatisch deployen).
+  Hostinger blokkeert lokale netwerkverbindingen tijdens de build; daarom staat in `next.config.ts`
+  `experimental.turbopackPluginRuntimeStrategy: "workerThreads"`. Niet verwijderen.
 - Let op: dit is Next.js 16. Middleware heet hier `proxy.ts`. Lees de docs in `node_modules/next/dist/docs/` voordat je Next-code schrijft.
 
 ## Open beslissingen van Murat (blokkeren Fase 1)
@@ -61,7 +61,7 @@ De schema's uit de analyse staan alleen in het origineel: https://claude.ai/arti
 
 ## Volgende stappen
 
-1. Hostinger-deploy van `oqtime-start` werkend krijgen en controleren (`/nl`, `/manifest.webmanifest`, installeren op Android).
+1. Controleren dat de app installeerbaar is op Android; met akkoord van Murat `oqtime-start` samenvoegen met `main`.
 2. Met Murat de 101-regels uit `index.html` vastleggen als eerste regelset (`src/server/game-engine/`).
 3. Wireframes van de 6 kernschermen (scan, sessie instellen, wachtkamer, scorebord, tafel bezet, dashboard-tafeloverzicht).
 4. MVP-backlog volgen vanaf A4: PostgreSQL + Prisma, daarna B1 (accounts) enzovoort. Zie `docs/ANALYSE_FASE0.md`, onderdeel 13.

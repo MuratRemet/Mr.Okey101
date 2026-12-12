@@ -2,8 +2,10 @@
 
 ## Wacht op Murat
 
-- [ ] Claude GitHub App installeren voor `Mr.Okey101`, zodat Claude kan pushen
-- [ ] Node.js-app aanmaken op Hostinger voor oqtime.muratremet.com (zie `DEPLOYMENT.md`)
+- [x] Claude GitHub App installeren voor `Mr.Okey101`, zodat Claude kan pushen
+- [x] Node.js-app aanmaken op Hostinger voor oqtime.muratremet.com (live sinds 12-12-2026)
+- [ ] App installeren op Android testen
+- [ ] Akkoord geven om `oqtime-start` samen te voegen met `main`
 - [ ] Beslissingen 1 tot 5 uit de projectanalyse (spelregels, score-invoer, gasten, pilotzaak, hosting)
 - [ ] Conceptafbeeldingen voor de huisstijl aanleveren
 
