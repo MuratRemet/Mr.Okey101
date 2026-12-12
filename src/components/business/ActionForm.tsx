@@ -98,3 +98,42 @@ export function ItemButton({
     </form>
   );
 }
+
+/** Tafel vrijgeven door de horeca: reden verplicht, met bevestigingsvraag. */
+export function ReleaseForm({
+  action,
+  id,
+  label,
+  reasonLabel,
+  confirmText,
+  errors,
+}: {
+  action: (state: FormState, fd: FormData) => Promise<FormState>;
+  id: string;
+  label: string;
+  reasonLabel: string;
+  confirmText: string;
+  errors: Record<string, string>;
+}) {
+  const [state, formAction, pending] = useActionState(action, { status: "idle" } as FormState);
+  return (
+    <form
+      action={formAction}
+      onSubmit={(e) => {
+        if (!window.confirm(confirmText)) e.preventDefault();
+      }}
+      className="mt-2 flex flex-wrap items-end gap-2"
+    >
+      <input type="hidden" name="op" value="release" />
+      <input type="hidden" name="id" value={id} />
+      <label className="flex-1 text-xs font-semibold text-muted">
+        {reasonLabel}
+        <input name="reason" required minLength={2} maxLength={200} className="mt-1 block min-h-10 w-full rounded-xl border border-black/15 px-2 text-sm text-ink" />
+      </label>
+      <button type="submit" disabled={pending} className="min-h-10 rounded-xl bg-purple px-3 text-sm font-bold text-white disabled:opacity-50">
+        {label}
+      </button>
+      {state.status === "error" && <span role="alert" className="w-full text-xs text-red-700">{errors[state.error] ?? errors.unknown}</span>}
+    </form>
+  );
+}

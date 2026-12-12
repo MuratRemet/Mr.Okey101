@@ -27,6 +27,21 @@ Overzicht van de maatregelen die nu in OQTime zitten. Bijwerken bij elke nieuwe 
 | Zaak aanmelden | Alleen met een bevestigd e-mailadres; maximaal 5 per dag per account |
 | Logboek | Aanmaken van zaak, vestiging en tafels, blokkeren, verwijderen en QR vervangen |
 
+## Spelen aan tafel (0.7.0)
+
+| Situatie (Master Prompt sectie 34) | Hoe OQTime het afhandelt | Getest |
+| --- | --- | --- |
+| Iemand gebruikt een doorgestuurde of gefotografeerde QR | Scannen geeft nooit toegang; de host moet toelaten. Na de start is de tafel dicht | ja |
+| Onbekende speler vraagt mee te doen | Alleen de host ziet het verzoek; geweigerden zien dat, en kunnen maximaal 2 keer vragen | ja |
+| Tafel op afstand bezet houden | Wachtsessie vervalt na 15 minuten; één actieve tafel per persoon | deels |
+| Alle spelers leggen hun telefoon weg | Het spel blijft bestaan; inactiviteit is alleen een signaal | ja |
+| Nieuwe groep wil een "verlaten" tafel | Alleen na 10 min stilte; spelers krijgen "Wij spelen nog"; pas na 10 min zonder reactie overnemen; wachttijd 30 min na "Wij spelen nog" | ja |
+| Meerdere nieuwe accounts sturen hetzelfde verzoek | Maximaal één open verzoek per tafel; extra verzoeken maken het niet sneller | ja |
+| Horeca geeft tafel vrij | Recht `tables.block`, verplichte reden, logboek; spel wordt bewaard als "abandoned" | ja |
+| Meerdere spelers voeren tegelijk scores in | Spel wordt vergrendeld tijdens opslaan (`SELECT … FOR UPDATE`) + unieke index; wijzigen met revisienummer | ja |
+| Scores manipuleren | Alleen geaccepteerde deelnemers; elke wijziging als revisie bewaard met wie | ja |
+| Scores bekijken van andere tafels | Het scorebord is alleen zichtbaar voor deelnemers van die tafel | ja |
+
 ## Bekende beperkingen
 
 - Bij registratie meldt de site dat een e-mailadres al bestaat. Dat verraadt dat er een account is; de beperking van het aantal pogingen remt misbruik af.

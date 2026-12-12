@@ -29,6 +29,10 @@
 - [x] Zaken, vestigingen, tafels, QR-codes en printvel (0.6.0)
 - [ ] Medewerkers uitnodigen met een rol (C4)
 - [ ] Zaakgegevens wijzigen (naam, land); vestiging hernoemen; tafel hernoemen
-- [ ] Volgende: spelsessie aan tafel (D1–D7): host worden, deelnameverzoeken, spel starten/beëindigen, overname
+- [x] Spelsessie aan tafel (D1–D7) en dashboardstatus + vrijgeven (F1–F2) (0.7.0)
+- [ ] Instellingen per zaak in het dashboard: overname-wachttijden, regelset, score-bevestiging verplicht ja/nee
+- [ ] Andere speltypes: 101 individueel, klassiek Okey (regelsets nodig)
+- [ ] Spelgeschiedenis en statistieken voor spelers met een account (E6)
+- [ ] Uitleg per hand vertalen (nu altijd Nederlands)
 - [ ] Inloggen en registreren
 - [ ] Bedrijven, locaties, tafels en QR-codes

@@ -4,7 +4,9 @@ import { notFound, redirect } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { PageShell } from "@/components/PageShell";
-import { ActionForm, ItemButton } from "@/components/business/ActionForm";
+import { ActionForm, ItemButton, ReleaseForm } from "@/components/business/ActionForm";
+import { AutoRefresh } from "@/components/business/AutoRefresh";
+import { getLiveStatuses, type TableLiveStatus } from "@/server/table/service";
 import { getCurrentUser } from "@/server/auth/session";
 import { can } from "@/server/business/permissions";
 import { AccessDenied, getBusinessOverview } from "@/server/business/service";
@@ -45,6 +47,7 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
     throw e;
   }
   const t = dict.business;
+  const live = await getLiveStatuses(user.id, b.id);
   const act = itemAction.bind(null, lang, b.id);
   const manageTables = can(b.role, "tables.manage");
   const manageQr = can(b.role, "qr.manage");
@@ -54,6 +57,7 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
 
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href={`/${lang}/business`} className="text-sm font-semibold text-purple">← {t.back}</Link>
@@ -90,10 +94,15 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
                     <span className="text-lg font-extrabold">
                       {t.table} {tb.label}
                     </span>
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${tb.blocked ? "bg-black/10 text-ink" : "bg-green-100 text-green-900"}`}>
-                      {tb.blocked ? `⛔ ${t.statusBlocked}` : `✓ ${t.statusFree}`}
-                    </span>
+                    <StatusBadge t={t} blocked={tb.blocked} live={live[tb.id]} />
                   </div>
+                  {live[tb.id] && (
+                    <p className="mt-1 text-xs text-muted">
+                      {t.playersN.replace("{n}", String(live[tb.id].players))}
+                      {live[tb.id].lastActivityAt &&
+                        ` · ${t.sinceMin.replace("{n}", String(Math.max(0, Math.round((Date.parse(live[tb.id].nowAt) - Date.parse(live[tb.id].lastActivityAt!)) / 60000))))}`}
+                    </p>
+                  )}
                   <div className="mt-2 flex flex-wrap gap-1">
                     {tb.qrCode && (
                       <a href={`/${lang}/t/${tb.qrCode}`} className="inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold text-purple ring-1 ring-black/10">
@@ -106,10 +115,13 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
                     {manageQr && (
                       <ItemButton action={act} op="replaceQr" id={tb.id} label={t.replaceQr} errors={t.errors} confirmText={fill(t.replaceConfirm, { label: tb.label })} />
                     )}
-                    {manageTables && (
+                    {manageTables && !live[tb.id] && (
                       <ItemButton action={act} op="archiveTable" id={tb.id} label={t.archive} tone="danger" errors={t.errors} confirmText={fill(t.archiveConfirm, { label: tb.label })} />
                     )}
                   </div>
+                  {blockTables && live[tb.id] && (
+                    <ReleaseForm action={act} id={tb.id} label={t.release} reasonLabel={t.releaseReason} confirmText={fill(t.releaseConfirm, { label: tb.label })} errors={t.errors} />
+                  )}
                 </li>
               ))}
             </ul>
@@ -150,4 +162,18 @@ async function Overview({ params, dict }: { params: Promise<{ lang: string; id: 
       )}
     </div>
   );
+}
+
+function StatusBadge({ t, blocked, live }: { t: Dictionary["business"]; blocked: boolean; live?: TableLiveStatus }) {
+  // Kleur én tekst/icoon, zodat de status ook zonder kleur leesbaar is.
+  const [cls, text] = live
+    ? live.status === "takeover"
+      ? ["bg-purple/15 text-purple", `⚑ ${t.statusTakeover}`]
+      : live.status === "playing"
+        ? ["bg-red-100 text-red-900", `● ${t.statusPlaying}`]
+        : ["bg-orange/20 text-ink", `◐ ${t.statusWaiting}`]
+    : blocked
+      ? ["bg-black/10 text-ink", `⛔ ${t.statusBlocked}`]
+      : ["bg-green-100 text-green-900", `✓ ${t.statusFree}`];
+  return <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${cls}`}>{text}</span>;
 }

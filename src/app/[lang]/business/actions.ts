@@ -18,6 +18,7 @@ import {
   replaceQrCode,
   setTableBlocked,
 } from "@/server/business/service";
+import { TableError, releaseTable } from "@/server/table/service";
 
 // Server Actions voor het Business Dashboard. Elke actie controleert inloggen en rechten opnieuw op de server.
 
@@ -39,6 +40,7 @@ async function requireUser(lang: string) {
 function toState(e: unknown): FormState {
   if (e instanceof AccessDenied) return { status: "error", error: "accessDenied" };
   if (e instanceof InvalidInput) return { status: "error", error: e.code };
+  if (e instanceof TableError) return { status: "error", error: e.code };
   // redirect() werkt met een speciale fout; die moet doorgegeven worden.
   if (e && typeof e === "object" && "digest" in e && String((e as { digest: unknown }).digest).startsWith("NEXT_REDIRECT")) throw e;
   console.error("[business]", e);
@@ -115,6 +117,9 @@ export async function itemAction(lang: string, businessId: string, _prev: FormSt
         break;
       case "replaceQr":
         await replaceQrCode(user.id, businessId, id);
+        break;
+      case "release":
+        await releaseTable(user.id, businessId, id, str(fd, "reason"));
         break;
       case "archiveLocation":
         await archiveLocation(user.id, businessId, id);

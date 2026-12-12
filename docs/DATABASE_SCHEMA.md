@@ -15,8 +15,8 @@ Het schema staat in `src/server/db/schema.ts`. De migraties (SQL) staan in `driz
 | `venue_tables` | De **fysieke tafel** (nummer, aantal stoelen, geblokkeerd) |
 | `table_qr_codes` | QR-codes per tafel: een willekeurige code, actief of ingetrokken |
 | `table_sessions` | **Wie er nu aan tafel zit**: wacht op spelers, spel bezig, beëindigd, overgenomen, vrijgegeven, verlopen |
-| `session_participants` | Deelnemers en deelnameverzoeken (status `pending` = verzoek), account of gast |
-| `takeover_requests` | Verzoeken van een nieuwe groep om de tafel over te nemen |
+| `session_participants` | Deelnemers en deelnameverzoeken (status `pending` = verzoek), account of gast (gast: hash van het gast-cookie), naam aan tafel, laatst gezien |
+| `takeover_requests` | Verzoeken van een nieuwe groep om de tafel over te nemen (account of gast), reactietermijn en uitkomst |
 | `game_sessions` | **Eén spel** (Okey of 101, individueel of teams), met een kopie van de regels zoals ze bij de start golden |
 | `game_players` | Welke deelnemer op welke stoel en in welk team zit |
 | `game_hands` | Elke ingevoerde hand: invoer, berekende uitslag, revisienummer, wie invoerde en wie bevestigde |

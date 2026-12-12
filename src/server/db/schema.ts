@@ -199,14 +199,23 @@ export const sessionParticipants = mysqlTable(
     tableSessionId: ref("table_session_id").notNull().references(() => tableSessions.id),
     userId: ref("user_id").references(() => users.id),
     guestName: varchar("guest_name", { length: 40 }),
+    /** Gasten zonder account: hash van het gast-cookie, zodat alleen dat toestel als deze deelnemer telt. */
+    guestTokenHash: varchar("guest_token_hash", { length: 64 }),
+    /** Naam zoals aan tafel getoond (accountnaam of gastnaam). */
+    displayName: varchar("display_name", { length: 40 }).notNull().default(""),
     status: mysqlEnum("status", ["pending", "accepted", "rejected", "left"]).notNull().default("pending"),
+    lastSeenAt: at("last_seen_at"),
     team: varchar("team", { length: 8 }),
     seat: int("seat"),
     requestedAt: createdAt(),
     decidedAt: at("decided_at"),
     decidedBy: ref("decided_by"),
   },
-  (t) => [index("session_participants_session_idx").on(t.tableSessionId), index("session_participants_user_idx").on(t.userId)],
+  (t) => [
+    index("session_participants_session_idx").on(t.tableSessionId),
+    index("session_participants_user_idx").on(t.userId),
+    index("session_participants_guest_idx").on(t.guestTokenHash),
+  ],
 );
 
 export const takeoverRequests = mysqlTable(
@@ -214,7 +223,9 @@ export const takeoverRequests = mysqlTable(
   {
     id: id(),
     tableSessionId: ref("table_session_id").notNull().references(() => tableSessions.id),
-    requestedBy: ref("requested_by").notNull().references(() => users.id),
+    requestedBy: ref("requested_by").references(() => users.id),
+    requesterGuestHash: varchar("requester_guest_hash", { length: 64 }),
+    requesterName: varchar("requester_name", { length: 40 }).notNull().default(""),
     status: mysqlEnum("status", ["open", "still_playing", "approved", "staff_decided", "expired"]).notNull().default("open"),
     respondBy: at("respond_by").notNull(),
     resolvedAt: at("resolved_at"),

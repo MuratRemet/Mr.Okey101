@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 · 2026-12-12
+
+- **Spelen aan tafel** (backlog D1–D7, F1–F2), in NL/TR/EN:
+  - QR scannen → tafel vrij → **Start als host** (101 Okey · 2 tegen 2). Gasten spelen met alleen een naam; met een account wordt je accountnaam gebruikt.
+  - Andere spelers scannen dezelfde QR en **vragen om mee te spelen**; alleen de host ziet de verzoeken en laat toe of weigert. Teamgenoten zitten tegenover elkaar; de host kan met ↑↓ wisselen.
+  - **Spel starten** (precies 4 spelers): de tafel wordt vergrendeld, openstaande verzoeken vervallen.
+  - **Gedeeld scorebord**: iedere speler kan een hand invoeren of wijzigen; een medespeler kan bevestigen (✓, niet verplicht). Ververst elke 4 seconden. Twee spelers tegelijk krijgen nooit hetzelfde handnummer; een gelijktijdige wijziging geeft een melding in plaats van iets te overschrijven.
+  - **Spel beëindigen** door iedere speler: uitslag wordt bewaard, tafel komt vrij.
+  - **Tafelovername**: alleen als er minstens 10 minuten geen activiteit was. De spelers krijgen een melding met **"Wij spelen nog"**; zonder reactie binnen 10 minuten kan de nieuwe groep de tafel overnemen. Meer verzoeken maken het niet sneller; na "Wij spelen nog" volgt een wachttijd van 30 minuten.
+  - Vertrekt de host vóór de start, dan wordt de volgende speler host. Een wachtende sessie zonder start vervalt na 15 minuten. Je kunt maar aan één tafel tegelijk meedoen.
+- **Dashboard**: live tafelstatus (vrij, wacht op spelers, spel bezig, overname gevraagd; kleur + tekst/icoon), aantal spelers, laatste activiteit; **Tafel vrijgeven** met verplichte reden (in het logboek). Vrijgeven raakt nooit rekeningen.
+- Database: migratie `0002` (gasten en overname).
+- Getest: 149 automatische tests en 17 browserscenario's met 4 tot 7 telefoons tegelijk (zie TEST_PLAN in `docs/SECURITY.md` en hieronder).
+
 ## 0.6.0 · 2026-12-12
 
 - **Zaken, vestigingen, tafels en QR-codes** (backlog C1–C3), in NL/TR/EN:

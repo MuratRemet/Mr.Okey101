@@ -1,0 +1,56 @@
+// Wat de tafelapp van de server krijgt. Per kijker verschillend: alleen de host ziet openstaande verzoeken.
+import type { FinishType, HandInput, HandResult, RuleSet101 } from "@/server/game-engine/types";
+
+export type ParticipantStatus = "pending" | "accepted" | "rejected" | "left";
+
+export interface TableState {
+  serverTime: string;
+  table: { label: string; business: string; location: string; blocked: boolean; active: boolean };
+  me: {
+    loggedIn: boolean;
+    accountName: string | null;
+    participantId: string | null;
+    status: ParticipantStatus | null;
+    isHost: boolean;
+  };
+  session: null | {
+    status: "waiting" | "playing";
+    playersNeeded: number;
+    participants: { id: string; name: string; status: ParticipantStatus; isHost: boolean; isMe: boolean; guest: boolean }[];
+  };
+  game: null | {
+    rules: RuleSet101;
+    players: { id: string; name: string; team: string; seat: number }[];
+    hands: {
+      id: string;
+      matchNo: number;
+      handNo: number;
+      input: HandInput;
+      result: HandResult;
+      revision: number;
+      enteredBy: string;
+      confirmedBy: string | null;
+      enteredByMe: boolean;
+    }[];
+    currentMatch: number;
+    handsInCurrentMatch: number;
+    matchTotals: Record<string, number>;
+    matchComplete: boolean;
+    matchWinner: string | null;
+    seriesWins: Record<string, number>;
+    seriesComplete: boolean;
+    seriesWinner: string | null;
+  };
+  takeover: null | { status: "open" | "still_playing"; respondBy: string; mine: boolean; canClaim: boolean; requesterName: string };
+  canRequestTakeover: boolean;
+  takeoverBlocked: null | "recentActivity" | "cooldown";
+}
+
+export interface HandSubmission {
+  handId?: string | null;
+  revision?: number | null;
+  finisherId: string | null;
+  finishType: FinishType;
+  players: { playerId: string; state: "opened" | "pairs" | "closed"; handSum: number; okeyLeft: boolean }[];
+  extraPenalties: { playerId: string; kind: "invalidOpening" | "sideTileReturned" | "playableTileDiscarded" | "okeyDiscarded" }[];
+}

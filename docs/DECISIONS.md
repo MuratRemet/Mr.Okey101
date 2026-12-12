@@ -42,6 +42,13 @@ Per beslissing: wat, waarom, alternatieven, gevolgen, en of hij definitief of vo
 - **Alternatieven:** Supabase (PostgreSQL met ingebouwde live updates), Neon met Ably.
 - **Gevolgen:** live updates voor het scorebord moeten we zelf regelen. Eerste versie: de app vraagt elke paar seconden de stand op (polling); later eventueel een realtime-dienst. Overstappen naar PostgreSQL blijft mogelijk, omdat Drizzle beide ondersteunt; het schema moet dan wel worden omgezet.
 
+## D-009 · Gasten spelen zonder account; accounts voor extra's (besloten door Murat, 12-12-2026)
+
+- **Wat:** zonder account kun je spelen en scores bijhouden met alleen een naam. Met een account bewaar je spellen en kun je later bestellen, betalen, reserveren en meedoen aan toernooien.
+- **Hoe:** een gast wordt herkend aan een willekeurig gast-cookie op het toestel (in de database alleen de hash).
+- **Score bevestigen:** een medespeler *kan* een hand bevestigen (✓), maar het is niet verplicht. Later wordt dit een instelling per zaak.
+- **Gevolgen:** bestellen en afrekenen (Fase 2/3) vragen straks wel een account.
+
 ## D-008 · Eigen accountsysteem met scrypt en Gmail als afzender (voorlopig)
 
 - **Wat:** registreren, inloggen, e-mail bevestigen en wachtwoord herstellen zijn zelf gebouwd. Wachtwoorden worden gehasht met scrypt (ingebouwd in Node.js). De sessie staat in een httpOnly-cookie; in de database staat alleen een hash van het token. Mail gaat voorlopig via Gmail (muratremet@gmail.com) met een app-wachtwoord.
